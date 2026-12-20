@@ -47,6 +47,7 @@ import {
   CommuterBagProp3D,
   MatchaCarrierProp3D,
   PresentationBinderProp3D,
+  PropertyBrochureBagProp3D,
   ResortToteProp3D,
 } from "./VillageWorldExtras3D";
 import { AlarmClockProp3D } from "./TerasLaundryAssets3D";
@@ -117,6 +118,7 @@ import {
   getPhoneMatchaTexture,
   getPhoneKomuterTexture,
   getPhoneRapatTexture,
+  getPhoneKprTexture,
   getPhoneNongkrongTexture,
   getPhoneOtwTexture,
   getPhonePaketTexture,
@@ -241,7 +243,8 @@ export type ToleRig3DProps = {
     | "slowliving"
     | "matcha"
     | "komuter"
-    | "rapat";
+    | "rapat"
+    | "kpr";
   sweatProgress?: number;
   holdingBroom?: boolean;
   broomSweep?: number;
@@ -302,6 +305,7 @@ export type ToleRig3DProps = {
   holdingMatchaCarrier?: boolean;
   holdingCommuterBag?: boolean;
   holdingPresentationBinder?: boolean;
+  holdingPropertyBrochureBag?: boolean;
 };
 
 const TOLE_SKIN_HEX = "#f2be98";
@@ -386,7 +390,8 @@ export const PhoneProp3D: React.FC<{
     | "slowliving"
     | "matcha"
     | "komuter"
-    | "rapat";
+    | "rapat"
+    | "kpr";
 }> = ({ facingBack = true, screenOn = false, scale = 1, screenVariant = "cicilan" }) => {
   const screenTex = useMemo(
     () =>
@@ -508,6 +513,8 @@ export const PhoneProp3D: React.FC<{
         ? getPhoneKomuterTexture(screenOn)
         : screenVariant === "rapat"
         ? getPhoneRapatTexture(screenOn)
+        : screenVariant === "kpr"
+        ? getPhoneKprTexture(screenOn)
         : getPhoneCicilanTexture(screenOn),
     [screenOn, screenVariant]
   );
@@ -1819,6 +1826,7 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
   holdingMatchaCarrier = false,
   holdingCommuterBag = false,
   holdingPresentationBinder = false,
+  holdingPropertyBrochureBag = false,
 }) => {
   const geos = useMemo(() => getToleGeos(), []);
 
@@ -3254,6 +3262,18 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
                   ]}
                 >
                   <PresentationBinderProp3D />
+                </group>
+              )}
+              {holdingPropertyBrochureBag && (
+                <group
+                  position={[0.004, -0.226, 0.014]}
+                  rotation={[
+                    -(rArm.shoulderX + rArm.elbowX),
+                    -0.15,
+                    -(rArm.shoulderZ + rArm.elbowZ),
+                  ]}
+                >
+                  <PropertyBrochureBagProp3D />
                 </group>
               )}
             </group>

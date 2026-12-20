@@ -9809,6 +9809,329 @@ export function getPhoneRapatTexture(screenOn: boolean): THREE.CanvasTexture {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Episode 62: Cicilan KPR 25 Tahun Tipe 30 vs Rumah Kampung Berhalaman Kebun
+// ---------------------------------------------------------------------------
+
+/** Crisp Morning (08:00) 2048x1024 equirectangular sky dome with soft radial-gradient white clouds. */
+export function getMorningKlasterSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_morning_klaster_sky", 2048, 1024, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#0284c7");
+    grad.addColorStop(0.28, "#38bdf8");
+    grad.addColorStop(0.46, "#bae6fd");
+    grad.addColorStop(0.56, "#fef3c7");
+    grad.addColorStop(0.64, "#fde68a");
+    grad.addColorStop(0.75, "#93c5fd");
+    grad.addColorStop(1.0, "#64748b");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Gentle morning sun glow low-east on the horizon
+    const sunX = w * 0.24;
+    const sunY = h * 0.43;
+    const sunHalo = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 320);
+    sunHalo.addColorStop(0.0, "rgba(255, 251, 235, 0.96)");
+    sunHalo.addColorStop(0.18, "rgba(254, 240, 138, 0.65)");
+    sunHalo.addColorStop(0.48, "rgba(253, 224, 71, 0.16)");
+    sunHalo.addColorStop(1.0, "rgba(254, 243, 199, 0)");
+    ctx.fillStyle = sunHalo;
+    ctx.fillRect(0, 0, w, h);
+
+    // Silky layered radial-gradient clouds (zero hard ellipses!)
+    const drawSoftCloud = (cx: number, cy: number, rx: number, ry: number, alpha: number) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, ry / rx);
+      const cg = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      cg.addColorStop(0.0, `rgba(255, 255, 255, ${alpha})`);
+      cg.addColorStop(0.42, `rgba(248, 250, 252, ${alpha * 0.68})`);
+      cg.addColorStop(0.75, `rgba(224, 242, 254, ${alpha * 0.22})`);
+      cg.addColorStop(1.0, "rgba(224, 242, 254, 0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const clouds: Array<[number, number, number, number, number]> = [
+      [260, 220, 210, 62, 0.56],
+      [410, 200, 165, 50, 0.48],
+      [780, 250, 240, 66, 0.54],
+      [940, 232, 160, 48, 0.44],
+      [1320, 210, 220, 60, 0.5],
+      [1490, 235, 175, 52, 0.46],
+      [1810, 200, 205, 58, 0.52],
+      [110, 310, 190, 54, 0.36],
+      [610, 330, 220, 56, 0.34],
+      [1140, 318, 230, 58, 0.36],
+      [1660, 326, 210, 54, 0.34],
+    ];
+    for (const [cx, cy, rx, ry, a] of clouds) {
+      drawSoftCloud(cx, cy, rx, ry, a);
+    }
+  });
+}
+
+/** Moving box van license plate (fictional Indonesian plate: B 257H KP). */
+export function getBoxVanPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_box_van_plate", 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "900 34px sans-serif";
+    ctx.fillText("B 257H KP", w / 2, 49, w - 24);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 18px sans-serif";
+    ctx.fillText("04 • 30", w / 2, 79, w - 24);
+  });
+}
+
+/** Moving box van side decal: ANGKUT PINDAHAN / MUAT MEBEL KLASTER! */
+export function getMovingVanDecalTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_moving_van_decal", 512, 220, (ctx, w, h) => {
+    ctx.fillStyle = "#fef9c3";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#ea580c";
+    ctx.fillRect(0, 0, w, 64);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, h - 34, w, 34);
+    ctx.strokeStyle = "#c2410c";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText("ANGKUT PINDAHAN", w / 2, 45, w - 32);
+
+    ctx.fillStyle = "#9a3412";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("MUAT MEBEL KLASTER!", w / 2, 118, w - 38);
+    ctx.fillStyle = "#334155";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("AWAS: JANGAN LUPA BAYAR IPL", w / 2, 158, w - 38);
+
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 18px sans-serif";
+    ctx.fillText("TIPE 30 • MUAT SOFA + ANGAN-ANGAN", w / 2, h - 10, w - 28);
+  });
+}
+
+/** Loc 1 cantilever signboard: KLASTER "CICIL 25 TAHUN". */
+export function getKlasterSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_klaster_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0c4a6e";
+    ctx.fillRect(0, 0, w, 78);
+    ctx.fillStyle = "#ea580c";
+    ctx.fillRect(0, 78, w, 10);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 31px sans-serif";
+    ctx.fillText('KLASTER "CICIL 25 TAHUN"', w / 2, 51, w - 34);
+
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("TIPE 30 • SEMPIT TAPI GENGSI!", w / 2, 140, w - 40);
+
+    drawRoundedPanel(ctx, 28, 178, w - 56, 50, 10);
+    ctx.fillStyle = "#0284c7";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("DEKORASI MINIMALIS • CICILAN MAKSIMAL", w / 2, 210, w - 74);
+  });
+}
+
+/** Loc 1 marketing gallery wall board Easter egg: SPEK RUMAH KLASTER. */
+export function getKlasterSpecsBoardTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_klaster_specs_board", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#ea580c";
+    ctx.fillRect(0, 0, w, 58);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("SPEK RUMAH KLASTER", w / 2, 39, w - 36);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("1. Harga Asli: Rp 480 Jt (Tipe 30)", 32, 106, w - 60);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fillText("2. Cicilan: Rp 4 Jt x 300 Bln = 1,2 M", 32, 156, w - 60);
+    ctx.fillStyle = "#0369a1";
+    ctx.fillText("3. IPL Rp 350 Rb • Lunas Umur 55!", 32, 206, w - 60);
+  });
+}
+
+/** Loc 2 cantilever signboard: RUMAH KAMPUNG • LUNAS! */
+export function getRumahKampungSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_rumah_kampung_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#166534";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 31px sans-serif";
+    ctx.fillText("RUMAH KAMPUNG • LUNAS!", w / 2, 49, w - 38);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("HALAMAN LUAS • KEBUN SENDIRI", w / 2, 134, w - 40);
+
+    drawRoundedPanel(ctx, 28, 174, w - 56, 52, 10);
+    ctx.fillStyle = "#d97706";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("IURAN WARGA Rp 10 RB • HATI TENANG", w / 2, 207, w - 76);
+  });
+}
+
+/** Loc 3 overhead pendopo signboard: TERAS KEBUN • HIDUP TENANG. */
+export function getTerasKebunSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_teras_kebun_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7c2d12";
+    ctx.fillRect(0, 0, w, 72);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 72, w, 10);
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("TERAS KEBUN • HIDUP TENANG", w / 2, 47, w - 36);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("BELI RUMAH SEKALI,", w / 2, 132, w - 44);
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 29px sans-serif";
+    ctx.fillText("JANGAN BAYAR 2,5 KALI!", w / 2, 170, w - 44);
+    ctx.fillStyle = "#166534";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("PANEN MANGGA • BEBAS CICILAN", w / 2, 218, w - 44);
+  });
+}
+
+/** Loc 3 freestanding poster: REKAP "KLASTER CICIL" (generous left padding x = 34 so bullets never clip). */
+export function getKprPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep62_kpr_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText('REKAP "KLASTER CICIL"', w / 2, 45, w - 44);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("• Harga Rp 480 Jt • Bayar Rp 1,2 M (2,5x!)", 34, 118, w - 68);
+    ctx.fillText("• Bunga Rp 720 Jt + IPL Rp 350 Rb/Bln", 34, 162, w - 68);
+    ctx.fillText("• Lunas Umur 55 • Pas Rambut Memutih", 34, 206, w - 68);
+
+    drawRoundedPanel(ctx, 28, 234, w - 56, 58, 12);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("KAMPUNG: KEBUN LUAS • IURAN 10 RB!", w / 2, 271, w - 72);
+  });
+}
+
+/** Macro phone UI ("kpr"): exact-math breakdown synced 1:1 with Ep 62 dialogue. */
+export function getPhoneKprTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep62_phone_kpr_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.3)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("08:00", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0c4a6e";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 27px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('HITUNGAN "KPR 25 TAHUN"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Harga Asli Tipe 30: Rp 480 Jt", sub: "Cicilan Rp 4 Jt × 300 bulan", warn: false, free: false },
+      { title: "2. Total Bayar: Rp 1,2 Miliar!", sub: "Total bunga: Rp 720 Jt (1,5× pokok)", warn: true, free: false },
+      { title: "3. IPL Bulanan: Rp 350 Rb/Bln", sub: "Lunas baru umur 55 tahun!", warn: true, free: false },
+      { title: "4. Kampung: Kebun Mangga Sendiri", sub: "Iuran warga Rp 10 Rb/Bln • Tenang!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("BAYAR 2,5X LIPAT, BUNGA Rp 720 JT!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("LUNAS PAS RAMBUT MEMUTIH!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
+
 
 
 

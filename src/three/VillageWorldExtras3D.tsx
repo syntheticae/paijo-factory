@@ -19,7 +19,9 @@ import { getSkinMicroBumpTexture } from "./characterTextures";
 import {
   getAngkotPlateTexture,
   getBambooTexture,
+  getBoxVanPlateTexture,
   getGerobakTehPociSignTexture,
+  getMovingVanDecalTexture,
   getPickupPlateTexture,
   getScooterPlateTexture,
   getSedanPlateTexture,
@@ -1913,6 +1915,352 @@ export const GelasTehManisProp3D: React.FC<{ frame?: number }> = ({ frame = 0 })
     })}
   </group>
 );
+
+/**
+ * Reusable Indonesian moving box van ("Mobil Boks Pindahan" B 257H KP) with ANGKUT PINDAHAN
+ * decals on both sides, rounded cab, roll-up rear shutter ribs, headlights/taillights,
+ * side mirrors, and 4 wheels strictly flush on y = 0 (radius = 0.27, centerY = 0.27).
+ */
+export const MovingBoxVan3D: React.FC<{
+  position: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position, rotationY = 0, scale = 1 }) => {
+  const plateTex = useMemo(() => getBoxVanPlateTexture(), []);
+  const decalTex = useMemo(() => getMovingVanDecalTexture(), []);
+  const cabMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#f8fafc", roughness: 0.34, metalness: 0.22 }),
+    []
+  );
+  const cargoMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#fffbeb", roughness: 0.48, metalness: 0.08 }),
+    []
+  );
+  const accentMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#ea580c", roughness: 0.44 }),
+    []
+  );
+  const glassMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#bae6fd", roughness: 0.14, metalness: 0.4 }),
+    []
+  );
+  const trimMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#1e293b", roughness: 0.65 }),
+    []
+  );
+  const chromeMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#cbd5e1", roughness: 0.26, metalness: 0.78 }),
+    []
+  );
+  const tireMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#111827", roughness: 0.9 }),
+    []
+  );
+  const cabGeo = useMemo(() => new RoundedBoxGeometry(1.48, 1.08, 1.18, 3, 0.1), []);
+  const hoodGeo = useMemo(() => new RoundedBoxGeometry(1.44, 0.56, 0.56, 3, 0.09), []);
+  const boxGeo = useMemo(() => new RoundedBoxGeometry(1.58, 1.48, 2.28, 3, 0.06), []);
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Chassis rail above wheels */}
+      <mesh position={[0, 0.38, -0.02]} material={trimMat} castShadow>
+        <boxGeometry args={[1.38, 0.18, 3.56]} />
+      </mesh>
+      {/* Front rounded cab + sloped nose hood */}
+      <mesh position={[0, 0.96, 1.02]} geometry={cabGeo} material={cabMat} castShadow receiveShadow />
+      <mesh position={[0, 0.7, 1.62]} geometry={hoodGeo} material={cabMat} castShadow receiveShadow />
+      {/* Bold orange bumper stripe on cab */}
+      <mesh position={[0, 0.58, 1.48]} material={accentMat}>
+        <boxGeometry args={[1.5, 0.1, 0.88]} />
+      </mesh>
+      {/* Windshield & side cab windows */}
+      <mesh position={[0, 1.16, 1.59]} rotation={[-0.2, 0, 0]} material={glassMat}>
+        <planeGeometry args={[1.28, 0.48]} />
+      </mesh>
+      {[-0.75, 0.75].map((sx, idx) => (
+        <mesh
+          key={idx}
+          position={[sx, 1.14, 1.12]}
+          rotation={[0, sx > 0 ? Math.PI / 2 : -Math.PI / 2, 0]}
+          material={glassMat}
+        >
+          <planeGeometry args={[0.72, 0.42]} />
+        </mesh>
+      ))}
+      {/* Side mirrors */}
+      {[-0.84, 0.84].map((mx, idx) => (
+        <group key={idx} position={[mx, 1.08, 1.48]}>
+          <mesh material={trimMat}>
+            <boxGeometry args={[0.14, 0.035, 0.035]} />
+          </mesh>
+          <mesh position={[mx > 0 ? 0.05 : -0.05, 0.04, 0]} material={trimMat} castShadow>
+            <boxGeometry args={[0.04, 0.18, 0.11]} />
+          </mesh>
+        </group>
+      ))}
+      {/* Front bumper, grille, headlights & license plate */}
+      <mesh position={[0, 0.36, 1.9]} material={trimMat} castShadow>
+        <boxGeometry args={[1.54, 0.18, 0.14]} />
+      </mesh>
+      <mesh position={[0, 0.62, 1.905]} material={chromeMat}>
+        <boxGeometry args={[0.78, 0.2, 0.03]} />
+      </mesh>
+      {[-0.54, 0.54].map((hx, idx) => (
+        <mesh key={idx} position={[hx, 0.64, 1.905]}>
+          <boxGeometry args={[0.26, 0.16, 0.04]} />
+          <meshStandardMaterial color="#fef9c3" emissive="#fef08a" emissiveIntensity={0.9} roughness={0.18} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.37, 1.975]}>
+        <planeGeometry args={[0.42, 0.15]} />
+        <meshBasicMaterial map={plateTex} />
+      </mesh>
+      {/* Tall Moving Cargo Box */}
+      <mesh position={[0, 1.21, -0.74]} geometry={boxGeo} material={cargoMat} castShadow receiveShadow />
+      {/* Orange roof fairing cap */}
+      <mesh position={[0, 1.98, -0.74]} material={accentMat} castShadow>
+        <boxGeometry args={[1.6, 0.08, 2.3]} />
+      </mesh>
+      {/* Side decals: ANGKUT PINDAHAN / MUAT MEBEL KLASTER! */}
+      <mesh position={[0.795, 1.24, -0.74]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[1.98, 0.85]} />
+        <meshStandardMaterial map={decalTex} roughness={0.5} />
+      </mesh>
+      <mesh position={[-0.795, 1.24, -0.74]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[1.98, 0.85]} />
+        <meshStandardMaterial map={decalTex} roughness={0.5} />
+      </mesh>
+      {/* Rear cargo roll-up shutter ribs, taillights & rear plate */}
+      <mesh position={[0, 1.22, -1.885]} material={chromeMat}>
+        <boxGeometry args={[1.28, 1.24, 0.03]} />
+      </mesh>
+      {[0.78, 1.0, 1.22, 1.44, 1.66].map((ry, idx) => (
+        <mesh key={idx} position={[0, ry, -1.902]} material={trimMat}>
+          <boxGeometry args={[1.24, 0.02, 0.015]} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.36, -1.89]} material={trimMat}>
+        <boxGeometry args={[1.56, 0.16, 0.12]} />
+      </mesh>
+      {[-0.58, 0.58].map((tx, idx) => (
+        <mesh key={idx} position={[tx, 0.48, -1.895]}>
+          <boxGeometry args={[0.24, 0.12, 0.04]} />
+          <meshStandardMaterial color="#ef4444" emissive="#dc2626" emissiveIntensity={0.65} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.36, -1.955]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.42, 0.15]} />
+        <meshBasicMaterial map={plateTex} />
+      </mesh>
+      {/* 4 Wheels strictly flush on y = 0 (radius = 0.27, centerY = 0.27) */}
+      {[
+        [-0.74, 1.18],
+        [0.74, 1.18],
+        [-0.74, -1.04],
+        [0.74, -1.04],
+      ].map(([wx, wz], idx) => (
+        <group key={idx} position={[wx, 0.27, wz]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={tireMat} castShadow>
+            <cylinderGeometry args={[0.27, 0.27, 0.19, 18]} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={chromeMat}>
+            <cylinderGeometry args={[0.14, 0.14, 0.205, 12]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/**
+ * Reusable Indonesian Village Mango Tree ("Pohon Mangga") grounded strictly on y = 0
+ * with lush multi-tier canopy and 7 ripe golden-orange hanging mangoes gently swaying.
+ */
+export const VillageMangoTree3D: React.FC<{
+  position: [number, number, number];
+  frame?: number;
+  scale?: number;
+}> = ({ position, frame = 0, scale = 1 }) => {
+  const sway = Math.sin(frame * 0.045) * 0.018;
+  const trunkMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#5c3217", roughness: 0.92 }), []);
+  const mangoMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#f59e0b", roughness: 0.38, metalness: 0.04 }),
+    []
+  );
+  const mangoGreenMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#84cc16", roughness: 0.42 }),
+    []
+  );
+
+  const mangoes: Array<[number, number, number, boolean]> = [
+    [-0.58, 1.78, 0.48, true],
+    [-0.18, 1.66, 0.72, false],
+    [0.24, 1.72, 0.68, true],
+    [0.62, 1.84, 0.42, true],
+    [-0.42, 2.02, 0.62, false],
+    [0.08, 2.12, 0.78, true],
+    [0.46, 1.98, 0.56, true],
+    [0.72, 1.62, 0.56, true],
+    [0.42, 1.52, 0.78, true],
+    [-0.08, 1.55, 0.82, true],
+  ];
+
+  return (
+    <group position={position} scale={scale}>
+      {/* Grounded root flare & main trunk flush on y = 0 */}
+      <mesh position={[0, 0.09, 0]} material={trunkMat} receiveShadow castShadow>
+        <cylinderGeometry args={[0.16, 0.28, 0.18, 10]} />
+      </mesh>
+      <mesh position={[0.02, 0.95, 0]} rotation={[0, 0, -0.05]} material={trunkMat} castShadow>
+        <cylinderGeometry args={[0.11, 0.18, 1.74, 10]} />
+      </mesh>
+      {/* Spreading branches */}
+      <mesh position={[-0.36, 1.72, 0.1]} rotation={[0.12, 0, 0.62]} material={trunkMat} castShadow>
+        <cylinderGeometry args={[0.05, 0.085, 0.85, 8]} />
+      </mesh>
+      <mesh position={[0.38, 1.7, -0.06]} rotation={[-0.08, 0, -0.58]} material={trunkMat} castShadow>
+        <cylinderGeometry args={[0.05, 0.085, 0.82, 8]} />
+      </mesh>
+
+      {/* Canopy + hanging mangoes gently swaying */}
+      <group rotation={[0, 0, sway]}>
+        <mesh position={[0, 2.28, 0]} scale={[1.28, 0.88, 1.15]} castShadow>
+          <sphereGeometry args={[0.92, 14, 12]} />
+          <meshStandardMaterial color="#166534" roughness={0.86} />
+        </mesh>
+        <mesh position={[0.58, 2.02, 0.2]} scale={[0.92, 0.74, 0.88]} castShadow>
+          <sphereGeometry args={[0.64, 12, 10]} />
+          <meshStandardMaterial color="#15803d" roughness={0.88} />
+        </mesh>
+        <mesh position={[-0.56, 2.08, -0.14]} scale={[0.9, 0.76, 0.88]} castShadow>
+          <sphereGeometry args={[0.62, 12, 10]} />
+          <meshStandardMaterial color="#3f6212" roughness={0.88} />
+        </mesh>
+        <mesh position={[0.04, 2.66, 0.24]} scale={[0.88, 0.66, 0.84]} castShadow>
+          <sphereGeometry args={[0.6, 12, 10]} />
+          <meshStandardMaterial color="#22c55e" roughness={0.86} />
+        </mesh>
+        {mangoes.map(([mx, my, mz, ripe], idx) => (
+          <group key={idx} position={[mx, my, mz]}>
+            <mesh position={[0, 0.09, 0]}>
+              <cylinderGeometry args={[0.008, 0.008, 0.14, 6]} />
+              <meshStandardMaterial color="#3f6212" roughness={0.8} />
+            </mesh>
+            <mesh scale={[0.82, 1.16, 0.78]} rotation={[0.14, idx * 0.6, 0.18]} material={ripe ? mangoMat : mangoGreenMat} castShadow>
+              <sphereGeometry args={[0.072, 10, 8]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    </group>
+  );
+};
+
+/**
+ * Tole's right-hand navy-orange property developer brochure tote bag with colorful house flyers
+ * (strict Seated-Prop Rule v4.2: body shifted outward to x = 0.056 >= 0.048).
+ */
+export const PropertyBrochureBagProp3D: React.FC = () => (
+  <group>
+    {/* Dark grip handle loop seated around palm */}
+    <mesh position={[0.012, -0.01, 0]} rotation={[0, Math.PI / 2, 0]} castShadow>
+      <torusGeometry args={[0.019, 0.0046, 8, 16]} />
+      <meshStandardMaterial color="#0f172a" roughness={0.7} />
+    </mesh>
+    {[-0.02, 0.02].map((zOff, i) => (
+      <mesh key={i} position={[0.034, -0.031, zOff]} rotation={[0, 0, Math.PI / 4]} castShadow>
+        <cylinderGeometry args={[0.0042, 0.0042, 0.056, 6]} />
+        <meshStandardMaterial color="#ea580c" roughness={0.62} />
+      </mesh>
+    ))}
+    {/* Tote bag body shifted strictly outward to x = 0.056 */}
+    <group position={[0.056, -0.105, 0.008]} rotation={[0.04, 0.14, -0.05]}>
+      {/* Navy glossy tote bag */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[0.16, 0.145, 0.072]} />
+        <meshStandardMaterial color="#0c4a6e" roughness={0.55} />
+      </mesh>
+      {/* Orange promo band */}
+      <mesh position={[0, -0.015, 0]}>
+        <boxGeometry args={[0.164, 0.044, 0.076]} />
+        <meshStandardMaterial color="#ea580c" roughness={0.5} />
+      </mesh>
+      {/* Cream-white glossy KPR brochures peeking cleanly out the top */}
+      <mesh position={[-0.028, 0.095, -0.006]} rotation={[0, 0, 0.12]} castShadow>
+        <boxGeometry args={[0.068, 0.092, 0.012]} />
+        <meshStandardMaterial color="#fef9c3" roughness={0.6} />
+      </mesh>
+      <mesh position={[0.028, 0.088, 0.01]} rotation={[0, 0, -0.14]} castShadow>
+        <boxGeometry args={[0.068, 0.084, 0.012]} />
+        <meshStandardMaterial color="#bae6fd" roughness={0.6} />
+      </mesh>
+      {/* Tiny terracotta gable roof emblem on front brochure */}
+      <mesh position={[0.028, 0.102, 0.02]} rotation={[0, 0, Math.PI / 4]}>
+        <boxGeometry args={[0.028, 0.028, 0.008]} />
+        <meshStandardMaterial color="#dc2626" roughness={0.55} />
+      </mesh>
+    </group>
+  </group>
+);
+
+/**
+ * Paijo's right-hand woven rattan basket overflowing with ripe kampung mangoes & green leaves.
+ */
+export const FreshMangoBasketProp3D: React.FC = () => {
+  const rattanMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b47c3e", roughness: 0.86 }), []);
+  const rimMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#8b5a2b", roughness: 0.8 }), []);
+  const mangoMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#f59e0b", roughness: 0.34 }), []);
+  const leafMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#15803d", roughness: 0.72 }), []);
+
+  return (
+    <group position={[0.015, -0.032, 0.02]}>
+      {/* Woven basket arch handle */}
+      <mesh position={[0, 0.068, 0]} rotation={[0, Math.PI / 2, 0]} material={rimMat} castShadow>
+        <torusGeometry args={[0.062, 0.007, 8, 16, Math.PI]} />
+      </mesh>
+      {/* Basket flared body */}
+      <mesh position={[0, -0.012, 0]} material={rattanMat} castShadow receiveShadow>
+        <cylinderGeometry args={[0.072, 0.052, 0.092, 14]} />
+      </mesh>
+      {/* Rim braid */}
+      <mesh position={[0, 0.034, 0]} rotation={[Math.PI / 2, 0, 0]} material={rimMat}>
+        <torusGeometry args={[0.072, 0.008, 8, 16]} />
+      </mesh>
+      {/* 5 ripe golden-orange mangoes heaped inside */}
+      {[
+        [-0.028, 0.038, 0.014, 0.25],
+        [0.026, 0.04, 0.016, -0.22],
+        [-0.008, 0.036, -0.028, 0.12],
+        [0.024, 0.044, -0.022, -0.18],
+        [0.0, 0.056, 0.002, 0.35],
+      ].map(([mx, my, mz, rz], idx) => (
+        <mesh
+          key={idx}
+          position={[mx, my, mz]}
+          rotation={[0.2, idx * 0.7, rz]}
+          scale={[0.85, 1.12, 0.8]}
+          material={mangoMat}
+          castShadow
+        >
+          <sphereGeometry args={[0.026, 10, 8]} />
+        </mesh>
+      ))}
+      {/* Fresh green mango leaves peeking out */}
+      {[-0.044, 0.042].map((lx, idx) => (
+        <mesh
+          key={idx}
+          position={[lx, 0.048, 0.018]}
+          rotation={[0.3, idx === 0 ? -0.5 : 0.5, idx === 0 ? 0.6 : -0.6]}
+          scale={[1.4, 0.22, 0.65]}
+          material={leafMat}
+        >
+          <sphereGeometry args={[0.022, 8, 6]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 
 
 

@@ -52,7 +52,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: paijo-render-farm
+  group: paijo-render-farm-${{ inputs.episode }}
   cancel-in-progress: false
 
 jobs:

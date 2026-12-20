@@ -25,6 +25,7 @@ import {
 } from "./characterTextures";
 import {
   FishingRodProp3D,
+  FreshMangoBasketProp3D,
   GelasTehManisProp3D,
   KopiKampungMugProp3D,
   TehPociCupProp3D,
@@ -76,6 +77,7 @@ export type PaijoRig3DProps = {
   holdingTehPoci?: boolean;
   holdingKopiMug?: boolean;
   holdingTehManis?: boolean;
+  holdingMangoBasket?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1112,6 +1114,7 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   holdingTehPoci = false,
   holdingKopiMug = false,
   holdingTehManis = false,
+  holdingMangoBasket = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1641,6 +1644,14 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
                     rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
                   >
                     <GelasTehManisProp3D frame={frame} />
+                  </group>
+                )}
+                {holdingMangoBasket && (
+                  <group
+                    position={[-0.042, -0.03, 0.022]}
+                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
+                  >
+                    <FreshMangoBasketProp3D />
                   </group>
                 )}
               </group>
