@@ -57,6 +57,7 @@ import { PaijoEp54 } from "./PaijoEp54";
 import { PaijoEp55 } from "./PaijoEp55";
 import { PaijoEp56 } from "./PaijoEp56";
 import { PaijoEp57 } from "./PaijoEp57";
+import { PaijoEp58 } from "./PaijoEp58";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -115,6 +116,7 @@ import ep54Timeline from "./data/ep54_timeline.json";
 import ep55Timeline from "./data/ep55_timeline.json";
 import ep56Timeline from "./data/ep56_timeline.json";
 import ep57Timeline from "./data/ep57_timeline.json";
+import ep58Timeline from "./data/ep58_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -801,6 +803,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP57",
           title: 'Toko "Beli Pucuk": Antre 3 Jam Beli Emas Pas Rekor Rp 3,1 Juta, Harga Jual Kembali Minus Rp 280 Ribu!',
+        }}
+      />
+      <Composition
+        id="PaijoEp58"
+        component={PaijoEp58}
+        durationInFrames={ep58Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP58",
+          title: 'Wisata "Slow Living" Rp 2,5 Juta vs Hidup Warga Kampung Gratis Tiap Hari!',
         }}
       />
       <Composition

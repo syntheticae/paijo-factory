@@ -8663,3 +8663,271 @@ export function getPhoneFomoEmasTexture(screenOn: boolean): THREE.CanvasTexture 
     ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
   });
 }
+
+// ============================================================================
+// Episode 58 — Wisata "Slow Living" Desa vs Kota (Midday 11:45, 3 Locations)
+// ============================================================================
+
+export function getDesaMiddaySkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_desa_midday_sky", 1024, 512, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1d8fe1");
+    grad.addColorStop(0.32, "#5ec4f8");
+    grad.addColorStop(0.56, "#bae6fd");
+    grad.addColorStop(0.72, "#fef9c3");
+    grad.addColorStop(1.0, "#d9f99d");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm crisp midday sun high upper-right
+    const sunGrad = ctx.createRadialGradient(w * 0.72, h * 0.22, 8, w * 0.72, h * 0.22, 150);
+    sunGrad.addColorStop(0, "rgba(255, 255, 240, 1)");
+    sunGrad.addColorStop(0.22, "rgba(254, 240, 138, 0.85)");
+    sunGrad.addColorStop(1, "rgba(254, 249, 195, 0)");
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Fluffy Pixar cumulus clouds
+    const drawCloud = (cx: number, cy: number, s: number) => {
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      [
+        [0, 0, 44 * s],
+        [-38 * s, 8 * s, 32 * s],
+        [40 * s, 10 * s, 34 * s],
+        [-18 * s, -18 * s, 28 * s],
+        [18 * s, -16 * s, 30 * s],
+      ].forEach(([dx, dy, r]) => {
+        ctx.beginPath();
+        ctx.arc(cx + dx, cy + dy, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = "rgba(186,230,253,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 20 * s, 68 * s, 14 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    drawCloud(w * 0.16, h * 0.28, 1.0);
+    drawCloud(w * 0.44, h * 0.22, 1.15);
+    drawCloud(w * 0.84, h * 0.34, 0.92);
+    drawCloud(w * 0.62, h * 0.38, 0.68);
+
+    // Soft distant tropical mountain silhouettes along horizon
+    ctx.fillStyle = "rgba(92, 158, 132, 0.55)";
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.66);
+    ctx.quadraticCurveTo(w * 0.15, h * 0.46, w * 0.30, h * 0.62);
+    ctx.quadraticCurveTo(w * 0.48, h * 0.44, w * 0.66, h * 0.60);
+    ctx.quadraticCurveTo(w * 0.84, h * 0.42, w, h * 0.60);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(74, 138, 92, 0.65)";
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.72);
+    ctx.quadraticCurveTo(w * 0.22, h * 0.58, w * 0.44, h * 0.68);
+    ctx.quadraticCurveTo(w * 0.70, h * 0.56, w, h * 0.68);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fill();
+  });
+}
+
+export function getSuvPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_suv_plate", 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#0f172a";
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "900 44px sans-serif";
+    ctx.fillText("B 510W LV", w / 2, 56, w - 22);
+    ctx.font = "800 18px sans-serif";
+    ctx.fillStyle = "#334155";
+    ctx.fillText("12 • 29", w / 2, 82);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getSuvDoorDecalTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_suv_decal", 256, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    drawRoundedPanel(ctx, 10, 12, w - 20, h - 24, 18);
+    ctx.fillStyle = "#14532d";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#facc15";
+    ctx.stroke();
+
+    // Stylized leaf emblem
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath();
+    ctx.ellipse(38, 64, 16, 26, -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(30, 82);
+    ctx.lineTo(44, 46);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("WISATA", 148, 52, 164);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("SLOW LIVING", 148, 86, 174);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getDesaWelcomeSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_desa_welcome_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "#14532d";
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(12, 12, w - 24, 60);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(12, 72, w - 24, 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("DESA HIJAU • JALAN SAWAH", w / 2, 50, w - 44);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 40px sans-serif";
+    ctx.fillText('WISATA "KAMPUNG ASLI"', w / 2, 144, w - 40);
+
+    drawRoundedPanel(ctx, 24, 174, w - 48, 54, 12);
+    ctx.fillStyle = "#fef3c7";
+    ctx.fill();
+    ctx.fillStyle = "#b45309";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("KOTA BAYAR JUTAAN, WARGA GRATIS!", w / 2, 209, w - 66);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getKolamMancingSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_kolam_mancing_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#f0fdfa";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "#0f766e";
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    ctx.fillStyle = "#0f766e";
+    ctx.fillRect(12, 12, w - 24, 60);
+    ctx.fillStyle = "#0ea5e9";
+    ctx.fillRect(12, 72, w - 24, 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("TEPI KALI • SPOT MANCING", w / 2, 50, w - 44);
+
+    ctx.fillStyle = "#134e4a";
+    ctx.font = "900 42px sans-serif";
+    ctx.fillText('KOLAM "SANTAI DESA"', w / 2, 144, w - 40);
+
+    drawRoundedPanel(ctx, 24, 174, w - 48, 54, 12);
+    ctx.fillStyle = "#ccfbf1";
+    ctx.fill();
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("WARGA LOKAL: GRATIS! • SEWA KOTA: 250 RB", w / 2, 209, w - 62);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getSlowLivingPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep58_slowliving_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "#14532d";
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+
+    drawRoundedPanel(ctx, 22, 20, w - 44, 58, 12);
+    ctx.fillStyle = "#14532d";
+    ctx.fill();
+    ctx.fillStyle = "#fde047";
+    ctx.textAlign = "center";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText('TARIF "SLOW LIVING" KOTA', w / 2, 58, w - 68);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("• Vila Sawah Estetik: Rp 1.800.000", 30, 118, w - 60);
+    ctx.fillText("• Sewa Joran + Umpan: Rp 250.000", 30, 164, w - 60);
+    ctx.fillText("• Nasi Liwet Saung: Rp 450.000", 30, 210, w - 60);
+
+    drawRoundedPanel(ctx, 26, 236, w - 52, 60, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("WARGA KAMPUNG TIAP HARI: GRATIS!", w / 2, 274, w - 74);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getPhoneSlowLivingTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex("ep58_phone_slowliving_" + (screenOn ? "on" : "off"), 512, 896, (ctx, w, h) => {
+    ctx.fillStyle = screenOn ? "#f8fafc" : "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    if (!screenOn) return;
+
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText('NOTA "WISATA SLOW LIVING"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Vila Sawah Estetik (1 Malam)", sub: "Rp 1.800.000 (Macet 4 jam dari kota)", warn: false, free: false },
+      { title: "2. Sewa Joran + Umpan Kali", sub: "Rp 250.000 (Padahal kali pinggir jalan)", warn: true, free: false },
+      { title: "3. Nasi Liwet Saung Bambu", sub: "Rp 450.000 (Porsi tipis, foto estetik)", warn: true, free: false },
+      { title: "4. Warga Kampung Tiap Hari", sub: "Rp 0 — Gratis + Ember Penuh Ikan!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#ecfdf5";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#065f46";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("TOTAL KOTA: Rp 2.500.000 / HARI", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("KOTA BELI TENANG, DESA JUAL SAWAH!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
