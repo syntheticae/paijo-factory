@@ -60,6 +60,7 @@ import { PaijoEp57 } from "./PaijoEp57";
 import { PaijoEp58 } from "./PaijoEp58";
 import { PaijoEp59 } from "./PaijoEp59";
 import { PaijoEp60 } from "./PaijoEp60";
+import { PaijoEp61 } from "./PaijoEp61";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -121,6 +122,7 @@ import ep57Timeline from "./data/ep57_timeline.json";
 import ep58Timeline from "./data/ep58_timeline.json";
 import ep59Timeline from "./data/ep59_timeline.json";
 import ep60Timeline from "./data/ep60_timeline.json";
+import ep61Timeline from "./data/ep61_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -843,6 +845,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP60",
           title: 'Pejuang Komuter "Tua di Jalan" (4 Jam/Hari & Rp 2 Juta/Bulan) vs 7 Menit Sepeda Kampung!',
+        }}
+      />
+      <Composition
+        id="PaijoEp61"
+        component={PaijoEp61}
+        durationInFrames={ep61Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP61",
+          title: '6 Rapat Sehari Belum Kerja (Bahas Rapat Berikutnya!) vs Rembug Kampung 10 Menit Langsung Beres!',
         }}
       />
       <Composition

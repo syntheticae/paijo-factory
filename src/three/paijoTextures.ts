@@ -9522,6 +9522,294 @@ export function getHalteRouteMapTexture(): THREE.CanvasTexture {
   });
 }
 
+// =========================================================================
+// EP 61 — 6 Rapat Sehari vs Rembug Kampung 10 Menit (GoldenEvening 17:10)
+// =========================================================================
+
+/** Smooth 2048x1024 GoldenEvening (17:10) honey-apricot-to-rose-to-cerulean dusk sky dome (calibrated to camera pitch band). */
+export function getGoldenEveningRapatSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_golden_evening_sky", 2048, 1024, (ctx, w, h) => {
+    // Equirectangular horizon sits at y=512 (0.50); camera vertical sky spans ~y=344..512 (0.34..0.50)
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1e3a8a");
+    grad.addColorStop(0.32, "#3b82f6");
+    grad.addColorStop(0.38, "#818cf8");
+    grad.addColorStop(0.43, "#f472b6");
+    grad.addColorStop(0.47, "#fb923c");
+    grad.addColorStop(0.50, "#fbbf24");
+    grad.addColorStop(0.56, "#fde68a");
+    grad.addColorStop(1.0, "#fef9c3");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Silky feathered backlit dusk clouds along y=428..495 (zero crisp oval cutouts)
+    const clouds: Array<[number, number, number, number, string]> = [
+      [220, 456, 320, 34, "rgba(255, 247, 237, 0.34)"],
+      [600, 444, 280, 30, "rgba(254, 215, 170, 0.30)"],
+      [980, 466, 340, 36, "rgba(255, 237, 213, 0.32)"],
+      [1360, 448, 290, 32, "rgba(254, 243, 199, 0.34)"],
+      [1580, 468, 310, 34, "rgba(255, 237, 213, 0.30)"],
+      [1820, 452, 270, 28, "rgba(254, 215, 170, 0.28)"],
+      [1480, 486, 240, 26, "rgba(254, 249, 195, 0.32)"],
+    ];
+    clouds.forEach(([cx, cy, rx, ry, col]) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(rx, ry);
+      const rg = ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1.0);
+      rg.addColorStop(0.0, col);
+      rg.addColorStop(0.55, col.replace(/[\d.]+\)$/, "0.14)"));
+      rg.addColorStop(1.0, col.replace(/[\d.]+\)$/, "0.0)"));
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  });
+}
+
+/** Indonesian white-on-black executive sedan license plate ("B 124P AT"). */
+export function getSedanPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_sedan_plate", 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+    ctx.font = "900 38px sans-serif";
+    ctx.fillText("B 124P AT", w / 2, 54, w - 24);
+    ctx.font = "800 18px sans-serif";
+    ctx.fillText("08 • 29", w / 2, 79, w - 24);
+  });
+}
+
+/** Indonesian rural pickup license plate ("D 9070 GR"). */
+export function getPickupPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_pickup_plate", 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+    ctx.font = "900 38px sans-serif";
+    ctx.fillText("D 9070 GR", w / 2, 54, w - 24);
+    ctx.font = "800 18px sans-serif";
+    ctx.fillText("06 • 29", w / 2, 79, w - 24);
+  });
+}
+
+/** Loc 1 cantilever signboard: GEDUNG "RAPAT TERUS". */
+export function getKantorRapatSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_kantor_rapat_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 33px sans-serif";
+    ctx.fillText('GEDUNG "RAPAT TERUS"', w / 2, 49, w - 40);
+
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("6 RAPAT SEHARI, KERJA NYUSUL!", w / 2, 134, w - 44);
+
+    drawRoundedPanel(ctx, 28, 174, w - 56, 52, 10);
+    ctx.fillStyle = "#0284c7";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("VISI SELARAS • HASILNYA RAPAT LAGI", w / 2, 207, w - 76);
+  });
+}
+
+/** Loc 1 interior lobby whiteboard Easter egg: AGENDA RAPAT HARI INI. */
+export function getWhiteboardRapatTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_whiteboard_rapat", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0284c7";
+    ctx.fillRect(0, 0, w, 58);
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("AGENDA RAPAT HARI INI", w / 2, 39, w - 36);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("1. 09.00: Rapat Siapkan Rapat", 26, 106, w - 52);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fillText("2. 11.00: Pilih Warna Slide", 26, 156, w - 52);
+    ctx.fillStyle = "#1d4ed8";
+    ctx.fillText("3. 14.00: Bikin Jadwal Rapat Besok", 26, 206, w - 52);
+  });
+}
+
+/** Loc 2 cantilever signboard: BALAI "REMBUG KILAT". */
+export function getBalaiRembugSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_balai_rembug_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#166534";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText('BALAI "REMBUG KILAT"', w / 2, 49, w - 40);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("10 MENIT REMBUG, LANGSUNG KERJA!", w / 2, 134, w - 40);
+
+    drawRoundedPanel(ctx, 28, 174, w - 56, 52, 10);
+    ctx.fillStyle = "#d97706";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("TANPA SLIDE • BERES SEBELUM SORE", w / 2, 207, w - 76);
+  });
+}
+
+/** Loc 3 overhead pendopo signboard: PENDOPO DESA • KERJA NYATA. */
+export function getPendopoDesaSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_pendopo_desa_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7c2d12";
+    ctx.fillRect(0, 0, w, 72);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 72, w, 10);
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("PENDOPO DESA • KERJA NYATA", w / 2, 47, w - 36);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("BANYAK RAPAT BUKAN", w / 2, 132, w - 44);
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("BANYAK HASIL!", w / 2, 170, w - 44);
+    ctx.fillStyle = "#334155";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("REMBUG CEPAT • PULANG BERSAMA", w / 2, 218, w - 44);
+  });
+}
+
+/** Loc 3 freestanding poster: REKAP "RAPAT TERUS". */
+export function getRapatPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep61_rapat_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText('REKAP "RAPAT TERUS"', w / 2, 45, w - 40);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• 6 Rapat Sehari = 6 Jam Duduk Doang", 26, 118, w - 52);
+    ctx.fillText("• Hasil Rapat: Bikin Rapat Besok Lagi", 26, 162, w - 52);
+    ctx.fillText("• Kerja Asli: Baru Mulai Lembur Jam 7!", 26, 206, w - 52);
+
+    drawRoundedPanel(ctx, 22, 234, w - 44, 58, 12);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("KAMPUNG: REMBUG 10 MENIT, BERES!", w / 2, 271, w - 60);
+  });
+}
+
+/** Macro phone UI ("rapat"): REKAP "RAPAT TERUS" (numbers synced 1:1 with Ep 61 dialogue). */
+export function getPhoneRapatTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep61_phone_rapat_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.28)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("17:10", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 28px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('REKAP "RAPAT TERUS"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. 09.00 - 17.00: 6 Rapat Sehari", sub: "6 jam duduk penuh tanpa jeda kerja", warn: false, free: false },
+      { title: "2. Bahas Warna Slide & Visi", sub: "Keputusan akhir: rapat lagi besok!", warn: true, free: false },
+      { title: "3. Kerja Asli Baru Mulai Jam 19.00", sub: "Lembur sendirian pas gedung sepi", warn: true, free: false },
+      { title: "4. Kampung: Rembug 10 Menit", sub: "Langsung kerja bareng, sore beres!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("KALENDER PENUH, HASIL KOSONG!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("YANG KERJA: KURSI & PROYEKTOR!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
+
 
 
 
