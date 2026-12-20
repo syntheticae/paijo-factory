@@ -33,10 +33,10 @@ export type EpisodeSatireDirectorProps = {
   timeline: SatireTimelineData;
   hookSceneId: string;
   phoneSceneId: string;
-  screenVariant: "videoai" | "wakil" | "resolusi" | "parkirliar" | "cashless" | "usahafomo" | "kelascuan" | "lokersyarat" | "splitbill" | "ulasanlima" | "pesanmager" | "konserhp";
+  screenVariant: "videoai" | "wakil" | "resolusi" | "parkirliar" | "cashless" | "usahafomo" | "kelascuan" | "lokersyarat" | "splitbill" | "ulasanlima" | "pesanmager" | "konserhp" | "fomoemas";
   lightingRig: React.ReactNode;
   environment: React.ReactNode;
-  propKind: "techCheck" | "campaignSwag" | "plannerBundle" | "parkingReceipt" | "cashlessPouch" | "franchiseKit" | "seminarKit" | "jobFolder" | "splitBillBag" | "reviewParcel" | "magerDelivery" | "concertMerch";
+  propKind: "techCheck" | "campaignSwag" | "plannerBundle" | "parkingReceipt" | "cashlessPouch" | "franchiseKit" | "seminarKit" | "jobFolder" | "splitBillBag" | "reviewParcel" | "magerDelivery" | "concertMerch" | "goldJewelry";
 };
 
 const CameraRig: React.FC<{
@@ -354,6 +354,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingReviewParcelBag={toleHoldProp && propKind === "reviewParcel"}
           holdingMagerDeliveryBag={toleHoldProp && propKind === "magerDelivery"}
           holdingConcertMerchBag={toleHoldProp && propKind === "concertMerch"}
+          holdingGoldJewelryBag={toleHoldProp && propKind === "goldJewelry"}
           sweatProgress={toleSweat}
         />
       </group>

@@ -959,7 +959,8 @@ export const MacroPhoneStage3D: React.FC<{
     | "splitbill"
     | "ulasanlima"
     | "pesanmager"
-    | "konserhp";
+    | "konserhp"
+    | "fomoemas";
 }> = ({ localFrame, tingOffset, screenVariant = "cicilan" }) => {
   const bokehTex = useMemo(() => getMacroBokehBgTexture(), []);
   const screenOn = localFrame >= tingOffset;

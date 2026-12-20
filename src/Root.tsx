@@ -56,6 +56,7 @@ import { PaijoEp53 } from "./PaijoEp53";
 import { PaijoEp54 } from "./PaijoEp54";
 import { PaijoEp55 } from "./PaijoEp55";
 import { PaijoEp56 } from "./PaijoEp56";
+import { PaijoEp57 } from "./PaijoEp57";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -113,6 +114,7 @@ import ep53Timeline from "./data/ep53_timeline.json";
 import ep54Timeline from "./data/ep54_timeline.json";
 import ep55Timeline from "./data/ep55_timeline.json";
 import ep56Timeline from "./data/ep56_timeline.json";
+import ep57Timeline from "./data/ep57_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -787,6 +789,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP56",
           title: 'Loket "Rekam Terus": Bayar Tiket Rp 1,8 Juta, Ujungnya Nonton Konser Lewat Layar Hape!',
+        }}
+      />
+      <Composition
+        id="PaijoEp57"
+        component={PaijoEp57}
+        durationInFrames={ep57Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP57",
+          title: 'Toko "Beli Pucuk": Antre 3 Jam Beli Emas Pas Rekor Rp 3,1 Juta, Harga Jual Kembali Minus Rp 280 Ribu!',
         }}
       />
       <Composition

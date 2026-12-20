@@ -8522,3 +8522,144 @@ export function getPhoneKonserHpTexture(screenOn: boolean): THREE.CanvasTexture 
     ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
   });
 }
+
+export function getTokoEmasSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep57_toko_emas_sky", 1024, 512, (ctx, w, h) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#38bdf8");
+    sky.addColorStop(0.42, "#bae6fd");
+    sky.addColorStop(0.76, "#fef9c3");
+    sky.addColorStop(1, "#fde68a");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const glow = ctx.createRadialGradient(w * 0.72, h * 0.34, 24, w * 0.72, h * 0.34, 280);
+    glow.addColorStop(0, "rgba(255, 251, 235, 0.85)");
+    glow.addColorStop(1, "rgba(254, 240, 138, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    [
+      [180, 128, 96, 22],
+      [230, 118, 62, 18],
+      [510, 96, 110, 20],
+      [810, 152, 88, 18],
+    ].forEach(([cx, cy, rx, ry]) => {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  });
+}
+
+export function getTokoEmasSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep57_toko_emas_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "#065f46";
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+
+    ctx.fillStyle = "#065f46";
+    ctx.fillRect(12, 12, w - 24, 60);
+    ctx.fillStyle = "#d97706";
+    ctx.fillRect(12, 72, w - 24, 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#facc15";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("TOKO LOGAM MULIA • ANTRE SUBUH", w / 2, 50, w - 44);
+
+    ctx.fillStyle = "#064e3b";
+    ctx.font = "900 44px sans-serif";
+    ctx.fillText('TOKO "BELI PUCUK"', w / 2, 144, w - 40);
+
+    drawRoundedPanel(ctx, 24, 174, w - 48, 54, 12);
+    ctx.fillStyle = "#fef3c7";
+    ctx.fill();
+    ctx.fillStyle = "#b45309";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("HARGA MURAH DILEWATI, MAHAL DIANTRE!", w / 2, 209, w - 66);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getTokoEmasPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep57_toko_emas_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = "#065f46";
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+
+    drawRoundedPanel(ctx, 22, 20, w - 44, 58, 12);
+    ctx.fillStyle = "#065f46";
+    ctx.fill();
+    ctx.fillStyle = "#fde047";
+    ctx.textAlign = "center";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("ATURAN INVESTOR FOMO EMAS", w / 2, 58, w - 68);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText('• Harga Turun: "Tunggu Turun Lagi Deh"', 32, 118, w - 64);
+    ctx.fillText("• Harga Rekor: Antre dari Subuh 3 Jam!", 32, 164, w - 64);
+    ctx.fillText("• Butuh Uang Besok: Kaget Harga Jual Kembali!", 32, 210, w - 64);
+
+    drawRoundedPanel(ctx, 26, 236, w - 52, 60, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("NIAT INVESTASI, MALAH RUGI SELISIH!", w / 2, 274, w - 74);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getPhoneFomoEmasTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex("ep57_phone_fomoemas_" + (screenOn ? "on" : "off"), 512, 896, (ctx, w, h) => {
+    ctx.fillStyle = screenOn ? "#f8fafc" : "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    if (!screenOn) return;
+
+    ctx.fillStyle = "#065f46";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#facc15";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("CATATAN BELI EMAS HARI INI", 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Beli 1 Gram (Pas Rekor)", sub: "Rp 3.100.000 (Antre 3 jam dari subuh)", warn: false },
+      { title: "2. Sumber Dana Belanja", sub: "Uang kos & jatah makan bulan ini!", warn: true },
+      { title: "3. Harga Jual Kembali Hari Ini", sub: "Rp 2.820.000 (Selisih minus Rp 280 rb!)", warn: true },
+      { title: "4. Rencana Tahan Emas", sub: "Cuma kuat 2 minggu, langsung kepepet!", warn: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.warn ? "#fee2e2" : "#ecfdf5";
+      ctx.fill();
+      ctx.fillStyle = row.warn ? "#991b1b" : "#065f46";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "800 23px sans-serif";
+    ctx.fillText("STATUS INVESTOR FOMO EMAS:", 48, 666, w - 96);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("BELI DI PUCUK, JUAL PAS KEPEPET!", 48, 728, w - 96);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
