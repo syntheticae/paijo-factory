@@ -58,6 +58,7 @@ concurrency:
 jobs:
   plan-and-bundle:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       episode: ${{ steps.plan.outputs.episode }}
       composition_id: ${{ steps.plan.outputs.composition_id }}
@@ -80,9 +81,13 @@ jobs:
         run: |
           npm ci
           python3 -m pip install --quiet numpy python-dotenv
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
-          sudo apt-get -qq install -y libasound2t64 || sudo apt-get -qq install -y libasound2
+          APT_OPTS='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold'
+          install_pkgs() {
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS update
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2
+          }
+          install_pkgs || (sleep 5 && install_pkgs)
       - name: Cache Remotion Headless Chromium
         uses: actions/cache@v4
         with:
@@ -155,6 +160,7 @@ jobs:
     needs: [plan-and-bundle]
     if: inputs.mode == 'stills'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -176,9 +182,13 @@ jobs:
           restore-keys: |
             remotion-chromium-${{ runner.os }}-
       - run: |
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
-          sudo apt-get -qq install -y libasound2t64 || sudo apt-get -qq install -y libasound2
+          APT_OPTS='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold'
+          install_pkgs() {
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS update
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2
+          }
+          install_pkgs || (sleep 5 && install_pkgs)
       - uses: actions/download-artifact@v4
         with:
           name: shared-bundle-${{ github.run_id }}
@@ -203,6 +213,7 @@ jobs:
     needs: [plan-and-bundle]
     if: inputs.mode == 'full'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -225,9 +236,13 @@ jobs:
             remotion-chromium-${{ runner.os }}-
       - name: Install Headless Chromium Shared Libs
         run: |
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
-          sudo apt-get -qq install -y libasound2t64 || sudo apt-get -qq install -y libasound2
+          APT_OPTS='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold'
+          install_pkgs() {
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS update
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 libcairo2
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2t64 || sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y libasound2
+          }
+          install_pkgs || (sleep 5 && install_pkgs)
       - uses: actions/download-artifact@v4
         with:
           name: shared-bundle-${{ github.run_id }}
@@ -259,6 +274,7 @@ jobs:
     needs: [plan-and-bundle, render-shards]
     if: always() && inputs.mode == 'full' && needs.render-shards.result == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -269,8 +285,12 @@ jobs:
           python-version: "3.12"
       - name: Install FFmpeg, DejaVu Fonts & ffmpeg-skill (MIT)
         run: |
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y ffmpeg fonts-dejavu-core
+          APT_OPTS='-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold'
+          install_pkgs() {
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS update
+            sudo DEBIAN_FRONTEND=noninteractive timeout 180 apt-get -qq $APT_OPTS install -y ffmpeg fonts-dejavu-core
+          }
+          install_pkgs || (sleep 5 && install_pkgs)
           if git ls-remote --tags https://github.com/kajisho5/ffmpeg-skill.git v4.37.2 | grep -q "v4.37.2"; then
             git clone --depth 1 --branch v4.37.2 https://github.com/kajisho5/ffmpeg-skill.git /tmp/ffmpeg-skill
           else
@@ -318,6 +338,7 @@ jobs:
     needs: [plan-and-bundle, render-stills, render-shards, master-and-qa]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Delete Intermediate Bundle, Audio & Raw Shards (Even on Failure)
         env:
