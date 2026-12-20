@@ -8931,3 +8931,62 @@ export function getPhoneSlowLivingTexture(screenOn: boolean): THREE.CanvasTextur
   });
 }
 
+export function getSawahTerraceTexture(): THREE.CanvasTexture {
+  const tex = makeTex("ep58_sawah_terrace", 512, 512, (ctx, w, h) => {
+    // Deep moist emerald-olive paddy base (zero cyan/blue, zero harsh bright stripes)
+    const baseGrad = ctx.createLinearGradient(0, 0, 0, h);
+    baseGrad.addColorStop(0, "#355d20");
+    baseGrad.addColorStop(0.5, "#3f6e25");
+    baseGrad.addColorStop(1, "#355d20");
+    ctx.fillStyle = baseGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Organic mottled foliage depth underneath rice stalks
+    for (let i = 0; i < 620; i++) {
+      const px = (i * 73) % w;
+      const py = (i * 137) % h;
+      const rw = 14 + (i % 18);
+      const rh = 10 + (i % 14);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(42, 74, 22, 0.34)" : "rgba(77, 134, 38, 0.24)";
+      ctx.fillRect(px, py, rw, rh);
+    }
+
+    // Soft dense swaying rice-stalk blades covering the entire terrace
+    const bladePalette = ["#3d7e24", "#4d912a", "#5ca330", "#468927"];
+    const rows = 18;
+    for (let r = 0; r < rows; r++) {
+      const rowY = (r + 0.5) * (h / rows);
+      ctx.fillStyle = r % 2 === 0 ? "rgba(62, 118, 32, 0.26)" : "rgba(78, 140, 38, 0.22)";
+      ctx.fillRect(0, rowY - 11, w, 22);
+
+      for (let x = 0; x < w; x += 5) {
+        const seed = (r * 97 + x * 13) % 101;
+        const lean = ((seed % 11) - 5) * 1.25;
+        const bh = 18 + (seed % 14);
+        const col = bladePalette[(r + x) % bladePalette.length];
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(x, rowY + 9);
+        ctx.quadraticCurveTo(x + lean * 0.55, rowY - bh * 0.45, x + lean, rowY - bh);
+        ctx.stroke();
+
+        // Subtle sunlit leaf highlight
+        if (seed % 4 === 0) {
+          ctx.strokeStyle = "#86c43a";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(x + lean * 0.6, rowY - bh * 0.6);
+          ctx.lineTo(x + lean, rowY - bh);
+          ctx.stroke();
+        }
+      }
+    }
+  });
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(8, 2);
+  return tex;
+}
+
+
