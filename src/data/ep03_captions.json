@@ -1,0 +1,1109 @@
+[
+  {
+    "text": "Malam-malam",
+    "clean": "malammalam",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 80.0,
+    "endMs": 533.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "nyapu",
+    "clean": "nyapu",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 533.7,
+    "endMs": 778.0,
+    "highlight": "punch"
+  },
+  {
+    "text": "teras",
+    "clean": "teras",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 778.0,
+    "endMs": 1000.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "biar",
+    "clean": "biar",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 1000.8,
+    "endMs": 1227.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "besok",
+    "clean": "besok",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 1227.9,
+    "endMs": 1456.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "pagi",
+    "clean": "pagi",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 1456.3,
+    "endMs": 1695.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "langsung",
+    "clean": "langsung",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 1695.2,
+    "endMs": 1917.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "kinclong,",
+    "clean": "kinclong",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 1917.4,
+    "endMs": 2217.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "Jo!",
+    "clean": "jo",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 2217.8,
+    "endMs": 2391.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "Eh,",
+    "clean": "eh",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 2391.2,
+    "endMs": 2552.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "kenapa",
+    "clean": "kenapa",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 2552.3,
+    "endMs": 3493.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "muka",
+    "clean": "muka",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 3493.4,
+    "endMs": 3749.5,
+    "highlight": "accent"
+  },
+  {
+    "text": "lo",
+    "clean": "lo",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 3749.5,
+    "endMs": 3860.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "langsung",
+    "clean": "langsung",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 3860.7,
+    "endMs": 4087.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "serius",
+    "clean": "serius",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 4087.4,
+    "endMs": 4317.5,
+    "highlight": "punch"
+  },
+  {
+    "text": "gitu?",
+    "clean": "gitu",
+    "sceneId": "hook_nyapu",
+    "speaker": "tole",
+    "startMs": 4317.5,
+    "endMs": 4620.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "Waduh,",
+    "clean": "waduh",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 4819.5,
+    "endMs": 5356.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "Le,",
+    "clean": "le",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 5356.9,
+    "endMs": 5619.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "berhenti",
+    "clean": "berhenti",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 5619.3,
+    "endMs": 6162.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "dulu!",
+    "clean": "dulu",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 6162.3,
+    "endMs": 6946.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "Kata",
+    "clean": "kata",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 6946.9,
+    "endMs": 7719.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "orang",
+    "clean": "orang",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 7719.2,
+    "endMs": 8632.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "tua",
+    "clean": "tua",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 8632.3,
+    "endMs": 8816.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "zaman",
+    "clean": "zaman",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 8816.7,
+    "endMs": 9277.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "dulu,",
+    "clean": "dulu",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 9277.6,
+    "endMs": 9785.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "jangan",
+    "clean": "jangan",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 9785.8,
+    "endMs": 10253.0,
+    "highlight": "punch"
+  },
+  {
+    "text": "nyapu",
+    "clean": "nyapu",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 10253.0,
+    "endMs": 10935.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "malam-malam!",
+    "clean": "malammalam",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 10935.8,
+    "endMs": 11825.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "Katanya",
+    "clean": "katanya",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 11825.7,
+    "endMs": 12368.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "nanti",
+    "clean": "nanti",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 12368.8,
+    "endMs": 13239.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "rezeki",
+    "clean": "rezeki",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 13239.7,
+    "endMs": 13859.5,
+    "highlight": "punch"
+  },
+  {
+    "text": "lo",
+    "clean": "lo",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 13859.5,
+    "endMs": 14147.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "seret,",
+    "clean": "seret",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 14147.6,
+    "endMs": 14652.2,
+    "highlight": "punch"
+  },
+  {
+    "text": "malah",
+    "clean": "malah",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 14652.2,
+    "endMs": 15073.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "bisa",
+    "clean": "bisa",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 15073.0,
+    "endMs": 15884.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "ikut",
+    "clean": "ikut",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 15884.8,
+    "endMs": 16278.1,
+    "highlight": "accent"
+  },
+  {
+    "text": "kesapu",
+    "clean": "kesapu",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 16278.1,
+    "endMs": 17065.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "keluar!",
+    "clean": "keluar",
+    "sceneId": "paijo_pamali",
+    "speaker": "paijo",
+    "startMs": 17065.2,
+    "endMs": 17699.5,
+    "highlight": "accent"
+  },
+  {
+    "text": "Hah,",
+    "clean": "hah",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 17889.7,
+    "endMs": 18272.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "seriusan?",
+    "clean": "seriusan",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 18272.7,
+    "endMs": 19038.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "Emang",
+    "clean": "emang",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 19038.9,
+    "endMs": 19297.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "rezeki",
+    "clean": "rezeki",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 19297.3,
+    "endMs": 20103.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "punya",
+    "clean": "punya",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 20103.8,
+    "endMs": 20427.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "jam",
+    "clean": "jam",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 20427.3,
+    "endMs": 20555.0,
+    "highlight": "punch"
+  },
+  {
+    "text": "operasional",
+    "clean": "operasional",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 20555.0,
+    "endMs": 21292.9,
+    "highlight": "punch"
+  },
+  {
+    "text": "apa",
+    "clean": "apa",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 21292.9,
+    "endMs": 21566.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "gimana,",
+    "clean": "gimana",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 21566.0,
+    "endMs": 22060.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "Jo?",
+    "clean": "jo",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 22060.4,
+    "endMs": 22246.1,
+    "highlight": "accent"
+  },
+  {
+    "text": "Masa",
+    "clean": "masa",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 22246.1,
+    "endMs": 23078.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "cuma",
+    "clean": "cuma",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 23078.4,
+    "endMs": 23529.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "gara-gara",
+    "clean": "garagara",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 23529.2,
+    "endMs": 24048.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "bersihin",
+    "clean": "bersihin",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 24048.4,
+    "endMs": 24433.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "debu",
+    "clean": "debu",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 24433.2,
+    "endMs": 24693.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "jam",
+    "clean": "jam",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 24693.4,
+    "endMs": 24830.4,
+    "highlight": "punch"
+  },
+  {
+    "text": "delapan",
+    "clean": "delapan",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 24830.4,
+    "endMs": 25254.1,
+    "highlight": "punch"
+  },
+  {
+    "text": "malam,",
+    "clean": "malam",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 25254.1,
+    "endMs": 25566.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "rezeki",
+    "clean": "rezeki",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 25566.8,
+    "endMs": 26267.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "langsung",
+    "clean": "langsung",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 26267.2,
+    "endMs": 26574.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "kabur?",
+    "clean": "kabur",
+    "sceneId": "tole_bingung",
+    "speaker": "tole",
+    "startMs": 26574.3,
+    "endMs": 27019.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "Bukan",
+    "clean": "bukan",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 27403.6,
+    "endMs": 27716.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "rezekinya",
+    "clean": "rezekinya",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 27716.3,
+    "endMs": 28387.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "yang",
+    "clean": "yang",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 28387.7,
+    "endMs": 28552.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "takut",
+    "clean": "takut",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 28552.3,
+    "endMs": 28981.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "sapu,",
+    "clean": "sapu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 28981.2,
+    "endMs": 29332.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "Le!",
+    "clean": "le",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 29332.7,
+    "endMs": 29906.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "Zaman",
+    "clean": "zaman",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 29906.9,
+    "endMs": 30193.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "dulu",
+    "clean": "dulu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 30193.8,
+    "endMs": 30480.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "rumah",
+    "clean": "rumah",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 30480.7,
+    "endMs": 30840.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "belum",
+    "clean": "belum",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 30840.2,
+    "endMs": 31127.1,
+    "highlight": "accent"
+  },
+  {
+    "text": "ada",
+    "clean": "ada",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 31127.1,
+    "endMs": 31414.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "lampu",
+    "clean": "lampu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 31414.6,
+    "endMs": 31778.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "terang.",
+    "clean": "terang",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 31778.8,
+    "endMs": 32074.2,
+    "highlight": "punch"
+  },
+  {
+    "text": "Kalau",
+    "clean": "kalau",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 32074.2,
+    "endMs": 32825.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "nyapu",
+    "clean": "nyapu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 32825.9,
+    "endMs": 33197.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "gelap-gelapan,",
+    "clean": "gelapgelapan",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 33197.4,
+    "endMs": 34473.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "bukan",
+    "clean": "bukan",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 34473.0,
+    "endMs": 34777.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "cuma",
+    "clean": "cuma",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 34777.6,
+    "endMs": 35065.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "debu",
+    "clean": "debu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 35065.6,
+    "endMs": 35353.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "yang",
+    "clean": "yang",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 35353.4,
+    "endMs": 35496.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "kebuang,",
+    "clean": "kebuang",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 35496.9,
+    "endMs": 36004.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "duit",
+    "clean": "duit",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 36004.9,
+    "endMs": 36414.7,
+    "highlight": "punch"
+  },
+  {
+    "text": "jatuh",
+    "clean": "jatuh",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 36414.7,
+    "endMs": 36752.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "juga",
+    "clean": "juga",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 36752.6,
+    "endMs": 37129.4,
+    "highlight": "accent"
+  },
+  {
+    "text": "ikut",
+    "clean": "ikut",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 37129.4,
+    "endMs": 37461.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "kesapu!",
+    "clean": "kesapu",
+    "sceneId": "paijo_logika",
+    "speaker": "paijo",
+    "startMs": 37461.8,
+    "endMs": 38163.6,
+    "highlight": "punch"
+  },
+  {
+    "text": "Oh",
+    "clean": "oh",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 40323.8,
+    "endMs": 40807.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "iya",
+    "clean": "iya",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 40807.2,
+    "endMs": 41116.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "juga",
+    "clean": "juga",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 41116.8,
+    "endMs": 41423.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "ya!",
+    "clean": "ya",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 41423.8,
+    "endMs": 41646.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "Pantesan",
+    "clean": "pantesan",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 41646.3,
+    "endMs": 42477.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "kemaren",
+    "clean": "kemaren",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 42477.6,
+    "endMs": 43019.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "koin",
+    "clean": "koin",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 43019.2,
+    "endMs": 43172.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "parkir",
+    "clean": "parkir",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 43172.8,
+    "endMs": 43575.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "gue",
+    "clean": "gue",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 43575.7,
+    "endMs": 43729.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "di",
+    "clean": "di",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 43729.6,
+    "endMs": 43883.1,
+    "highlight": "accent"
+  },
+  {
+    "text": "teras",
+    "clean": "teras",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 43883.1,
+    "endMs": 44234.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "mendadak",
+    "clean": "mendadak",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 44234.7,
+    "endMs": 44751.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "hilang!",
+    "clean": "hilang",
+    "sceneId": "tole_kaget",
+    "speaker": "tole",
+    "startMs": 44751.8,
+    "endMs": 45203.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "Nah",
+    "clean": "nah",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 45393.4,
+    "endMs": 45588.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "kan",
+    "clean": "kan",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 45588.7,
+    "endMs": 45784.3,
+    "highlight": "accent"
+  },
+  {
+    "text": "ketahuan!",
+    "clean": "ketahuan",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 45784.3,
+    "endMs": 46688.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "Nyapu",
+    "clean": "nyapu",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 46688.7,
+    "endMs": 47360.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "malam",
+    "clean": "malam",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 47360.2,
+    "endMs": 47672.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "zaman",
+    "clean": "zaman",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 47672.6,
+    "endMs": 48524.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "sekarang",
+    "clean": "sekarang",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 48524.6,
+    "endMs": 49028.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "mah",
+    "clean": "mah",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 49028.2,
+    "endMs": 49184.5,
+    "highlight": "accent"
+  },
+  {
+    "text": "aman",
+    "clean": "aman",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 49184.5,
+    "endMs": 49507.0,
+    "highlight": "punch"
+  },
+  {
+    "text": "asal",
+    "clean": "asal",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 49507.0,
+    "endMs": 49821.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "lampunya",
+    "clean": "lampunya",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 49821.2,
+    "endMs": 50402.5,
+    "highlight": "accent"
+  },
+  {
+    "text": "terang.",
+    "clean": "terang",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 50402.5,
+    "endMs": 50730.9,
+    "highlight": "punch"
+  },
+  {
+    "text": "Yang",
+    "clean": "yang",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 50730.9,
+    "endMs": 50947.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "bikin",
+    "clean": "bikin",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 50947.8,
+    "endMs": 51552.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "rezeki",
+    "clean": "rezeki",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 51552.0,
+    "endMs": 52280.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "seret",
+    "clean": "seret",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 52280.0,
+    "endMs": 52612.0,
+    "highlight": "accent"
+  },
+  {
+    "text": "tuh",
+    "clean": "tuh",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 52612.0,
+    "endMs": 52821.7,
+    "highlight": "accent"
+  },
+  {
+    "text": "bukan",
+    "clean": "bukan",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 52821.7,
+    "endMs": 53136.6,
+    "highlight": "accent"
+  },
+  {
+    "text": "sapunya,",
+    "clean": "sapunya",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 53136.6,
+    "endMs": 54009.8,
+    "highlight": "accent"
+  },
+  {
+    "text": "tapi",
+    "clean": "tapi",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 54009.8,
+    "endMs": 54381.9,
+    "highlight": "accent"
+  },
+  {
+    "text": "kamar",
+    "clean": "kamar",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 54381.9,
+    "endMs": 54725.1,
+    "highlight": "accent"
+  },
+  {
+    "text": "berantakan",
+    "clean": "berantakan",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 54725.1,
+    "endMs": 55656.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "terus",
+    "clean": "terus",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 55656.2,
+    "endMs": 56005.2,
+    "highlight": "accent"
+  },
+  {
+    "text": "bangunnya",
+    "clean": "bangunnya",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 56005.2,
+    "endMs": 56498.8,
+    "highlight": "punch"
+  },
+  {
+    "text": "kesiangan!",
+    "clean": "kesiangan",
+    "sceneId": "punchline",
+    "speaker": "paijo",
+    "startMs": 56498.8,
+    "endMs": 58083.4,
+    "highlight": "punch"
+  }
+]

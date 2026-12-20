@@ -1,0 +1,71 @@
+# Allowlist-first public repo boundary for syntheticae/paijo-factory
+# Ignore everything by default so .env, Final/*.mp4, brain/, tools/, 3d-studio/, and large WAVs can NEVER leak.
+*
+
+# Core repository metadata & CI workflows
+!.gitignore
+!package.json
+!package-lock.json
+!remotion.config.ts
+!tsconfig.json
+!README.md
+!.github/
+!.github/**
+
+# Remotion & Three.js source code + episode timelines/captions
+!src/
+!src/**
+
+# Pipeline scripts (Python + CommonJS/ESM Node)
+!scripts/
+!scripts/*.py
+!scripts/*.js
+!scripts/*.mjs
+
+# Automated unit tests
+!tests/
+!tests/*.mjs
+
+# Brand logo, shared SFX WAVs, and active episode lossless FLAC dialogue only
+!public/
+!public/logo_paijo.png
+!public/audio/
+!public/audio/sfx_*.wav
+!public/audio/active/
+!public/audio/active/*.flac
+
+# Explicit hard-deny safety net (even if someone edits allowlist above)
+*.env
+*.env.*
+.env*
+Final/
+out/
+brain/
+tools/
+3d-studio/
+assets/
+episodes/
+.agents/
+AGENTS.md
+CREATIVE_BRIEF.md
+public/models/
+public/audio/ep*.wav
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.glb
+*.gltf
+*.enc
+*.zip
+*.csv
+*.tsv
+*.bat
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+node_modules/
+__pycache__/
+*.pyc

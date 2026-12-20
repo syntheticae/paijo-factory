@@ -1,0 +1,35 @@
+{
+  "name": "paijo-video",
+  "version": "2.0.0",
+  "description": "Paijo Modular 3D Claymation (Three.js + Remotion) vertical short-form video project",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@types/three": "^0.187.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "lint": "tsc --noEmit",
+    "preflight": "node scripts/preflight-public-repo.js",
+    "test": "node --test tests/cloud-pipeline.test.mjs"
+  }
+}
