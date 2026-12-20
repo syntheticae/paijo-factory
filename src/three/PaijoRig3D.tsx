@@ -23,7 +23,7 @@ import {
   getPixarSkinTexture,
   getSkinMicroBumpTexture,
 } from "./characterTextures";
-import { FishingRodProp3D, TehPociCupProp3D } from "./VillageWorldExtras3D";
+import { FishingRodProp3D, KopiKampungMugProp3D, TehPociCupProp3D } from "./VillageWorldExtras3D";
 
 export type ArmPose3D = {
   shoulderX?: number;
@@ -69,6 +69,7 @@ export type PaijoRig3DProps = {
   esTehShake?: number;
   holdingFishingRod?: boolean;
   holdingTehPoci?: boolean;
+  holdingKopiMug?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1103,6 +1104,7 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   esTehShake = 0,
   holdingFishingRod = false,
   holdingTehPoci = false,
+  holdingKopiMug = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1616,6 +1618,14 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
                     rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
                   >
                     <TehPociCupProp3D frame={frame} />
+                  </group>
+                )}
+                {holdingKopiMug && (
+                  <group
+                    position={[-0.044, -0.032, 0.02]}
+                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
+                  >
+                    <KopiKampungMugProp3D frame={frame} />
                   </group>
                 )}
               </group>

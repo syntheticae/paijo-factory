@@ -43,7 +43,7 @@ import { ReviewParcelBagProp3D } from "./TerasAgenUlasanAssets3D";
 import { MagerDeliveryBagProp3D } from "./TerasWarungMagerAssets3D";
 import { ConcertMerchBagProp3D } from "./TerasLoketKonserAssets3D";
 import { GoldJewelryBagProp3D } from "./TerasTokoEmasAssets3D";
-import { MatchaCarrierProp3D, ResortToteProp3D } from "./VillageWorldExtras3D";
+import { CommuterBagProp3D, MatchaCarrierProp3D, ResortToteProp3D } from "./VillageWorldExtras3D";
 import { AlarmClockProp3D } from "./TerasLaundryAssets3D";
 import { GorenganBagProp3D } from "./TokoGorenganAssets3D";
 import { BookStackProp3D } from "./TerasPerpusAssets3D";
@@ -110,6 +110,7 @@ import {
   getPhoneFomoEmasTexture,
   getPhoneSlowLivingTexture,
   getPhoneMatchaTexture,
+  getPhoneKomuterTexture,
   getPhoneNongkrongTexture,
   getPhoneOtwTexture,
   getPhonePaketTexture,
@@ -232,7 +233,8 @@ export type ToleRig3DProps = {
     | "konserhp"
     | "fomoemas"
     | "slowliving"
-    | "matcha";
+    | "matcha"
+    | "komuter";
   sweatProgress?: number;
   holdingBroom?: boolean;
   broomSweep?: number;
@@ -291,6 +293,7 @@ export type ToleRig3DProps = {
   holdingGoldJewelryBag?: boolean;
   holdingResortTote?: boolean;
   holdingMatchaCarrier?: boolean;
+  holdingCommuterBag?: boolean;
 };
 
 const TOLE_SKIN_HEX = "#f2be98";
@@ -373,7 +376,8 @@ export const PhoneProp3D: React.FC<{
     | "konserhp"
     | "fomoemas"
     | "slowliving"
-    | "matcha";
+    | "matcha"
+    | "komuter";
 }> = ({ facingBack = true, screenOn = false, scale = 1, screenVariant = "cicilan" }) => {
   const screenTex = useMemo(
     () =>
@@ -491,6 +495,8 @@ export const PhoneProp3D: React.FC<{
         ? getPhoneSlowLivingTexture(screenOn)
         : screenVariant === "matcha"
         ? getPhoneMatchaTexture(screenOn)
+        : screenVariant === "komuter"
+        ? getPhoneKomuterTexture(screenOn)
         : getPhoneCicilanTexture(screenOn),
     [screenOn, screenVariant]
   );
@@ -1800,6 +1806,7 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
   holdingGoldJewelryBag = false,
   holdingResortTote = false,
   holdingMatchaCarrier = false,
+  holdingCommuterBag = false,
 }) => {
   const geos = useMemo(() => getToleGeos(), []);
 
@@ -3211,6 +3218,18 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
                   ]}
                 >
                   <MatchaCarrierProp3D />
+                </group>
+              )}
+              {holdingCommuterBag && (
+                <group
+                  position={[0.004, -0.226, 0.014]}
+                  rotation={[
+                    -(rArm.shoulderX + rArm.elbowX),
+                    -0.15,
+                    -(rArm.shoulderZ + rArm.elbowZ),
+                  ]}
+                >
+                  <CommuterBagProp3D />
                 </group>
               )}
             </group>

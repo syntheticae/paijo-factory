@@ -17,6 +17,7 @@ import {
 } from "./characterSculpt";
 import { getSkinMicroBumpTexture } from "./characterTextures";
 import {
+  getAngkotPlateTexture,
   getBambooTexture,
   getGerobakTehPociSignTexture,
   getScooterPlateTexture,
@@ -1247,4 +1248,324 @@ export const TehPociCupProp3D: React.FC<{ frame?: number }> = ({ frame = 0 }) =>
     })}
   </group>
 );
+
+// =========================================================================
+// EP 60 Reusable Vehicles & Props — Angkot, Sepeda Onthel, Commuter Bag, Kopi Mug
+// =========================================================================
+
+/**
+ * Reusable Indonesian turquoise commuter minibus ("Angkot", plate "B 741N KJ").
+ * All 4 tires rest strictly flush on y = 0 (wheelR = 0.24, center y = 0.24).
+ */
+export const AngkotKomuterVan3D: React.FC<{
+  position?: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1 }) => {
+  const plateTex = useMemo(() => getAngkotPlateTexture(), []);
+  const bodyMat = useMemo(
+    () => new THREE.MeshPhysicalMaterial({ color: "#0284c7", roughness: 0.34, metalness: 0.16, clearcoat: 0.65 }),
+    []
+  );
+  const stripeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#facc15", roughness: 0.42 }), []);
+  const glassMat = useMemo(
+    () => new THREE.MeshPhysicalMaterial({ color: "#0f172a", roughness: 0.14, metalness: 0.25, clearcoat: 0.9 }),
+    []
+  );
+  const tireMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#18181b", roughness: 0.88 }), []);
+  const rimMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#cbd5e1", roughness: 0.3, metalness: 0.72 }), []);
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Lower body hull */}
+      <mesh position={[0, 0.76, 0]} material={bodyMat} castShadow receiveShadow>
+        <boxGeometry args={[1.46, 0.88, 2.86]} />
+      </mesh>
+      {/* Yellow Indonesian angkot route stripe wrapping sides + bumpers */}
+      <mesh position={[0, 0.56, 0]} material={stripeMat} castShadow>
+        <boxGeometry args={[1.49, 0.14, 2.89]} />
+      </mesh>
+      {/* Upper cabin & roof */}
+      <mesh position={[0, 1.44, -0.06]} material={bodyMat} castShadow>
+        <boxGeometry args={[1.38, 0.58, 2.66]} />
+      </mesh>
+      <mesh position={[0, 1.76, -0.06]} material={stripeMat} castShadow>
+        <boxGeometry args={[1.3, 0.08, 2.52]} />
+      </mesh>
+      {/* Roof luggage rail */}
+      {[-0.56, 0.56].map((rx, idx) => (
+        <mesh key={idx} position={[rx, 1.84, -0.18]} material={rimMat}>
+          <boxGeometry args={[0.04, 0.08, 1.9]} />
+        </mesh>
+      ))}
+      {/* Tinted windshield, rear & side windows */}
+      <mesh position={[0, 1.44, 1.28]} material={glassMat}>
+        <boxGeometry args={[1.22, 0.42, 0.04]} />
+      </mesh>
+      <mesh position={[0, 1.44, -1.4]} material={glassMat}>
+        <boxGeometry args={[1.18, 0.4, 0.04]} />
+      </mesh>
+      {[-0.7, 0.7].map((sx, idx) => (
+        <mesh key={idx} position={[sx, 1.44, -0.06]} material={glassMat}>
+          <boxGeometry args={[0.04, 0.4, 2.28]} />
+        </mesh>
+      ))}
+      {/* Glowing warm headlights & front grille */}
+      <mesh position={[0, 0.62, 1.44]} material={rimMat}>
+        <boxGeometry args={[0.66, 0.18, 0.04]} />
+      </mesh>
+      {[-0.5, 0.5].map((hx, idx) => (
+        <mesh key={idx} position={[hx, 0.66, 1.445]}>
+          <boxGeometry args={[0.24, 0.14, 0.04]} />
+          <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={1.6} />
+        </mesh>
+      ))}
+      {/* Red glowing taillights */}
+      {[-0.52, 0.52].map((tx, idx) => (
+        <mesh key={idx} position={[tx, 0.68, -1.445]}>
+          <boxGeometry args={[0.22, 0.14, 0.04]} />
+          <meshStandardMaterial color="#fecaca" emissive="#ef4444" emissiveIntensity={1.3} />
+        </mesh>
+      ))}
+      {/* Front & rear yellow plates ("B 741N KJ") */}
+      <mesh position={[0, 0.4, 1.45]}>
+        <planeGeometry args={[0.42, 0.15]} />
+        <meshBasicMaterial map={plateTex} />
+      </mesh>
+      <mesh position={[0, 0.4, -1.45]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.42, 0.15]} />
+        <meshBasicMaterial map={plateTex} />
+      </mesh>
+      {/* 4 Wheels strictly flush on y = 0 (radius = 0.24, center y = 0.24) */}
+      {[
+        [-0.72, 0.88],
+        [0.72, 0.88],
+        [-0.72, -0.88],
+        [0.72, -0.88],
+      ].map(([wx, wz], idx) => (
+        <group key={idx} position={[wx, 0.24, wz]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={tireMat} castShadow>
+            <cylinderGeometry args={[0.24, 0.24, 0.16, 18]} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={rimMat}>
+            <cylinderGeometry args={[0.13, 0.13, 0.175, 12]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/**
+ * Reusable classic Indonesian village bicycle ("Sepeda Onthel/Jengki").
+ * Both spoked wheels (wheelR = 0.28, center y = 0.28) and kickstand ground strictly flush on y = 0.
+ */
+export const VillageBicycle3D: React.FC<{
+  position?: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+  frameColor?: string;
+}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, frameColor = "#7f1d1d" }) => {
+  const frameMat = useMemo(() => new THREE.MeshStandardMaterial({ color: frameColor, roughness: 0.4, metalness: 0.28 }), [frameColor]);
+  const chromeMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#cbd5e1", roughness: 0.26, metalness: 0.78 }), []);
+  const tireMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#18181b", roughness: 0.88 }), []);
+  const leatherMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#78350f", roughness: 0.68 }), []);
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Front & Rear spoked wheels strictly resting on y = 0 */}
+      {[-0.44, 0.44].map((wz, idx) => (
+        <group key={idx} position={[0, 0.28, wz]}>
+          <mesh rotation={[0, Math.PI / 2, 0]} material={tireMat} castShadow>
+            <torusGeometry args={[0.255, 0.025, 10, 24]} />
+          </mesh>
+          <mesh rotation={[0, Math.PI / 2, 0]} material={chromeMat}>
+            <torusGeometry args={[0.23, 0.01, 6, 20]} />
+          </mesh>
+          {[0, 1, 2, 3].map((si) => (
+            <mesh key={si} rotation={[si * (Math.PI / 4), 0, 0]} material={chromeMat}>
+              <cylinderGeometry args={[0.005, 0.005, 0.46, 5]} />
+            </mesh>
+          ))}
+          <mesh rotation={[0, 0, Math.PI / 2]} material={chromeMat}>
+            <cylinderGeometry args={[0.028, 0.028, 0.09, 10]} />
+          </mesh>
+        </group>
+      ))}
+      {/* Classic diamond/jengki tubular steel frame */}
+      <mesh position={[0, 0.56, -0.02]} rotation={[Math.PI / 2 + 0.14, 0, 0]} material={frameMat} castShadow>
+        <cylinderGeometry args={[0.018, 0.018, 0.58, 8]} />
+      </mesh>
+      <mesh position={[0, 0.44, 0.14]} rotation={[0.72, 0, 0]} material={frameMat} castShadow>
+        <cylinderGeometry args={[0.02, 0.02, 0.54, 8]} />
+      </mesh>
+      <mesh position={[0, 0.52, -0.18]} rotation={[0.22, 0, 0]} material={frameMat} castShadow>
+        <cylinderGeometry args={[0.019, 0.019, 0.5, 8]} />
+      </mesh>
+      {/* Rear stays & fork */}
+      {[-0.04, 0.04].map((sx, idx) => (
+        <React.Fragment key={idx}>
+          <mesh position={[sx, 0.46, 0.40]} rotation={[0.18, 0, 0]} material={frameMat} castShadow>
+            <cylinderGeometry args={[0.012, 0.012, 0.42, 6]} />
+          </mesh>
+          <mesh position={[sx, 0.42, -0.32]} rotation={[-0.65, 0, 0]} material={frameMat}>
+            <cylinderGeometry args={[0.012, 0.012, 0.4, 6]} />
+          </mesh>
+        </React.Fragment>
+      ))}
+      {/* Leather saddle */}
+      <mesh position={[0, 0.78, -0.22]} scale={[1.1, 0.5, 1.5]} material={leatherMat} castShadow>
+        <sphereGeometry args={[0.075, 10, 8]} />
+      </mesh>
+      {/* Handlebar stem + curved chrome bar + rubber grips */}
+      <mesh position={[0, 0.76, 0.34]} rotation={[-0.12, 0, 0]} material={chromeMat} castShadow>
+        <cylinderGeometry args={[0.014, 0.014, 0.28, 8]} />
+      </mesh>
+      <mesh position={[0, 0.88, 0.31]} rotation={[0, 0, Math.PI / 2]} material={chromeMat} castShadow>
+        <cylinderGeometry args={[0.012, 0.012, 0.48, 8]} />
+      </mesh>
+      {[-0.22, 0.22].map((gx, idx) => (
+        <mesh key={idx} position={[gx, 0.88, 0.29]} rotation={[Math.PI / 2, 0, 0]} material={leatherMat}>
+          <cylinderGeometry args={[0.017, 0.017, 0.09, 8]} />
+        </mesh>
+      ))}
+      {/* Warm glowing vintage dynamo headlamp */}
+      <mesh position={[0, 0.74, 0.44]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.036, 0.028, 0.06, 10]} />
+        <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={1.6} />
+      </mesh>
+      {/* Front woven rattan basket w/ trim rim & fresh green veggies */}
+      <group position={[0, 0.68, 0.49]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.24, 0.16, 0.18]} />
+          <meshStandardMaterial color="#b48454" roughness={0.86} />
+        </mesh>
+        {/* Woven dark rattan rim + horizontal bands */}
+        <mesh position={[0, 0.08, 0]}>
+          <boxGeometry args={[0.256, 0.022, 0.196]} />
+          <meshStandardMaterial color="#784c27" roughness={0.84} />
+        </mesh>
+        <mesh position={[0, 0.0, 0]}>
+          <boxGeometry args={[0.246, 0.016, 0.186]} />
+          <meshStandardMaterial color="#8c5a30" roughness={0.86} />
+        </mesh>
+        <mesh position={[-0.045, 0.105, 0]}>
+          <sphereGeometry args={[0.052, 8, 6]} />
+          <meshStandardMaterial color="#16a34a" roughness={0.85} />
+        </mesh>
+        <mesh position={[0.048, 0.098, 0.02]}>
+          <sphereGeometry args={[0.044, 8, 6]} />
+          <meshStandardMaterial color="#ea580c" roughness={0.78} />
+        </mesh>
+        <mesh position={[-0.02, 0.125, -0.02]} rotation={[0.3, 0.2, 0.5]}>
+          <boxGeometry args={[0.025, 0.06, 0.012]} />
+          <meshStandardMaterial color="#22c55e" roughness={0.8} />
+        </mesh>
+      </group>
+      {/* Rear luggage rack */}
+      <mesh position={[0, 0.59, -0.44]} material={chromeMat} castShadow>
+        <boxGeometry args={[0.16, 0.02, 0.36]} />
+      </mesh>
+      {/* Grounded kickstand touching y = 0 */}
+      <mesh position={[-0.09, 0.14, -0.14]} rotation={[0.12, 0, 0.38]} material={chromeMat}>
+        <cylinderGeometry args={[0.008, 0.008, 0.3, 6]} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Tole's right-hand commuter laptop tote with dangling office ID lanyard & compact umbrella
+ * (strict Seated-Prop Rule v4.2: body shifted outward to x = 0.056 >= 0.048).
+ */
+export const CommuterBagProp3D: React.FC = () => (
+  <group>
+    <mesh position={[0.012, -0.01, 0]} rotation={[0, Math.PI / 2, 0]} castShadow>
+      <torusGeometry args={[0.018, 0.0046, 8, 16]} />
+      <meshStandardMaterial color="#1e293b" roughness={0.7} />
+    </mesh>
+    {[-0.018, 0.018].map((zOff, i) => (
+      <mesh key={i} position={[0.034, -0.031, zOff]} rotation={[0, 0, Math.PI / 4]} castShadow>
+        <cylinderGeometry args={[0.0042, 0.0042, 0.056, 6]} />
+        <meshStandardMaterial color="#334155" roughness={0.7} />
+      </mesh>
+    ))}
+    <group position={[0.056, -0.105, 0.008]} rotation={[0.04, 0.14, -0.05]}>
+      {/* Brightened steel-blue commuter laptop bag (reads clearly against twilight!) */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[0.162, 0.132, 0.088]} />
+        <meshStandardMaterial color="#2563eb" roughness={0.7} />
+      </mesh>
+      {/* Front zipper pocket flap + silver zipper trim */}
+      <mesh position={[0, -0.014, 0.046]}>
+        <boxGeometry args={[0.138, 0.072, 0.012]} />
+        <meshStandardMaterial color="#1e3a5f" roughness={0.62} />
+      </mesh>
+      <mesh position={[0, 0.02, 0.053]}>
+        <boxGeometry args={[0.128, 0.007, 0.004]} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.35} metalness={0.5} />
+      </mesh>
+      {/* Office ID badge peeking on yellow lanyard */}
+      <mesh position={[0.032, 0.064, 0.048]} rotation={[0, 0, -0.18]}>
+        <boxGeometry args={[0.032, 0.046, 0.005]} />
+        <meshStandardMaterial color="#f8fafc" roughness={0.42} />
+      </mesh>
+      <mesh position={[0.032, 0.076, 0.051]}>
+        <boxGeometry args={[0.022, 0.012, 0.003]} />
+        <meshStandardMaterial color="#0284c7" roughness={0.4} />
+      </mesh>
+      {/* Compact folded umbrella tucked sideways under top handle */}
+      <mesh position={[-0.01, 0.074, -0.008]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.016, 0.015, 0.145, 10]} />
+        <meshStandardMaterial color="#f59e0b" roughness={0.65} />
+      </mesh>
+    </group>
+  </group>
+);
+
+/**
+ * Paijo's right-hand vintage Indonesian enamel coffee mug ("Cangkir Blirik") with animated steam wisps.
+ */
+export const KopiKampungMugProp3D: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
+  <group>
+    <mesh position={[0, 0, 0]} castShadow receiveShadow>
+      <cylinderGeometry args={[0.042, 0.038, 0.092, 16]} />
+      <meshStandardMaterial color="#166534" roughness={0.34} metalness={0.18} />
+    </mesh>
+    {/* Rolled dark enamel rim */}
+    <mesh position={[0, 0.046, 0]} rotation={[Math.PI / 2, 0, 0]}>
+      <torusGeometry args={[0.041, 0.005, 6, 16]} />
+      <meshStandardMaterial color="#1f2937" roughness={0.38} />
+    </mesh>
+    {/* Cream vintage accent stripe */}
+    <mesh position={[0, -0.006, 0]}>
+      <cylinderGeometry args={[0.0415, 0.04, 0.022, 16]} />
+      <meshStandardMaterial color="#fef9c3" roughness={0.4} />
+    </mesh>
+    {/* Side handle */}
+    <mesh position={[0.046, 0.004, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+      <torusGeometry args={[0.026, 0.007, 6, 12, Math.PI]} />
+      <meshStandardMaterial color="#166534" roughness={0.38} />
+    </mesh>
+    {/* Dark black kampung coffee surface */}
+    <mesh position={[0, 0.039, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <circleGeometry args={[0.038, 14]} />
+      <meshPhysicalMaterial color="#1c1917" roughness={0.14} clearcoat={0.9} />
+    </mesh>
+    {[0, 1].map((si) => {
+      const p = (frame * 0.028 + si * 0.5) % 1;
+      return (
+        <mesh
+          key={si}
+          position={[Math.sin(frame * 0.09 + si) * 0.012, 0.06 + p * 0.12, 0]}
+          scale={0.65 + p * 0.75}
+        >
+          <sphereGeometry args={[0.012, 6, 6]} />
+          <meshBasicMaterial color="#fef9c3" transparent opacity={(1 - p) * 0.42} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
 

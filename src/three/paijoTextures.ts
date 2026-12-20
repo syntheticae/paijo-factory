@@ -9220,5 +9220,308 @@ export function getPhoneMatchaTexture(screenOn: boolean): THREE.CanvasTexture {
   });
 }
 
+// =========================================================================
+// EP 60 — Pejuang Komuter "Tua di Jalan" vs Sepeda Kampung (Twilight 17:50)
+// =========================================================================
+
+/** Warm amber-peach-rose-to-indigo Indonesian twilight sky dome (17:50), smooth 2048x1024 with soft clouds & subtle stars. */
+export function getTwilightKomuterSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_twilight_sky_v2", 2048, 1024, (ctx, w, h) => {
+    // Equirectangular horizon sits at y=512 (0.50); camera vertical sky spans ~y=344..512 (0.34..0.50)
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#0f172a");
+    grad.addColorStop(0.28, "#1e1b4b");
+    grad.addColorStop(0.37, "#3730a3");
+    grad.addColorStop(0.425, "#6d28d9");
+    grad.addColorStop(0.465, "#c2410c");
+    grad.addColorStop(0.50, "#fb923c");
+    grad.addColorStop(0.54, "#fdba74");
+    grad.addColorStop(0.60, "#fde68a");
+    grad.addColorStop(1.0, "#fef3c7");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Delicate 1.5–2.2px distant dusk stars across upper twilight band (zero blocky halos)
+    ctx.fillStyle = "rgba(255, 251, 235, 0.72)";
+    const stars = [
+      [180, 356, 1.8], [340, 384, 1.4], [520, 348, 1.9], [710, 376, 1.5], [900, 354, 1.8],
+      [1120, 386, 1.4], [1280, 360, 1.7], [1390, 392, 1.4], [1465, 362, 1.9], [1518, 404, 1.3],
+      [1580, 348, 2.0], [1645, 382, 1.5], [1710, 364, 1.7], [1810, 394, 1.4], [1930, 352, 1.8],
+      [1428, 412, 1.2], [1546, 408, 1.3], [1692, 410, 1.2], [1495, 342, 1.6], [1612, 340, 1.5],
+    ];
+    stars.forEach(([sx, sy, sr]) => {
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Silky backlit warm magrib sunset clouds along horizon (y = 436..494)
+    const cloudLayers: Array<[number, number, number, number, string]> = [
+      [260, 466, 240, 26, "rgba(254, 215, 170, 0.30)"],
+      [620, 452, 200, 22, "rgba(253, 186, 116, 0.28)"],
+      [1040, 472, 260, 28, "rgba(254, 215, 170, 0.32)"],
+      [1390, 456, 190, 20, "rgba(254, 215, 170, 0.30)"],
+      [1580, 476, 220, 24, "rgba(253, 186, 116, 0.30)"],
+      [1820, 454, 195, 22, "rgba(254, 215, 170, 0.28)"],
+      [1490, 488, 155, 16, "rgba(254, 243, 199, 0.28)"],
+    ];
+    cloudLayers.forEach(([cx, cy, rx, ry, col]) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  });
+}
+
+/** Indonesian commuter angkot license plate ("B 741N KJ"). */
+export function getAngkotPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_angkot_plate", 256, 96, (ctx, w, h) => {
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#111827";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+    ctx.fillStyle = "#111827";
+    ctx.textAlign = "center";
+    ctx.font = "900 42px sans-serif";
+    ctx.fillText("B 741N KJ", w / 2, 54);
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("09 • 29", w / 2, 81);
+  });
+}
+
+/** Loc 1 cantilever signboard: HALTE "TUA DI JALAN". */
+export function getHalteKomuterSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_halte_komuter_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0369a1";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.strokeStyle = "#0c4a6e";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText('HALTE "TUA DI JALAN"', w / 2, 48);
+
+    ctx.fillStyle = "#0c4a6e";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("BERANGKAT GELAP,", w / 2, 126);
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("PULANG GELAP!", w / 2, 166);
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(22, 188, w - 44, 46);
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 18px sans-serif";
+    ctx.fillText("4 JAM DI JALAN • GAJI NUMPANG LEWAT", w / 2, 218);
+  });
+}
+
+/** Loc 2 cantilever signboard: JALUR "SEPEDA KAMPUNG". */
+export function getJalurSepedaSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_jalur_sepeda_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#166534";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText('JALUR "SEPEDA KAMPUNG"', w / 2, 48);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 34px sans-serif";
+    ctx.fillText("7 MENIT SAMPAI RUMAH!", w / 2, 134);
+    ctx.fillStyle = "#92400e";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("TANPA MACET • TANPA KLAKSON", w / 2, 168);
+
+    ctx.fillStyle = "#d97706";
+    ctx.fillRect(22, 188, w - 44, 46);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 18px sans-serif";
+    ctx.fillText("NOL MACET • JAM 5 UDAH NGOPI SANTAI", w / 2, 218);
+  });
+}
+
+/** Loc 3 overhead gazebo signboard: RUMAH KAMPUNG • JAM 5 SANTAI. */
+export function getTerasSenjaSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_teras_senja_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#312e81";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 68, w, 12);
+    ctx.strokeStyle = "#1e1b4b";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("RUMAH KAMPUNG • JAM 5 SANTAI", w / 2, 44);
+    ctx.fillStyle = "#1e1b4b";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("KARIER BUKAN", w / 2, 126);
+    ctx.fillStyle = "#c2410c";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText("LOMBA MACET!", w / 2, 168);
+    ctx.fillStyle = "#334155";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("DOMPET UTUH • PULANG SEBELUM MAGRIB", w / 2, 218);
+  });
+}
+
+/** Loc 3 freestanding tariff poster: HITUNGAN "TUA DI JALAN". */
+export function getKomuterPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_komuter_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0369a1";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#0c4a6e";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText('HITUNGAN "TUA DI JALAN"', w / 2, 44);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("• 4 Jam/Hari = 44 Hari/Tahun di Macet", 28, 118);
+    ctx.fillText("• Kereta + Ojek + Parkir: Rp 1,35 Jt", 28, 162);
+    ctx.fillText("• Kopi Tahan Ngantuk: Rp 650 Ribu", 28, 206);
+
+    drawRoundedPanel(ctx, 24, 232, w - 48, 60, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("DI KAMPUNG: 7 MENIT SEPEDA, Rp 0!", w / 2, 270);
+  });
+}
+
+/** Macro phone UI ("komuter"): REKAP "TUA DI JALAN" (numbers synced 1:1 with Ep 60 dialogue). */
+export function getPhoneKomuterTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep60_phone_komuter_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e1b4b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("17:50", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0369a1";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 27px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('REKAP "TUA DI JALAN"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Berangkat 05.30 - Pulang 20.30", sub: "4 jam/hari (88 jam/bulan di jalan)", warn: false, free: false },
+      { title: "2. Kereta + Ojek + Parkir Stasiun", sub: "Rp 1.350.000 / bulan", warn: true, free: false },
+      { title: "3. Kopi & Jajan Tahan Ngantuk", sub: "Rp 650.000 / bulan (Total Rp 2 Juta!)", warn: true, free: false },
+      { title: "4. Di Kampung: Sepeda 7 Menit", sub: "Rp 0 ongkos, jam 5 sore udah santai!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("44 HARI/TAHUN HABIS DI MACET!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("GAJI NAIK, UMURNYA TUA DI JALAN!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
+/** Loc 1 shelter route map strip ("PETA RUTE KOMUTER") — environmental comedy Easter egg. */
+export function getHalteRouteMapTexture(): THREE.CanvasTexture {
+  return makeTex("ep60_halte_route_map", 512, 192, (ctx, w, h) => {
+    ctx.fillStyle = "#fef9c3";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0369a1";
+    ctx.fillRect(0, 0, w, 44);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, w - 6, h - 6);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("PETA RUTE KOMUTER HARIAN", w / 2, 29, w - 32);
+
+    // Transit line
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(56, 104);
+    ctx.lineTo(w - 56, 104);
+    ctx.stroke();
+
+    const stops = [
+      { x: 56, label: "RUMAH", sub: "05.30" },
+      { x: 184, label: "STASIUN", sub: "DESAK" },
+      { x: 326, label: "MACET", sub: "2 JAM" },
+      { x: 456, label: "KANTOR", sub: "LELAH" },
+    ];
+    stops.forEach((s, i) => {
+      ctx.fillStyle = i === 2 ? "#dc2626" : "#0369a1";
+      ctx.beginPath();
+      ctx.arc(s.x, 104, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(s.x, 104, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 17px sans-serif";
+      ctx.fillText(s.label, s.x, 144);
+      ctx.fillStyle = i === 2 ? "#b91c1c" : "#475569";
+      ctx.font = "800 15px sans-serif";
+      ctx.fillText(s.sub, s.x, 166);
+    });
+  });
+}
+
+
 
 
