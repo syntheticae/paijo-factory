@@ -18,8 +18,11 @@ import {
 import { getSkinMicroBumpTexture } from "./characterTextures";
 import {
   getBambooTexture,
+  getGerobakTehPociSignTexture,
+  getScooterPlateTexture,
   getSuvDoorDecalTexture,
   getSuvPlateTexture,
+  getTerracottaTileTexture,
 } from "./paijoTextures";
 
 /**
@@ -602,7 +605,7 @@ export const WargaFiguran3D: React.FC<{
   const strideR = sit ? 0 : -Math.sin(walkPhase) * 0.42;
   const walkBob = sit ? 0 : Math.abs(Math.sin(walkPhase)) * 0.022;
 
-  const rootHipY = sit ? 0.505 : 0.548 + walkBob;
+  const rootHipY = sit ? 0.492 : 0.548 + walkBob;
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
@@ -618,21 +621,31 @@ export const WargaFiguran3D: React.FC<{
           </mesh>
         )}
 
-        {/* Legs */}
+        {/* Legs (with seamless hip & knee joint spheres so seated bends never show gaps) */}
         {[-0.088, 0.088].map((lx, idx) => {
           const swing = idx === 0 ? strideL : strideR;
           return (
             <group
               key={idx}
-              position={[lx, -0.05, 0]}
-              rotation={[sit ? -1.45 : swing, 0, 0]}
+              position={[lx, sit ? -0.02 : -0.05, sit ? 0.015 : 0]}
+              rotation={[sit ? -1.46 : swing, 0, 0]}
             >
               {!(pal.hasSkirt && !sit) && (
-                <mesh geometry={geos.thigh} material={pantsMat} position={[0, -0.12, 0]} castShadow />
+                <>
+                  <mesh material={pantsMat} position={[0, 0, 0]} castShadow>
+                    <sphereGeometry args={[0.058, 10, 8]} />
+                  </mesh>
+                  <mesh geometry={geos.thigh} material={pantsMat} position={[0, -0.12, 0]} castShadow />
+                </>
               )}
               <group position={[0, -0.245, 0]} rotation={[sit ? 1.48 : Math.max(0, -swing * 0.45), 0, 0]}>
                 {!(pal.hasSkirt && !sit) && (
-                  <mesh geometry={geos.shin} material={pantsMat} position={[0, -0.125, 0]} castShadow />
+                  <>
+                    <mesh material={pantsMat} position={[0, 0, 0]} castShadow>
+                      <sphereGeometry args={[0.052, 10, 8]} />
+                    </mesh>
+                    <mesh geometry={geos.shin} material={pantsMat} position={[0, -0.125, 0]} castShadow />
+                  </>
                 )}
                 <group position={[0, -0.268, 0.02]}>
                   <PixarFootSandal3D
@@ -850,3 +863,388 @@ export const WargaFiguran3D: React.FC<{
     </group>
   );
 };
+
+/* ==================== EPISODE 59 REUSABLE PROPS & VEHICLES ==================== */
+
+/**
+ * Cute Pixar-grade mint-green retro Indonesian scooter strictly grounded on y = 0
+ * (wheels radius = 0.24, centers at y = 0.24; angled kickstand kissing y = 0). Nose faces +Z.
+ */
+export const VillageScooter3D: React.FC<{
+  position?: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1 }) => {
+  const plateTex = useMemo(() => getScooterPlateTexture(), []);
+  const bodyMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: "#34d399",
+        roughness: 0.24,
+        metalness: 0.1,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14,
+      }),
+    []
+  );
+  const accentMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#ecfdf5", roughness: 0.42 }),
+    []
+  );
+  const chromeMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#e2e8f0", roughness: 0.2, metalness: 0.86 }),
+    []
+  );
+  const tireMat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: "#18181b", roughness: 0.92 }),
+    []
+  );
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Front & rear chunky rubber wheels (radius 0.24, center strictly y = 0.24 -> kisses y = 0) */}
+      {[0.58, -0.58].map((wz, idx) => (
+        <group key={idx} position={[0, 0.24, wz]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={tireMat} castShadow receiveShadow>
+            <cylinderGeometry args={[0.24, 0.24, 0.13, 20]} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]} material={chromeMat}>
+            <cylinderGeometry args={[0.13, 0.13, 0.14, 16]} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.05, 0.05, 0.15, 10]} />
+            <meshStandardMaterial color="#334155" roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Angled chrome side kickstand touching y = 0 */}
+      <mesh position={[0.16, 0.14, -0.04]} rotation={[0.15, 0, -0.45]} material={chromeMat} castShadow>
+        <cylinderGeometry args={[0.012, 0.01, 0.3, 8]} />
+      </mesh>
+
+      {/* Low footboard deck */}
+      <mesh position={[0, 0.26, 0.02]} material={accentMat} castShadow receiveShadow>
+        <boxGeometry args={[0.38, 0.08, 0.72]} />
+      </mesh>
+      {/* Front leg shield / apron */}
+      <mesh position={[0, 0.56, 0.42]} rotation={[-0.22, 0, 0]} material={bodyMat} castShadow>
+        <boxGeometry args={[0.42, 0.62, 0.2]} />
+      </mesh>
+      {/* Front sculpted fender */}
+      <mesh position={[0, 0.44, 0.58]} rotation={[0, 0, Math.PI / 2]} material={bodyMat} castShadow>
+        <cylinderGeometry args={[0.27, 0.27, 0.22, 16, 1, false, 0, Math.PI]} />
+      </mesh>
+      {/* Rear sculpted body pod */}
+      <mesh position={[0, 0.54, -0.42]} scale={[0.92, 0.72, 1.32]} material={bodyMat} castShadow receiveShadow>
+        <sphereGeometry args={[0.34, 16, 12]} />
+      </mesh>
+      {/* Cream side accents */}
+      {[-0.28, 0.28].map((sx, idx) => (
+        <mesh key={idx} position={[sx, 0.56, -0.42]} scale={[0.25, 0.52, 0.92]} material={accentMat}>
+          <sphereGeometry args={[0.26, 12, 10]} />
+        </mesh>
+      ))}
+      {/* Warm saddle-brown cushioned seat */}
+      <mesh position={[0, 0.78, -0.34]} castShadow receiveShadow>
+        <boxGeometry args={[0.34, 0.14, 0.68]} />
+        <meshStandardMaterial color="#78350f" roughness={0.76} />
+      </mesh>
+      {/* Steering column & retro headlamp pod */}
+      <mesh position={[0, 0.96, 0.34]} rotation={[-0.22, 0, 0]} material={bodyMat} castShadow>
+        <cylinderGeometry args={[0.075, 0.088, 0.28, 12]} />
+      </mesh>
+      <mesh position={[0, 1.06, 0.39]} rotation={[Math.PI / 2, 0, 0]} material={bodyMat} castShadow>
+        <cylinderGeometry args={[0.11, 0.1, 0.14, 14]} />
+      </mesh>
+      <mesh position={[0, 1.06, 0.46]} rotation={[Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[0.092, 14]} />
+        <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={0.85} roughness={0.2} />
+      </mesh>
+      {/* Chrome handlebars + grips + round mirrors */}
+      <mesh position={[0, 1.08, 0.26]} rotation={[0, 0, Math.PI / 2]} material={chromeMat} castShadow>
+        <cylinderGeometry args={[0.018, 0.018, 0.68, 10]} />
+      </mesh>
+      {[-0.34, 0.34].map((gx, idx) => (
+        <group key={idx}>
+          <mesh position={[gx, 1.08, 0.26]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.025, 0.025, 0.11, 10]} />
+            <meshStandardMaterial color="#78350f" roughness={0.78} />
+          </mesh>
+          <mesh position={[gx * 0.85, 1.18, 0.28]} rotation={[0, 0, idx === 0 ? 0.25 : -0.25]} material={chromeMat}>
+            <cylinderGeometry args={[0.008, 0.008, 0.18, 6]} />
+          </mesh>
+          <mesh position={[gx * 0.94, 1.27, 0.28]} material={chromeMat}>
+            <cylinderGeometry args={[0.055, 0.055, 0.02, 12]} />
+          </mesh>
+        </group>
+      ))}
+      {/* Rear red taillight */}
+      <mesh position={[0, 0.66, -0.82]}>
+        <boxGeometry args={[0.14, 0.075, 0.04]} />
+        <meshStandardMaterial color="#dc2626" emissive="#ef4444" emissiveIntensity={0.65} />
+      </mesh>
+      {/* Indonesian motorcycle plates: "B 470H MC" */}
+      <mesh position={[0, 0.6, 0.54]} rotation={[-0.22, 0, 0]}>
+        <planeGeometry args={[0.28, 0.13]} />
+        <meshStandardMaterial map={plateTex} roughness={0.42} />
+      </mesh>
+      <mesh position={[0, 0.48, -0.85]} rotation={[0, Math.PI, 0]}>
+        <planeGeometry args={[0.28, 0.13]} />
+        <meshStandardMaterial map={plateTex} roughness={0.42} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Authentic handcrafted Indonesian wooden tea cart ("Gerobak Teh Poci") strictly grounded on y = 0:
+ * 2 spoked wooden cart wheels (radius 0.30, center y = 0.30) + 2 front support legs touching y = 0.
+ */
+export const GerobakTehPoci3D: React.FC<{
+  frame?: number;
+  position?: [number, number, number];
+  rotationY?: number;
+  scale?: number;
+}> = ({ frame = 0, position = [0, 0, 0], rotationY = 0, scale = 1 }) => {
+  const signTex = useMemo(() => getGerobakTehPociSignTexture(), []);
+  const roofTex = useMemo(() => {
+    const t = getTerracottaTileTexture();
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(3, 1);
+    return t;
+  }, []);
+  const woodMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#7c4a26", roughness: 0.84 }), []);
+  const darkWoodMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#4e3018", roughness: 0.88 }), []);
+  const clayMat = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b45309", roughness: 0.58 }), []);
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Wooden cabinet body (bottom y = 0.30, top counter y = 0.92) */}
+      <mesh position={[0, 0.61, 0]} material={woodMat} castShadow receiveShadow>
+        <boxGeometry args={[1.48, 0.62, 0.78]} />
+      </mesh>
+      <mesh position={[0, 0.94, 0]} material={darkWoodMat} castShadow receiveShadow>
+        <boxGeometry args={[1.56, 0.05, 0.88]} />
+      </mesh>
+      {/* Front signboard banner mapped onto cabinet front */}
+      <mesh position={[0, 0.62, 0.398]}>
+        <planeGeometry args={[1.28, 0.52]} />
+        <meshStandardMaterial map={signTex} roughness={0.55} />
+      </mesh>
+
+      {/* 2 Spoked Wooden Cart Wheels (radius 0.30, center strictly y = 0.30 -> kisses y = 0) */}
+      {[-0.46, 0.46].map((wz, idx) => (
+        <group key={idx} position={[-0.36, 0.3, wz]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={darkWoodMat} castShadow receiveShadow>
+            <torusGeometry args={[0.275, 0.028, 8, 22]} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={woodMat}>
+            <cylinderGeometry args={[0.055, 0.055, 0.08, 12]} />
+          </mesh>
+          {[0, 1, 2, 3].map((si) => (
+            <mesh key={si} rotation={[0, 0, (si * Math.PI) / 4]} material={darkWoodMat}>
+              <boxGeometry args={[0.028, 0.52, 0.028]} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {/* Axle bar between wheels */}
+      <mesh position={[-0.36, 0.3, 0]} rotation={[Math.PI / 2, 0, 0]} material={darkWoodMat}>
+        <cylinderGeometry args={[0.026, 0.026, 0.96, 8]} />
+      </mesh>
+
+      {/* 2 Sturdy Front Wooden Support Legs touching y = 0 */}
+      {[-0.28, 0.28].map((lz, idx) => (
+        <mesh key={idx} position={[0.56, 0.16, lz]} material={darkWoodMat} castShadow>
+          <boxGeometry args={[0.07, 0.32, 0.07]} />
+        </mesh>
+      ))}
+      {/* Push handles extending to the right */}
+      {[-0.3, 0.3].map((hz, idx) => (
+        <mesh key={idx} position={[0.88, 0.82, hz]} rotation={[0, 0, Math.PI / 2]} material={darkWoodMat} castShadow>
+          <cylinderGeometry args={[0.026, 0.026, 0.36, 8]} />
+        </mesh>
+      ))}
+
+      {/* 4 Upright Roof Corner Posts + Overhead Pitched Terracotta Canopy */}
+      {[
+        [-0.7, -0.35],
+        [0.7, -0.35],
+        [-0.7, 0.35],
+        [0.7, 0.35],
+      ].map(([px, pz], idx) => (
+        <mesh key={idx} position={[px, 1.44, pz]} material={darkWoodMat} castShadow>
+          <boxGeometry args={[0.055, 1.0, 0.055]} />
+        </mesh>
+      ))}
+      <group position={[0, 1.98, 0]}>
+        <mesh position={[0, 0.1, -0.26]} rotation={[-0.34, 0, 0]} castShadow>
+          <boxGeometry args={[1.76, 0.06, 0.64]} />
+          <meshStandardMaterial map={roofTex} roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 0.1, 0.26]} rotation={[0.34, 0, 0]} castShadow>
+          <boxGeometry args={[1.76, 0.06, 0.64]} />
+          <meshStandardMaterial map={roofTex} roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 0.21, 0]} material={darkWoodMat}>
+          <boxGeometry args={[1.8, 0.07, 0.08]} />
+        </mesh>
+      </group>
+      {/* Warm hanging Edison bulb */}
+      <mesh position={[0, 1.78, 0.06]}>
+        <sphereGeometry args={[0.07, 10, 8]} />
+        <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={1.3} />
+      </mesh>
+      <mesh position={[0, 1.9, 0.06]}>
+        <cylinderGeometry args={[0.008, 0.008, 0.18, 6]} />
+        <meshStandardMaterial color="#1f2937" />
+      </mesh>
+
+      {/* Countertop Props (y = 0.965): Steaming Terracotta Teko Poci, 3 Clay Cups, Glass Snack Jar */}
+      <group position={[-0.36, 0.965, 0.04]}>
+        <mesh position={[0, 0.09, 0]} scale={[1.05, 0.9, 1.05]} material={clayMat} castShadow>
+          <sphereGeometry args={[0.1, 14, 10]} />
+        </mesh>
+        <mesh position={[0, 0.17, 0]} material={darkWoodMat}>
+          <cylinderGeometry args={[0.05, 0.06, 0.03, 12]} />
+        </mesh>
+        <mesh position={[0.1, 0.12, 0]} rotation={[0, 0, -0.95]} material={clayMat}>
+          <cylinderGeometry args={[0.015, 0.025, 0.1, 8]} />
+        </mesh>
+        {[0, 1, 2].map((si) => {
+          const p = (frame * 0.026 + si * 0.33) % 1;
+          return (
+            <mesh
+              key={si}
+              position={[0.13 + Math.sin(frame * 0.08 + si) * 0.02, 0.18 + p * 0.24, 0]}
+              scale={0.75 + p * 0.85}
+            >
+              <sphereGeometry args={[0.02, 7, 6]} />
+              <meshBasicMaterial color="#fffbeb" transparent opacity={(1 - p) * 0.45} />
+            </mesh>
+          );
+        })}
+      </group>
+      {[-0.08, 0.06, 0.2].map((cx, idx) => (
+        <mesh key={idx} position={[cx, 1.0, 0.16]} material={clayMat} castShadow>
+          <cylinderGeometry args={[0.038, 0.03, 0.075, 10]} />
+        </mesh>
+      ))}
+      {/* Clear glass jar filled with golden fried snacks */}
+      <group position={[0.46, 0.965, -0.02]}>
+        <mesh position={[0, 0.12, 0]}>
+          <boxGeometry args={[0.24, 0.24, 0.2]} />
+          <meshStandardMaterial color="#e0f2fe" transparent opacity={0.42} roughness={0.18} />
+        </mesh>
+        <mesh position={[0, 0.07, 0]} castShadow>
+          <boxGeometry args={[0.18, 0.11, 0.14]} />
+          <meshStandardMaterial color="#d97706" roughness={0.72} />
+        </mesh>
+        <mesh position={[0, 0.25, 0]}>
+          <boxGeometry args={[0.25, 0.03, 0.21]} />
+          <meshStandardMaterial color="#b91c1c" roughness={0.45} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
+/**
+ * Right-hand 2-cup takeaway matcha caddy carrier (strict Seated-Prop Rule v4.2:
+ * body shifted outward to x = 0.054 >= 0.048, cups & straws tucked cleanly below fist base).
+ */
+export const MatchaCarrierProp3D: React.FC = () => (
+  <group>
+    {/* Twisted kraft cord loop gripped inside right fist */}
+    <mesh position={[0.012, -0.01, 0]} rotation={[0, Math.PI / 2, 0]} castShadow>
+      <torusGeometry args={[0.018, 0.0046, 8, 16]} />
+      <meshStandardMaterial color="#78350f" roughness={0.72} />
+    </mesh>
+    {[-0.018, 0.018].map((zOff, i) => (
+      <mesh key={i} position={[0.033, -0.031, zOff]} rotation={[0, 0, Math.PI / 4]} castShadow>
+        <cylinderGeometry args={[0.004, 0.004, 0.056, 6]} />
+        <meshStandardMaterial color="#92400e" roughness={0.72} />
+      </mesh>
+    ))}
+    <group position={[0.054, -0.09, 0.008]} rotation={[0.04, 0.14, -0.05]}>
+      {/* Cream-and-forest-green kraft caddy body */}
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[0.15, 0.118, 0.095]} />
+        <meshStandardMaterial color="#f5e6c8" roughness={0.82} />
+      </mesh>
+      <mesh position={[0, -0.038, 0]} castShadow>
+        <boxGeometry args={[0.154, 0.042, 0.098]} />
+        <meshStandardMaterial color="#14532d" roughness={0.72} />
+      </mesh>
+      {/* Front leaf emblem */}
+      <mesh position={[0, 0.01, 0.049]}>
+        <planeGeometry args={[0.098, 0.054]} />
+        <meshStandardMaterial color="#15803d" roughness={0.55} />
+      </mesh>
+      <mesh position={[0, 0.01, 0.051]}>
+        <planeGeometry args={[0.072, 0.018]} />
+        <meshStandardMaterial color="#fef08a" roughness={0.4} />
+      </mesh>
+      {/* 2 iced-matcha cups peeking out cleanly below fist base */}
+      {[-0.036, 0.036].map((cx, idx) => (
+        <group key={idx} position={[cx, 0.068, 0]}>
+          <mesh castShadow>
+            <cylinderGeometry args={[0.028, 0.022, 0.058, 12]} />
+            <meshStandardMaterial color="#4d7c0f" roughness={0.36} />
+          </mesh>
+          <mesh position={[0, 0.032, 0]}>
+            <cylinderGeometry args={[0.03, 0.029, 0.014, 12]} />
+            <meshStandardMaterial color="#f8fafc" roughness={0.42} />
+          </mesh>
+          <mesh position={[0.008, 0.052, 0]} rotation={[0, 0, -0.14]}>
+            <cylinderGeometry args={[0.003, 0.003, 0.044, 6]} />
+            <meshStandardMaterial color="#16a34a" roughness={0.38} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  </group>
+);
+
+/**
+ * Paijo's right-hand terracotta clay tea mug ("Cangkir Teh Poci") with animated steam wisps.
+ */
+export const TehPociCupProp3D: React.FC<{ frame?: number }> = ({ frame = 0 }) => (
+  <group>
+    <mesh position={[0, 0, 0]} castShadow receiveShadow>
+      <cylinderGeometry args={[0.042, 0.034, 0.095, 16]} />
+      <meshStandardMaterial color="#b45309" roughness={0.58} />
+    </mesh>
+    {/* Rolled clay lip */}
+    <mesh position={[0, 0.046, 0]} rotation={[Math.PI / 2, 0, 0]}>
+      <torusGeometry args={[0.041, 0.005, 6, 16]} />
+      <meshStandardMaterial color="#9a3412" roughness={0.52} />
+    </mesh>
+    {/* Side handle */}
+    <mesh position={[0.046, 0.004, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+      <torusGeometry args={[0.026, 0.007, 6, 12, Math.PI]} />
+      <meshStandardMaterial color="#9a3412" roughness={0.6} />
+    </mesh>
+    {/* Dark amber hot village tea surface */}
+    <mesh position={[0, 0.039, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <circleGeometry args={[0.038, 14]} />
+      <meshPhysicalMaterial color="#78350f" roughness={0.18} clearcoat={0.85} />
+    </mesh>
+    {/* 2 subtle animated rising steam wisps */}
+    {[0, 1].map((si) => {
+      const p = (frame * 0.028 + si * 0.5) % 1;
+      return (
+        <mesh
+          key={si}
+          position={[Math.sin(frame * 0.09 + si) * 0.012, 0.06 + p * 0.12, 0]}
+          scale={0.65 + p * 0.75}
+        >
+          <sphereGeometry args={[0.012, 6, 6]} />
+          <meshBasicMaterial color="#fffbeb" transparent opacity={(1 - p) * 0.42} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+

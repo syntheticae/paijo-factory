@@ -23,7 +23,7 @@ import {
   getPixarSkinTexture,
   getSkinMicroBumpTexture,
 } from "./characterTextures";
-import { FishingRodProp3D } from "./VillageWorldExtras3D";
+import { FishingRodProp3D, TehPociCupProp3D } from "./VillageWorldExtras3D";
 
 export type ArmPose3D = {
   shoulderX?: number;
@@ -68,6 +68,7 @@ export type PaijoRig3DProps = {
   holdingEsTeh?: boolean;
   esTehShake?: number;
   holdingFishingRod?: boolean;
+  holdingTehPoci?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1101,6 +1102,7 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   holdingEsTeh = false,
   esTehShake = 0,
   holdingFishingRod = false,
+  holdingTehPoci = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1606,6 +1608,14 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
                     ]}
                   >
                     <FishingRodProp3D frame={frame} lineLength={0.78} scale={0.94} />
+                  </group>
+                )}
+                {holdingTehPoci && (
+                  <group
+                    position={[-0.044, -0.032, 0.02]}
+                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
+                  >
+                    <TehPociCupProp3D frame={frame} />
                   </group>
                 )}
               </group>

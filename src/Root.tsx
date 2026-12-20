@@ -58,6 +58,7 @@ import { PaijoEp55 } from "./PaijoEp55";
 import { PaijoEp56 } from "./PaijoEp56";
 import { PaijoEp57 } from "./PaijoEp57";
 import { PaijoEp58 } from "./PaijoEp58";
+import { PaijoEp59 } from "./PaijoEp59";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -117,6 +118,7 @@ import ep55Timeline from "./data/ep55_timeline.json";
 import ep56Timeline from "./data/ep56_timeline.json";
 import ep57Timeline from "./data/ep57_timeline.json";
 import ep58Timeline from "./data/ep58_timeline.json";
+import ep59Timeline from "./data/ep59_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -815,6 +817,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP58",
           title: 'Wisata "Slow Living" Rp 2,5 Juta vs Hidup Warga Kampung Gratis Tiap Hari!',
+        }}
+      />
+      <Composition
+        id="PaijoEp59"
+        component={PaijoEp59}
+        durationInFrames={ep59Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP59",
+          title: 'Matcha "Kalcer" Kota Rp 98 Ribu (Es Batu 70%) vs Teh Poci Kampung Rp 3 Ribu!',
         }}
       />
       <Composition

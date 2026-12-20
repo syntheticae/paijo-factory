@@ -8989,4 +8989,236 @@ export function getSawahTerraceTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+/* ==================== EPISODE 59: GOLDEN AFTERNOON MATCHA KALCER VS TEH POCI ==================== */
+
+export function getGoldenAfternoonSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_golden_afternoon_sky", 1024, 512, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#38bdf8");
+    grad.addColorStop(0.32, "#7dd3fc");
+    grad.addColorStop(0.58, "#fde68a");
+    grad.addColorStop(0.8, "#fdba74");
+    grad.addColorStop(1.0, "#f59e0b");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm glowing 16:15 golden sun disc
+    const sunGrad = ctx.createRadialGradient(w * 0.72, h * 0.44, 10, w * 0.72, h * 0.44, 165);
+    sunGrad.addColorStop(0, "rgba(255, 251, 235, 0.96)");
+    sunGrad.addColorStop(0.28, "rgba(254, 240, 138, 0.58)");
+    sunGrad.addColorStop(1, "rgba(253, 186, 116, 0)");
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft sunlit afternoon clouds
+    const drawCloud = (cx: number, cy: number, s: number) => {
+      ctx.fillStyle = "rgba(255, 247, 237, 0.72)";
+      [
+        [-38, 4, 24],
+        [-10, -10, 32],
+        [22, -4, 26],
+        [44, 6, 18],
+      ].forEach(([dx, dy, r]) => {
+        ctx.beginPath();
+        ctx.arc(cx + dx * s, cy + dy * s, r * s, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+    drawCloud(190, 128, 1.1);
+    drawCloud(480, 96, 0.92);
+    drawCloud(835, 148, 1.05);
+    drawCloud(310, 188, 0.76);
+  });
+}
+
+export function getScooterPlateTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_scooter_plate", 256, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "900 44px sans-serif";
+    ctx.fillText("B 470H MC", w / 2, 68, w - 26);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "700 22px sans-serif";
+    ctx.fillText("08 • 29", w / 2, 104);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getKedaiMatchaSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_kedai_matcha_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 78);
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText('KEDAI "HIJAU KALCER"', w / 2, 52, w - 34);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("DAUN TEH 98 RIBU,", w / 2, 128, w - 36);
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText("ES BATU 70%!", w / 2, 168, w - 36);
+
+    ctx.fillStyle = "#d97706";
+    ctx.fillRect(18, 194, w - 36, 42);
+    ctx.fillStyle = "#fffbeb";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("CEREMONIAL GRADE • WAJIB FOTO DULU!", w / 2, 222, w - 52);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getGerobakTehPociSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_gerobak_tehpoci_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#451a03";
+    ctx.fillRect(0, 0, w, 78);
+    ctx.strokeStyle = "#7c2d12";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText('GEROBAK "TEH POCI ASLI"', w / 2, 52, w - 30);
+
+    ctx.fillStyle = "#7c2d12";
+    ctx.font = "900 40px sans-serif";
+    ctx.fillText("Rp 3.000", w / 2, 134, w - 36);
+    ctx.fillStyle = "#451a03";
+    ctx.font = "800 27px sans-serif";
+    ctx.fillText("ANGET & WANGI!", w / 2, 172, w - 36);
+
+    ctx.fillStyle = "#b45309";
+    ctx.fillRect(18, 194, w - 36, 42);
+    ctx.fillStyle = "#fefce8";
+    ctx.font = "800 19px sans-serif";
+    ctx.fillText("REFILL CERITA GRATIS • GULA BATU ASLI", w / 2, 222, w - 50);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getAlunAlunSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_alun_alun_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#166534";
+    ctx.fillRect(0, 0, w, 76);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 76, w, 10);
+    ctx.strokeStyle = "#166534";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef9c3";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("KAMPUNG ASRI • SORE SANTAI", w / 2, 50, w - 32);
+
+    ctx.fillStyle = "#14532d";
+    ctx.font = "900 34px sans-serif";
+    ctx.fillText("TEH POCI 3 RIBU,", w / 2, 138, w - 36);
+    ctx.fillStyle = "#b45309";
+    ctx.font = "900 34px sans-serif";
+    ctx.fillText("HATI ADEM!", w / 2, 178, w - 36);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "800 20px sans-serif";
+    ctx.fillText("DAUN TEH SAMA, TANPA PAJAK GENGSI!", w / 2, 222, w - 42);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getMatchaPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep59_matcha_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 66);
+    ctx.strokeStyle = "#14532d";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText('TARIF "TEH HIJAU" KOTA', w / 2, 44, w - 32);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1f2937";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("• Matcha Ceremonial (Es 70%): Rp 68.000", 26, 118, w - 52);
+    ctx.fillText("• Ganti Susu Oat Estetik: Rp 18.000", 26, 162, w - 52);
+    ctx.fillText("• Krim Atas + Gelas Foto: Rp 12.000", 26, 206, w - 52);
+
+    drawRoundedPanel(ctx, 22, 236, w - 44, 58, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("TEH POCI KAMPUNG: Rp 3.000 ANGET!", w / 2, 273, w - 66);
+    ctx.textAlign = "left";
+  });
+}
+
+export function getPhoneMatchaTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex("ep59_phone_matcha_" + (screenOn ? "on" : "off"), 512, 896, (ctx, w, h) => {
+    ctx.fillStyle = screenOn ? "#f8fafc" : "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    if (!screenOn) return;
+
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 27px sans-serif";
+    ctx.fillText('NOTA "MATCHA KALCER"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Matcha Ceremonial (Es 70%)", sub: "Rp 68.000 (3 sedot tinggal es batu)", warn: false, free: false },
+      { title: "2. Ganti Susu Oat Estetik", sub: "Rp 18.000 (Biar nggak kerasa pahit)", warn: true, free: false },
+      { title: "3. Krim Atas + Gelas Foto", sub: "Rp 12.000 (Wajib foto sebelum aduk)", warn: true, free: false },
+      { title: "4. Teh Poci Kampung + Gorengan", sub: "Rp 5.000 (Anget, wangi, kenyang!)", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#ecfdf5";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#065f46";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("TOTAL 1 GELAS: Rp 98.000", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("DAUN TEH SAMA, BEDA BAHASA & GENGSI!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
+
 
