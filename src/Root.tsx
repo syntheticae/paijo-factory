@@ -62,6 +62,7 @@ import { PaijoEp59 } from "./PaijoEp59";
 import { PaijoEp60 } from "./PaijoEp60";
 import { PaijoEp61 } from "./PaijoEp61";
 import { PaijoEp62 } from "./PaijoEp62";
+import { PaijoEp63 } from "./PaijoEp63";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -125,6 +126,7 @@ import ep59Timeline from "./data/ep59_timeline.json";
 import ep60Timeline from "./data/ep60_timeline.json";
 import ep61Timeline from "./data/ep61_timeline.json";
 import ep62Timeline from "./data/ep62_timeline.json";
+import ep63Timeline from "./data/ep63_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -871,6 +873,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP62",
           title: 'Cicilan KPR 25 Tahun Tipe 30 (Total Bayar 2,5x Lipat + IPL!) vs Rumah Kampung Berhalaman Kebun Sendiri!',
+        }}
+      />
+      <Composition
+        id="PaijoEp63"
+        component={PaijoEp63}
+        durationInFrames={ep63Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP63",
+          title: "Kredit Motor Panen Kampung vs Mobil Cicilan Mudik Kota!",
         }}
       />
       <Composition

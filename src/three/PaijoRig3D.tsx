@@ -23,6 +23,7 @@ import {
   getPixarSkinTexture,
   getSkinMicroBumpTexture,
 } from "./characterTextures";
+import { PixarFishingRodProp3D } from "./PixarWorldProps3D";
 
 export type ArmPose3D = {
   shoulderX?: number;
@@ -66,6 +67,7 @@ export type PaijoRig3DProps = {
   rightHandPose?: PaijoHandPose3D;
   holdingEsTeh?: boolean;
   esTehShake?: number;
+  holdingFishingRod?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1098,6 +1100,7 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   rightHandPose,
   holdingEsTeh = false,
   esTehShake = 0,
+  holdingFishingRod = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1543,10 +1546,18 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
               <group position={[0, -0.180, 0]}>
                 <PixarHand3D
                   side={-1}
-                  pose={lHandPose}
+                  pose={holdingFishingRod ? "fist" : lHandPose}
                   skinColor={PAIJO_SKIN_HEX}
                   scale={1.18}
                 />
+                {holdingFishingRod && (
+                  <group
+                    position={[-0.032, -0.024, 0.022]}
+                    rotation={[-(lArm.shoulderX + lArm.elbowX) + 0.28, -0.78, -lArm.shoulderZ * 0.5 + 0.46]}
+                  >
+                    <PixarFishingRodProp3D frame={frame} length={0.96} showLine={true} />
+                  </group>
+                )}
               </group>
             </group>
           </group>

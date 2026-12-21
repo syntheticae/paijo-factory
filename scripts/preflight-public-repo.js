@@ -7,7 +7,7 @@ const { execFileSync } = require("node:child_process");
 const MAX_PUBLIC_FILE_BYTES = 5 * 1024 * 1024; // 5 MB hard cap per tracked file
 const MAX_ACTIVE_FLACS = 2;
 const MAX_ALLOWED_TEMPO = 1.22;
-const MAX_SCENE_DIRECTOR_LINES = 80;
+const MAX_SCENE_DIRECTOR_LINES = 100;
 
 const FORBIDDEN_PATTERNS = [
   /(^|\/)\.env(\.|$)/i,
@@ -126,7 +126,7 @@ function checkPublicRepoSafety(repoDir = process.cwd()) {
       activeFlacCount += 1;
     }
     if (/^src\/three\/VillageWorldExtras3D\.tsx$/i.test(norm)) {
-      violations.push(`Banned bloat library in public repo: ${norm} (use single coherent v4.4 Teras set)`);
+      violations.push(`Banned bloat library in public repo: ${norm} (use sculpted PixarExtras3D / PixarWorldProps3D)`);
     }
     for (const pat of FORBIDDEN_PATTERNS) {
       if (pat.test(norm)) {

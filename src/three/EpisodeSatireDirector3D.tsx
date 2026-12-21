@@ -34,7 +34,11 @@ export type BlockingMode3D =
   | "both_standing_stroll"
   | "standing_swap_bench"
   | "walk_and_talk_pair"
-  | "saung_lincak_shared";
+  | "saung_lincak_shared"
+  | "two_act_journey"
+  | "kali_fishing_hangout";
+
+export type PaijoPropKind3D = "none" | "esTeh" | "fishingRod";
 
 export type EpisodeSatireDirectorProps = {
   timeline: SatireTimelineData;
@@ -58,9 +62,16 @@ export type EpisodeSatireDirectorProps = {
     | "matcha"
     | "komuter"
     | "rapat"
-    | "kpr";
+    | "kpr"
+    | "gengsiroda";
   lightingRig: React.ReactNode;
   environment: React.ReactNode;
+  /** Optional Act 2 environment for story-motivated 2-Act continuity (max 1 transition, zero ping-pong). */
+  act2Environment?: React.ReactNode;
+  /** Scene ID where Act 2 begins (default: "tole_panic" right after the macro phone insert). */
+  act2StartSceneId?: string;
+  /** Optional Paijo held prop ("esTeh" or "fishingRod" in left hand during Act 2 / hangout). */
+  paijoPropKind?: PaijoPropKind3D;
   propKind:
     | "techCheck"
     | "campaignSwag"
@@ -79,7 +90,8 @@ export type EpisodeSatireDirectorProps = {
     | "matchaCarrier"
     | "commuterBag"
     | "presentationBinder"
-    | "propertyBrochure";
+    | "propertyBrochure"
+    | "vehicleBrochure";
   blockingMode?: BlockingMode3D;
 };
 
@@ -108,6 +120,9 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   screenVariant,
   lightingRig,
   environment,
+  act2Environment,
+  act2StartSceneId = "tole_panic",
+  paijoPropKind = "none",
   propKind,
   blockingMode = "terrace_classic",
 }) => {
@@ -168,6 +183,22 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
       ? rawMouthO
       : 0;
 
+  const activeSceneIdx = Math.max(
+    0,
+    timeline.scenes.findIndex((s) => s.id === sceneId)
+  );
+  const act2StartIdx = act2Environment
+    ? timeline.scenes.findIndex((s) => s.id === act2StartSceneId)
+    : -1;
+  const isAct2 = Boolean(act2Environment && act2StartIdx >= 0 && activeSceneIdx >= act2StartIdx);
+  const activeEnvironment = isAct2 ? act2Environment : environment;
+
+  const paijoHoldsEsTeh =
+    paijoPropKind === "esTeh" &&
+    (!act2Environment || isAct2 || blockingMode === "kali_fishing_hangout");
+  const paijoHoldsRod =
+    paijoPropKind === "fishingRod" &&
+    (blockingMode === "kali_fishing_hangout" || (isAct2 && sceneId === "punchline"));
   const isPhoneMacro = sceneId === phoneSceneId;
   const tingOffset = activeScene.tingOffsetFrames ?? 10;
   const driftX = isPhoneMacro ? 0 : Math.sin(frame * 0.042) * 0.007;
@@ -363,11 +394,13 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
     fov = 50;
   }
   } else {
-    // v4.4 Dynamic Single-Location Choreography: Paijo & Tole ALWAYS share the exact same terrace/porch space.
-    const paijoStandsInHook = true;
-    const isBenchSwap = blockingMode === "standing_swap_bench";
-    const isSaungShared = blockingMode === "saung_lincak_shared";
+    // v5.0 Living Kampung Cinema Choreography (1–2 coherent story Acts, zero ping-pong teleporting).
+    const isBenchSwap =
+      blockingMode === "standing_swap_bench" || blockingMode === "two_act_journey";
+    const isSaungShared =
+      blockingMode === "saung_lincak_shared" || blockingMode === "kali_fishing_hangout";
     const isWalkPair = blockingMode === "walk_and_talk_pair";
+    const paijoStandsInHook = blockingMode !== "kali_fishing_hangout";
     const basePaijoX = isWalkPair ? -0.42 : -0.44;
     const basePaijoZ = isWalkPair ? -0.14 : isBenchSwap ? -0.18 : isSaungShared ? -0.16 : -0.22;
     const baseToleX = 0.36;
@@ -565,7 +598,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
       {lightingRig}
 
       <group visible={!isPhoneMacro}>
-        {environment}
+        {activeEnvironment}
         <PaijoRig3D
           frame={frame}
           position={paijoPos}
@@ -586,8 +619,9 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           rightArm={paijoRightArm}
           leftHandPose={paijoLeftHand}
           rightHandPose={paijoRightHand}
-          holdingEsTeh={false}
+          holdingEsTeh={paijoHoldsEsTeh}
           esTehShake={0}
+          holdingFishingRod={paijoHoldsRod}
         />
         <ToleRig3D
           frame={frame}
@@ -632,6 +666,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingCommuterBag={toleHoldProp && propKind === "commuterBag"}
           holdingPresentationBinder={toleHoldProp && propKind === "presentationBinder"}
           holdingPropertyBrochureBag={toleHoldProp && propKind === "propertyBrochure"}
+          holdingVehicleBrochureBag={toleHoldProp && propKind === "vehicleBrochure"}
           sweatProgress={toleSweat}
         />
       </group>

@@ -217,15 +217,25 @@ test("brain lock-manager and validate-metadata enforce hard Paijo safety invaria
   assert.equal(metaMod.validateEpisodeMetadata({ ...goodMeta, sheetTab: ["Harusnya", "Horror"].join(" ") }).ok, false);
 });
 
-test("preflight-public-repo enforces v4.4 anti-bloat, tempo cap, and active FLAC cap", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pj-test-v44-"));
+test("preflight-public-repo enforces v5.0 anti-bloat, tempo cap, active FLAC cap, and allows PixarExtras3D", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pj-test-v50-"));
   try {
     execFileSync("git", ["init"], { cwd: tmp, stdio: "ignore" });
     fs.mkdirSync(path.join(tmp, "src", "three"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "scripts"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "public", "audio", "active"), { recursive: true });
 
-    const longDir = Array.from({ length: 90 }, (_, i) => `// line ${i}`).join("\n");
+    // Clean v5.0 sculpted modules + <=100-line director must PASS
+    fs.writeFileSync(path.join(tmp, "src", "three", "PixarExtras3D.tsx"), "export const PixarExtra3D = () => null;\n");
+    fs.writeFileSync(path.join(tmp, "src", "three", "PixarWorldProps3D.tsx"), "export const PixarVillageCar3D = () => null;\n");
+    fs.writeFileSync(
+      path.join(tmp, "src", "three", "SceneDirectorEp63.tsx"),
+      "import { EpisodeSatireDirector3D } from './EpisodeSatireDirector3D';\nexport const SceneDirectorEp63 = () => <EpisodeSatireDirector3D />;\n"
+    );
+    execFileSync("git", ["add", "."], { cwd: tmp, stdio: "ignore" });
+    assert.equal(checkPublicRepoSafety(tmp).ok, true);
+
+    const longDir = Array.from({ length: 110 }, (_, i) => `// line ${i}`).join("\n");
     fs.writeFileSync(path.join(tmp, "src", "three", "SceneDirectorEp58.tsx"), longDir);
     fs.writeFileSync(
       path.join(tmp, "src", "three", "BadEnv.tsx"),
@@ -243,7 +253,7 @@ test("preflight-public-repo enforces v4.4 anti-bloat, tempo cap, and active FLAC
     execFileSync("git", ["add", "."], { cwd: tmp, stdio: "ignore" });
     const res = checkPublicRepoSafety(tmp);
     assert.equal(res.ok, false);
-    assert.ok(res.violations.some((v) => v.includes("80-line limit")));
+    assert.ok(res.violations.some((v) => v.includes("100-line limit")));
     assert.ok(res.violations.some((v) => v.includes("EpisodeSatireDirector3D")));
     assert.ok(res.violations.some((v) => v.includes("WargaFiguran3D")));
     assert.ok(res.violations.some((v) => v.includes("VillageWorldExtras3D.tsx")));

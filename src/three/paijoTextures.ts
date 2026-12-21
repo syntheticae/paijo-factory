@@ -10131,6 +10131,213 @@ export function getPhoneKprTexture(screenOn: boolean): THREE.CanvasTexture {
   });
 }
 
+// ============================================================================
+// Episode 63 — v5.0 Living Kampung Cinema (Jalan Sawah & Saung Kali, Midday)
+// ============================================================================
+
+/** Bright tropical 12:15 Midday sky dome for Ep 63 Jalan Sawah & Saung Kali. */
+export function getMiddaySawahRoadSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep63_midday_sawah_sky", 2048, 1024, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1d74c9");
+    grad.addColorStop(0.28, "#4ba6ec");
+    grad.addColorStop(0.52, "#9bd5f7");
+    grad.addColorStop(0.66, "#d9f0fc");
+    grad.addColorStop(0.74, "#eef7e6");
+    grad.addColorStop(1.0, "#c8dfb3");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // High midday sun halo
+    const sunGrad = ctx.createRadialGradient(w * 0.24, h * 0.16, 12, w * 0.24, h * 0.16, 220);
+    sunGrad.addColorStop(0, "rgba(255, 253, 232, 0.95)");
+    sunGrad.addColorStop(0.32, "rgba(255, 248, 210, 0.42)");
+    sunGrad.addColorStop(1, "rgba(255, 248, 210, 0)");
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft puffy cumulus clouds drifting across horizon
+    const clouds = [
+      { x: 340, y: 260, s: 1.05 },
+      { x: 760, y: 210, s: 1.25 },
+      { x: 1210, y: 280, s: 1.1 },
+      { x: 1680, y: 230, s: 1.3 },
+      { x: 540, y: 390, s: 0.85 },
+      { x: 1470, y: 380, s: 0.9 },
+    ];
+    for (const c of clouds) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+      const puffs = [
+        [-68, 12, 48],
+        [-22, -10, 62],
+        [36, -6, 56],
+        [82, 14, 42],
+      ];
+      for (const [dx, dy, r] of puffs) {
+        ctx.beginPath();
+        ctx.arc(c.x + dx * c.s, c.y + dy * c.s, r * c.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  });
+}
+
+/** Act 1 cantilever road signboard: JALAN SAWAH • MUSIM PANEN. */
+export function getJalanSawahSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep63_jalan_sawah_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fefce8";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.fillStyle = "#eab308";
+    ctx.fillRect(0, 74, w, 10);
+    ctx.strokeStyle = "#166534";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 29px sans-serif";
+    ctx.fillText("JALAN SAWAH • MUSIM PANEN", w / 2, 49, w - 36);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("PANENNYA SEMINGGU,", w / 2, 134, w - 44);
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("CICILANNYA BERTAHUN-TAHUN!", w / 2, 174, w - 40);
+
+    drawRoundedPanel(ctx, 36, 194, w - 72, 42, 10);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 18px sans-serif";
+    ctx.fillText("KREDIT CEPAT • DOMPET LAMBAT", w / 2, 222, w - 88);
+  });
+}
+
+/** Act 2 saung fascia signboard: SAUNG KALI "SANTAI AJA". */
+export function getSaungKaliSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep63_saung_kali_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0c4a6e";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 74, w, 10);
+    ctx.strokeStyle = "#78350f";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText('SAUNG KALI "SANTAI AJA"', w / 2, 49, w - 36);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("NGEBUT GENGSI, REMNYA DOMPET!", w / 2, 140, w - 40);
+
+    drawRoundedPanel(ctx, 32, 176, w - 64, 52, 10);
+    ctx.fillStyle = "#0369a1";
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("MANCING TENANG • BEBAS TAGIHAN", w / 2, 209, w - 80);
+  });
+}
+
+/** Shared village notice board & saung poster: REKAP "GENGSI RODA" (spoiler-free). */
+export function getGengsiRodaPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep63_gengsi_roda_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText('REKAP "GENGSI RODA"', w / 2, 45, w - 44);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• Motor Panen: Rp 1,3 Jt × 36 Bln", 34, 118, w - 68);
+    ctx.fillText("• Mobil Mudik: Rp 5,8 Jt × 60 Bln", 34, 162, w - 68);
+    ctx.fillText("• Servis + Pajak + Bensin Jalan Terus!", 34, 206, w - 68);
+
+    drawRoundedPanel(ctx, 28, 234, w - 56, 58, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("KENDARAAN KINCLONG, DOMPET TIPIS!", w / 2, 271, w - 72);
+  });
+}
+
+/** Macro phone UI ("gengsiroda"): exact-math breakdown synced 1:1 with Ep 63 dialogue (spoiler-free). */
+export function getPhoneGengsiRodaTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep63_phone_gengsiroda_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.3)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("12:15", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 27px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('RINCIAN "GENGSI RODA"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Motor Kredit Panen: Rp 1,3 Jt/Bln", sub: "Tenor 36 bulan • Total ± Rp 46,8 Jt!", warn: false, free: false },
+      { title: "2. Mobil Kredit Mudik: Rp 5,8 Jt/Bln", sub: "Tenor 60 bulan • Total ± Rp 348 Jt!", warn: true, free: false },
+      { title: "3. Biaya Rutin: Servis, Pajak & Bensin", sub: "Belum termasuk asuransi & ganti ban!", warn: true, free: false },
+      { title: "4. Cicilan Tetap Jalan Tiap Bulan", sub: "Biar gagah diparkir pas dilihat orang!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("BEDA HARGA & JUMLAH RODA,", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("DOMPET SAMA-SAMA MASUK UGD!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
 
 
 
