@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   HEAD_LANDMARKS,
   PixarBrow3D,
@@ -68,6 +69,8 @@ export type PaijoRig3DProps = {
   holdingEsTeh?: boolean;
   esTehShake?: number;
   holdingFishingRod?: boolean;
+  /** Special Episode 64 gimmick: sculpted 3D metallic parody Doctor Doom mask worn under Paijo's black peci. */
+  wearingDoomMask?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1073,6 +1076,231 @@ function getPaijoGeos(): PaijoGeoSet {
 }
 
 /**
+ * Subdivide non-indexed triangle geometry by splitting edges longer than `maxEdgeLen`
+ * so curved metallic shells bend smoothly without coarse diagonal chord creases.
+ */
+function subdivideMaskGeometry(
+  source: THREE.BufferGeometry,
+  maxEdgeLen: number,
+  maxPasses: number
+): THREE.BufferGeometry {
+  const nonIndexed = source.index ? source.toNonIndexed() : source.clone();
+  const srcPos = nonIndexed.attributes.position as THREE.BufferAttribute;
+  let verts: number[] = Array.from(srcPos.array as Float32Array);
+
+  const dist = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) =>
+    Math.hypot(bx - ax, by - ay, bz - az);
+
+  for (let pass = 0; pass < maxPasses; pass++) {
+    const next: number[] = [];
+    let splitAny = false;
+    for (let i = 0; i < verts.length; i += 9) {
+      const ax = verts[i], ay = verts[i + 1], az = verts[i + 2];
+      const bx = verts[i + 3], by = verts[i + 4], bz = verts[i + 5];
+      const cx = verts[i + 6], cy = verts[i + 7], cz = verts[i + 8];
+      const dAB = dist(ax, ay, az, bx, by, bz);
+      const dBC = dist(bx, by, bz, cx, cy, cz);
+      const dCA = dist(cx, cy, cz, ax, ay, az);
+      const maxD = Math.max(dAB, dBC, dCA);
+      if (maxD <= maxEdgeLen) {
+        next.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+        continue;
+      }
+      splitAny = true;
+      if (dAB >= dBC && dAB >= dCA) {
+        const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5, mz = (az + bz) * 0.5;
+        next.push(ax, ay, az, mx, my, mz, cx, cy, cz);
+        next.push(mx, my, mz, bx, by, bz, cx, cy, cz);
+      } else if (dBC >= dAB && dBC >= dCA) {
+        const mx = (bx + cx) * 0.5, my = (by + cy) * 0.5, mz = (bz + cz) * 0.5;
+        next.push(ax, ay, az, bx, by, bz, mx, my, mz);
+        next.push(ax, ay, az, mx, my, mz, cx, cy, cz);
+      } else {
+        const mx = (cx + ax) * 0.5, my = (cy + ay) * 0.5, mz = (cz + az) * 0.5;
+        next.push(ax, ay, az, bx, by, bz, mx, my, mz);
+        next.push(mx, my, mz, bx, by, bz, cx, cy, cz);
+      }
+    }
+    verts = next;
+    if (!splitAny) break;
+  }
+
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+  return out;
+}
+
+/**
+ * Sculpted curved 3D metallic Doctor Doom parody mask worn right under Paijo's iconic black peci.
+ * Built by finely subdividing a beveled ExtrudeGeometry (with real eye-opening cutouts) BEFORE
+ * wrapping around Paijo's Pixar head curvature, paired with a separate sculpted metallic mouth grille
+ * so zero diagonal creases, zero nose/cheek clipping, and 100% expressive animated eyes!
+ */
+let cachedDoomMaskGeo: THREE.BufferGeometry | null = null;
+function getPaijoDoomMaskGeometry(): THREE.BufferGeometry {
+  if (cachedDoomMaskGeo) return cachedDoomMaskGeo;
+
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0.056); // stern central furrowed brow V-dip
+  shape.lineTo(0.068, 0.084);
+  shape.lineTo(0.148, 0.068);
+  shape.lineTo(0.168, 0.008);
+  shape.lineTo(0.156, -0.068);
+  shape.lineTo(0.098, -0.122);
+  shape.lineTo(0, -0.138); // sculpted steel chin guard apex
+  shape.lineTo(-0.098, -0.122);
+  shape.lineTo(-0.156, -0.068);
+  shape.lineTo(-0.168, 0.008);
+  shape.lineTo(-0.148, 0.068);
+  shape.lineTo(-0.068, 0.084);
+  shape.closePath();
+
+  // Left & right angular eye-slot cutouts aligned strictly over Paijo's animated eyes (±0.059, +0.023)
+  for (const s of [-1, 1]) {
+    const hole = new THREE.Path();
+    hole.moveTo(s * 0.026, 0.024);
+    hole.lineTo(s * 0.060, 0.044);
+    hole.lineTo(s * 0.100, 0.036);
+    hole.lineTo(s * 0.095, 0.003);
+    hole.lineTo(s * 0.046, 0.002);
+    hole.closePath();
+    shape.holes.push(hole);
+  }
+
+  const rawGeo = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.014,
+    bevelEnabled: true,
+    bevelThickness: 0.0045,
+    bevelSize: 0.004,
+    bevelSegments: 2,
+    curveSegments: 8,
+  });
+
+  // Subdivide coarse Earcut triangles BEFORE bending so curvature is Pixar-smooth with 0 creases
+  const geo = subdivideMaskGeometry(rawGeo, 0.022, 4);
+  rawGeo.dispose();
+
+  // Bend faceplate cleanly proud of Paijo's plump cheeks & noseTip (z = 0.2004)
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  const bendR = 0.265;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const zBend = Math.sqrt(Math.max(0.01, bendR * bendR - x * x)) - bendR;
+    const zVert = -Math.pow((y - 0.005) / 0.26, 2) * 0.026;
+    const noseRidge =
+      Math.exp(-Math.pow(x / 0.034, 2)) *
+      Math.exp(-Math.pow((y + 0.012) / 0.054, 2)) *
+      0.028;
+    const browRidge =
+      Math.exp(-Math.pow((y - 0.060) / 0.022, 2)) * 0.010;
+    const cheekRidge =
+      Math.exp(-Math.pow((Math.abs(x) - 0.096) / 0.042, 2)) *
+      Math.exp(-Math.pow((y + 0.026) / 0.046, 2)) *
+      0.012;
+    pos.setXYZ(i, x, y, z + 0.184 + zBend + zVert + noseRidge + browRidge + cheekRidge);
+  }
+  pos.needsUpdate = true;
+  // Weld shared vertices so vertex normals interpolate silky-smooth like forged Pixar steel
+  const smoothGeo = mergeVertices(geo, 1e-4);
+  geo.dispose();
+  smoothGeo.computeVertexNormals();
+  cachedDoomMaskGeo = smoothGeo;
+  return smoothGeo;
+}
+
+const PaijoDoomMaskProp3D: React.FC<{ mouthOpen?: number }> = ({ mouthOpen = 0 }) => {
+  const maskGeo = useMemo(() => getPaijoDoomMaskGeometry(), []);
+  // Pixar brushed silver-steel: balanced metalness + clearcoat + soft lift so steel gleams brightly without HDRI
+  const metalMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: "#d4dce6",
+        emissive: "#64748b",
+        emissiveIntensity: 0.16,
+        metalness: 0.36,
+        roughness: 0.26,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.15,
+      }),
+    []
+  );
+  const darkSteelMat = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: "#64748b",
+        emissive: "#1e293b",
+        emissiveIntensity: 0.12,
+        metalness: 0.42,
+        roughness: 0.32,
+        clearcoat: 0.55,
+      }),
+    []
+  );
+  const grilleSlotMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#0f172a",
+        roughness: 0.65,
+        metalness: 0.25,
+      }),
+    []
+  );
+
+  return (
+    <group position={[0, -mouthOpen * 0.003, 0]}>
+      <mesh geometry={maskGeo} material={metalMat} castShadow receiveShadow />
+      {/* Sculpted angular dark-steel brow accent ridges */}
+      {([-1, 1] as const).map((s) => (
+        <mesh
+          key={`brow-${s}`}
+          position={[s * 0.062, 0.062, 0.197]}
+          rotation={[0, s * -0.26, s * 0.20]}
+          material={darkSteelMat}
+        >
+          <boxGeometry args={[0.070, 0.011, 0.011]} />
+        </mesh>
+      ))}
+      {/* Sculpted Doctor Doom protruding metallic mouth-grille housing (moves gently with speech!) */}
+      <group position={[0, -0.072 - mouthOpen * 0.005, 0.194]}>
+        {/* Outer beveled steel mouth-guard frame */}
+        <mesh material={darkSteelMat} castShadow>
+          <boxGeometry args={[0.132, 0.056, 0.022]} />
+        </mesh>
+        <mesh position={[0, 0, 0.006]} material={metalMat}>
+          <boxGeometry args={[0.118, 0.044, 0.014]} />
+        </mesh>
+        {/* 5 crisp vertical dark Doom respirator grille vents */}
+        {[-0.044, -0.022, 0, 0.022, 0.044].map((vx, idx) => (
+          <mesh key={idx} position={[vx, 0, 0.0135]} material={grilleSlotMat}>
+            <boxGeometry args={[0.0095, 0.034, 0.005]} />
+          </mesh>
+        ))}
+      </group>
+      {/* 6 gleaming steel temple & jaw rivets */}
+      {[
+        [-0.134, 0.046, 0.160],
+        [0.134, 0.046, 0.160],
+        [-0.144, -0.022, 0.155],
+        [0.144, -0.022, 0.155],
+        [-0.088, -0.098, 0.178],
+        [0.088, -0.098, 0.178],
+      ].map(([rx, ry, rz], idx) => (
+        <mesh key={idx} position={[rx, ry, rz]} material={darkSteelMat}>
+          <sphereGeometry args={[0.0075, 10, 8]} />
+        </mesh>
+      ))}
+      {/* Emerald-green elastic strap wrapping strictly behind (-Z) Paijo's head under the peci */}
+      <mesh position={[0, 0.018, -0.008]} rotation={[-Math.PI / 2, 0, -Math.PI * 0.12]}>
+        <torusGeometry args={[0.176, 0.010, 8, 28, Math.PI * 1.24]} />
+        <meshStandardMaterial color="#14532d" roughness={0.78} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
  * Pixar-grade pure Three.js character rig for Paijo (faithful to assets/references/paijo.png).
  * Zero useFrame() — 100% deterministic from Remotion `frame`.
  * Standing height (sitProgress=0): ~1.38m (sandal soles rest at y=0.000m).
@@ -1101,6 +1329,7 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   holdingEsTeh = false,
   esTehShake = 0,
   holdingFishingRod = false,
+  wearingDoomMask = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1691,41 +1920,48 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
               />
             </group>
 
-            {/* Bold Thick Sculpted Black Eyebrows (chunky expressive brows matching paijo.png inset 2) */}
-            <group
-              position={[
-                lm.browLeft[0] * HEAD_SCALE,
-                lm.browLeft[1] * HEAD_SCALE - 0.003,
-                lm.browLeft[2] * HEAD_SCALE + 0.004,
-              ]}
-            >
-              <PixarBrow3D
-                side={-1}
-                thickness={0.0165}
-                length={0.070}
-                arch={preset.browL.arch}
-                tilt={preset.browL.tilt}
-                lift={preset.browL.lift}
-                color="#171415"
-              />
-            </group>
-            <group
-              position={[
-                lm.browRight[0] * HEAD_SCALE,
-                lm.browRight[1] * HEAD_SCALE - 0.003,
-                lm.browRight[2] * HEAD_SCALE + 0.004,
-              ]}
-            >
-              <PixarBrow3D
-                side={1}
-                thickness={0.0165}
-                length={0.070}
-                arch={preset.browR.arch}
-                tilt={preset.browR.tilt}
-                lift={preset.browR.lift}
-                color="#171415"
-              />
-            </group>
+            {/* Bold Thick Sculpted Black Eyebrows (hidden when wearing metallic Doom mask so hair doesn't clip visor) */}
+            {!wearingDoomMask && (
+              <>
+                <group
+                  position={[
+                    lm.browLeft[0] * HEAD_SCALE,
+                    lm.browLeft[1] * HEAD_SCALE - 0.003,
+                    lm.browLeft[2] * HEAD_SCALE + 0.004,
+                  ]}
+                >
+                  <PixarBrow3D
+                    side={-1}
+                    thickness={0.0165}
+                    length={0.070}
+                    arch={preset.browL.arch}
+                    tilt={preset.browL.tilt}
+                    lift={preset.browL.lift}
+                    color="#171415"
+                  />
+                </group>
+                <group
+                  position={[
+                    lm.browRight[0] * HEAD_SCALE,
+                    lm.browRight[1] * HEAD_SCALE - 0.003,
+                    lm.browRight[2] * HEAD_SCALE + 0.004,
+                  ]}
+                >
+                  <PixarBrow3D
+                    side={1}
+                    thickness={0.0165}
+                    length={0.070}
+                    arch={preset.browR.arch}
+                    tilt={preset.browR.tilt}
+                    lift={preset.browR.lift}
+                    color="#171415"
+                  />
+                </group>
+              </>
+            )}
+
+            {/* Special Ep 64 Gimmick: Sculpted 3D Metallic Doctor Doom Parody Mask under black peci */}
+            {wearingDoomMask && <PaijoDoomMaskProp3D mouthOpen={effMouthOpen} />}
 
             {/* Expressive 3D Audio-Driven Pixar Mouth (3-band mouthOpen/mouthO/mouthWide + expressions) */}
             <group

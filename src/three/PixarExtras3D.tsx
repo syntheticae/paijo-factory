@@ -19,7 +19,8 @@ export type ExtraKind3D =
   | "ibu_belanja"
   | "petani_caping"
   | "mas_ojek"
-  | "warga_ngobrol";
+  | "warga_ngobrol"
+  | "kapten_nyasar";
 
 export type PixarExtra3DProps = {
   kind: ExtraKind3D;
@@ -80,6 +81,14 @@ const EXTRA_PALETTES: Record<ExtraKind3D, ExtraPalette> = {
     bottom: "#3f3f46",
     accent: "#fef3c7",
     sandal: "#5c3d28",
+  },
+  kapten_nyasar: {
+    profile: "tole",
+    skin: "#e3b28e",
+    shirt: "#1d4ed8",
+    bottom: "#1e3a8a",
+    accent: "#dc2626",
+    sandal: "#991b1b",
   },
 };
 
@@ -155,8 +164,13 @@ export const PixarExtra3D: React.FC<PixarExtra3DProps> = ({
 
   const phase = kind.length * 1.1;
   const breath = Math.sin(frame * 0.065 + phase) * 0.005;
-  const headNod = Math.sin(frame * 0.045 + phase) * 0.04;
-  const headTurn = Math.sin(frame * 0.03 + phase * 1.7) * 0.08;
+  const isLostCaptain = kind === "kapten_nyasar";
+  const headNod = isLostCaptain
+    ? Math.sin(frame * 0.055) * 0.08 + 0.04
+    : Math.sin(frame * 0.045 + phase) * 0.04;
+  const headTurn = isLostCaptain
+    ? Math.sin(frame * 0.072) * 0.52
+    : Math.sin(frame * 0.03 + phase * 1.7) * 0.08;
 
   // Standing hip sits at y = 0.54 (legs reach exact y = 0); seated hip rests cleanly at benchTopY = 0.446 + 0.055
   const hipY = isSeated ? 0.50 : 0.545;
@@ -197,42 +211,114 @@ export const PixarExtra3D: React.FC<PixarExtra3DProps> = ({
         {/* Torso + Arms + Sculpted Pixar Head */}
         <group position={[0, 0.02 + breath, 0]}>
           <mesh geometry={geos.torso} material={mats.shirt} castShadow receiveShadow />
+          {/* Parody cosplayer chest star emblem + red-white waist stripes for kapten_nyasar */}
+          {isLostCaptain && (
+            <group>
+              {/* White chest star medallion */}
+              <mesh position={[0, 0.275, 0.162]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.042, 0.042, 0.012, 5]} />
+                <meshStandardMaterial color="#f8fafc" roughness={0.35} metalness={0.2} />
+              </mesh>
+              {/* Red-white torso stripes */}
+              {[-0.075, -0.025, 0.025, 0.075].map((sx, idx) => (
+                <mesh key={idx} position={[sx, 0.12, 0.158]}>
+                  <boxGeometry args={[0.024, 0.13, 0.018]} />
+                  <meshStandardMaterial color={idx % 2 === 0 ? "#dc2626" : "#f8fafc"} roughness={0.65} />
+                </mesh>
+              ))}
+              {/* Brown tactical utility belt */}
+              <mesh position={[0, 0.04, 0]} scale={[1.05, 1, 1.05]}>
+                <cylinderGeometry args={[0.166, 0.168, 0.042, 20]} />
+                <meshStandardMaterial color="#78350f" roughness={0.72} />
+              </mesh>
+            </group>
+          )}
           {/* Neck */}
           <mesh position={[0, 0.415, 0]} material={mats.skin} castShadow>
             <cylinderGeometry args={[0.048, 0.056, 0.08, 12]} />
           </mesh>
 
-          {/* Left Arm (-X) */}
-          <group position={[-0.165, 0.33, 0]} rotation={[-0.22, 0, -0.16]}>
-            <mesh position={[0, 0, 0]} material={mats.shirt}>
-              <sphereGeometry args={[0.052, 12, 10]} />
-            </mesh>
-            <mesh geometry={geos.upperArm} material={mats.skin} position={[0, -0.10, 0]} castShadow />
-            <group position={[0, -0.19, 0]} rotation={[-0.42, 0, 0.1]}>
-              <mesh geometry={geos.forearm} material={mats.skin} position={[0, -0.085, 0]} castShadow />
-              <mesh position={[0, -0.18, 0]} material={mats.skin}>
-                <sphereGeometry args={[0.036, 10, 10]} />
-              </mesh>
-            </group>
-          </group>
-
-          {/* Right Arm (+X) — holds fishing rod or shopping basket cleanly */}
+          {/* Left Arm (-X) — carries glossy concentric parody shield for kapten_nyasar */}
           <group
-            position={[0.165, 0.33, 0]}
-            rotation={[holdingRod ? -0.68 : -0.24, 0, 0.18]}
+            position={[-0.165, 0.33, 0]}
+            rotation={[isLostCaptain ? -0.35 : -0.22, 0, isLostCaptain ? -0.26 : -0.16]}
           >
             <mesh position={[0, 0, 0]} material={mats.shirt}>
               <sphereGeometry args={[0.052, 12, 10]} />
             </mesh>
-            <mesh geometry={geos.upperArm} material={mats.skin} position={[0, -0.10, 0]} castShadow />
-            <group position={[0, -0.19, 0]} rotation={[holdingRod ? -0.74 : -0.45, 0, -0.08]}>
-              <mesh geometry={geos.forearm} material={mats.skin} position={[0, -0.085, 0]} castShadow />
-              <mesh position={[0, -0.18, 0]} material={mats.skin}>
+            <mesh geometry={geos.upperArm} material={isLostCaptain ? mats.shirt : mats.skin} position={[0, -0.10, 0]} castShadow />
+            <group position={[0, -0.19, 0]} rotation={[isLostCaptain ? -0.78 : -0.42, 0, 0.1]}>
+              <mesh geometry={geos.forearm} material={isLostCaptain ? mats.accent : mats.skin} position={[0, -0.085, 0]} castShadow />
+              <mesh position={[0, -0.18, 0]} material={isLostCaptain ? mats.accent : mats.skin}>
+                <sphereGeometry args={[0.036, 10, 10]} />
+              </mesh>
+              {isLostCaptain && (
+                <group position={[-0.075, -0.09, 0.04]} rotation={[0.12, -0.58, 0.15]}>
+                  {/* Iconic concentric red-white-blue parody shield */}
+                  <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+                    <cylinderGeometry args={[0.24, 0.24, 0.022, 28]} />
+                    <meshPhysicalMaterial color="#dc2626" metalness={0.55} roughness={0.24} clearcoat={0.7} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.008]} rotation={[Math.PI / 2, 0, 0]}>
+                    <cylinderGeometry args={[0.185, 0.185, 0.012, 28]} />
+                    <meshPhysicalMaterial color="#f8fafc" metalness={0.45} roughness={0.22} clearcoat={0.7} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.013]} rotation={[Math.PI / 2, 0, 0]}>
+                    <cylinderGeometry args={[0.132, 0.132, 0.012, 28]} />
+                    <meshPhysicalMaterial color="#dc2626" metalness={0.55} roughness={0.24} clearcoat={0.7} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.018]} rotation={[Math.PI / 2, 0, 0]}>
+                    <cylinderGeometry args={[0.084, 0.084, 0.012, 24]} />
+                    <meshPhysicalMaterial color="#1d4ed8" metalness={0.5} roughness={0.24} clearcoat={0.7} />
+                  </mesh>
+                  <mesh position={[0, 0, 0.023]} rotation={[Math.PI / 2, 0, 0]}>
+                    <cylinderGeometry args={[0.048, 0.048, 0.01, 5]} />
+                    <meshPhysicalMaterial color="#f8fafc" metalness={0.55} roughness={0.2} clearcoat={0.8} />
+                  </mesh>
+                </group>
+              )}
+            </group>
+          </group>
+
+          {/* Right Arm (+X) — holds fishing rod, basket, or unfolded street map for kapten_nyasar */}
+          <group
+            position={[0.165, 0.33, 0]}
+            rotation={[holdingRod ? -0.68 : isLostCaptain ? -0.78 : -0.24, 0, 0.18]}
+          >
+            <mesh position={[0, 0, 0]} material={mats.shirt}>
+              <sphereGeometry args={[0.052, 12, 10]} />
+            </mesh>
+            <mesh geometry={geos.upperArm} material={isLostCaptain ? mats.shirt : mats.skin} position={[0, -0.10, 0]} castShadow />
+            <group position={[0, -0.19, 0]} rotation={[holdingRod ? -0.74 : isLostCaptain ? -0.82 : -0.45, 0, -0.08]}>
+              <mesh geometry={geos.forearm} material={isLostCaptain ? mats.accent : mats.skin} position={[0, -0.085, 0]} castShadow />
+              <mesh position={[0, -0.18, 0]} material={isLostCaptain ? mats.accent : mats.skin}>
                 <sphereGeometry args={[0.036, 10, 10]} />
               </mesh>
               {holdingRod && (
                 <group position={[0.02, -0.18, 0.02]} rotation={[1.38, 0.14, -0.12]}>
                   <PixarFishingRodProp3D frame={frame} length={1.32} showLine={true} />
+                </group>
+              )}
+              {isLostCaptain && !holdingRod && (
+                /* Unfolded tourist street map held up while looking lost! */
+                <group position={[-0.04, -0.18, 0.08]} rotation={[0.95, -0.22, 0.08]}>
+                  <mesh position={[-0.07, 0, 0]} rotation={[0, 0.24, 0]} castShadow>
+                    <boxGeometry args={[0.13, 0.18, 0.006]} />
+                    <meshStandardMaterial color="#fef3c7" roughness={0.85} />
+                  </mesh>
+                  <mesh position={[0.055, 0, 0.015]} rotation={[0, -0.24, 0]} castShadow>
+                    <boxGeometry args={[0.13, 0.18, 0.006]} />
+                    <meshStandardMaterial color="#fde68a" roughness={0.85} />
+                  </mesh>
+                  {/* Tiny map route lines */}
+                  <mesh position={[0, 0.02, 0.024]}>
+                    <boxGeometry args={[0.14, 0.014, 0.004]} />
+                    <meshStandardMaterial color="#dc2626" roughness={0.7} />
+                  </mesh>
+                  <mesh position={[-0.02, -0.03, 0.024]}>
+                    <boxGeometry args={[0.014, 0.09, 0.004]} />
+                    <meshStandardMaterial color="#2563eb" roughness={0.7} />
+                  </mesh>
                 </group>
               )}
               {kind === "ibu_belanja" && !holdingRod && (
@@ -319,6 +405,31 @@ export const PixarExtra3D: React.FC<PixarExtra3DProps> = ({
               <mesh position={[0, 0.03, -0.02]} material={mats.hair} scale={[1.04, 1.03, 1.03]} castShadow>
                 <sphereGeometry args={[HEAD_SCALE, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
               </mesh>
+            )}
+            {kind === "kapten_nyasar" && (
+              <group position={[0, 0.038, -0.008]}>
+                {/* Sculpted blue parody hero helmet with twin white miniature side wings */}
+                <mesh castShadow>
+                  <sphereGeometry args={[HEAD_SCALE * 1.08, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.54]} />
+                  <meshPhysicalMaterial color="#1d4ed8" roughness={0.28} clearcoat={0.65} />
+                </mesh>
+                {/* Silver-white "A" forehead emblem bar */}
+                <mesh position={[0, 0.095, HEAD_SCALE * 0.92]} rotation={[-0.22, 0, 0]}>
+                  <boxGeometry args={[0.038, 0.052, 0.012]} />
+                  <meshStandardMaterial color="#f8fafc" roughness={0.3} metalness={0.35} />
+                </mesh>
+                {/* Twin white mini side wings on helmet temples */}
+                {([-1, 1] as const).map((side) => (
+                  <mesh
+                    key={side}
+                    position={[side * (HEAD_SCALE * 1.08), 0.068, 0.025]}
+                    rotation={[0.25, side * -0.35, side * -0.25]}
+                  >
+                    <boxGeometry args={[0.012, 0.034, 0.072]} />
+                    <meshStandardMaterial color="#f8fafc" roughness={0.35} />
+                  </mesh>
+                ))}
+              </group>
             )}
           </group>
         </group>

@@ -49,6 +49,7 @@ import { CommuterBagProp3D } from "./TerasPosKomuterAssets3D";
 import { PresentationBinderProp3D } from "./TerasBalaiRembugAssets3D";
 import { PropertyBrochureBagProp3D } from "./TerasKlasterCicilAssets3D";
 import { VehicleBrochureBagProp3D } from "./LivingSawahKaliEp63Assets3D";
+import { PopcornCollectorBucketProp3D } from "./HalamanBioskopEp64Assets3D";
 import { AlarmClockProp3D } from "./TerasLaundryAssets3D";
 import { GorenganBagProp3D } from "./TokoGorenganAssets3D";
 import { BookStackProp3D } from "./TerasPerpusAssets3D";
@@ -119,6 +120,7 @@ import {
   getPhoneRapatTexture,
   getPhoneKprTexture,
   getPhoneGengsiRodaTexture,
+  getPhoneDoomsdayTexture,
   getPhoneNongkrongTexture,
   getPhoneOtwTexture,
   getPhonePaketTexture,
@@ -245,7 +247,8 @@ export type ToleRig3DProps = {
     | "komuter"
     | "rapat"
     | "kpr"
-    | "gengsiroda";
+    | "gengsiroda"
+    | "doomsday";
   sweatProgress?: number;
   holdingBroom?: boolean;
   broomSweep?: number;
@@ -308,6 +311,7 @@ export type ToleRig3DProps = {
   holdingPresentationBinder?: boolean;
   holdingPropertyBrochureBag?: boolean;
   holdingVehicleBrochureBag?: boolean;
+  holdingPopcornCollectorBucket?: boolean;
 };
 
 const TOLE_SKIN_HEX = "#f2be98";
@@ -394,7 +398,8 @@ export const PhoneProp3D: React.FC<{
     | "komuter"
     | "rapat"
     | "kpr"
-    | "gengsiroda";
+    | "gengsiroda"
+    | "doomsday";
 }> = ({ facingBack = true, screenOn = false, scale = 1, screenVariant = "cicilan" }) => {
   const screenTex = useMemo(
     () =>
@@ -520,6 +525,8 @@ export const PhoneProp3D: React.FC<{
         ? getPhoneKprTexture(screenOn)
         : screenVariant === "gengsiroda"
         ? getPhoneGengsiRodaTexture(screenOn)
+        : screenVariant === "doomsday"
+        ? getPhoneDoomsdayTexture(screenOn)
         : getPhoneCicilanTexture(screenOn),
     [screenOn, screenVariant]
   );
@@ -1833,6 +1840,7 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
   holdingPresentationBinder = false,
   holdingPropertyBrochureBag = false,
   holdingVehicleBrochureBag = false,
+  holdingPopcornCollectorBucket = false,
 }) => {
   const geos = useMemo(() => getToleGeos(), []);
 
@@ -3292,6 +3300,18 @@ export const ToleRig3D: React.FC<ToleRig3DProps> = ({
                   ]}
                 >
                   <VehicleBrochureBagProp3D />
+                </group>
+              )}
+              {holdingPopcornCollectorBucket && (
+                <group
+                  position={[0.004, -0.226, 0.014]}
+                  rotation={[
+                    -(rArm.shoulderX + rArm.elbowX),
+                    -0.15,
+                    -(rArm.shoulderZ + rArm.elbowZ),
+                  ]}
+                >
+                  <PopcornCollectorBucketProp3D />
                 </group>
               )}
             </group>

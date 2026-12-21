@@ -10338,6 +10338,268 @@ export function getPhoneGengsiRodaTexture(screenOn: boolean): THREE.CanvasTextur
   });
 }
 
+// ============================================================================
+// Episode 64 Special — v5.1 Living Kampung Cinema (Outdoor 24H Cinema Plaza)
+// ============================================================================
+
+/** Warm 16:30 Golden Afternoon sky dome for Ep 64 Outdoor 24-Hour Cinema Plaza. */
+export function getGoldenBioskopSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep64_golden_bioskop_sky", 2048, 1024, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1d4ed8");
+    grad.addColorStop(0.26, "#4f86d8");
+    grad.addColorStop(0.48, "#eab07b");
+    grad.addColorStop(0.64, "#fdba74");
+    grad.addColorStop(0.75, "#fed7aa");
+    grad.addColorStop(1.0, "#d6b898");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm golden low afternoon sun glow
+    const sunGrad = ctx.createRadialGradient(w * 0.22, h * 0.42, 18, w * 0.22, h * 0.42, 290);
+    sunGrad.addColorStop(0, "rgba(255, 251, 220, 0.96)");
+    sunGrad.addColorStop(0.32, "rgba(253, 186, 116, 0.55)");
+    sunGrad.addColorStop(1, "rgba(253, 186, 116, 0)");
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft warm backlit afternoon clouds
+    const clouds = [
+      { x: 420, y: 270, s: 1.1 },
+      { x: 920, y: 230, s: 1.3 },
+      { x: 1440, y: 290, s: 1.15 },
+      { x: 1790, y: 245, s: 1.0 },
+    ];
+    for (const c of clouds) {
+      ctx.fillStyle = "rgba(255, 237, 213, 0.72)";
+      for (const [dx, dy, r] of [
+        [-68, 12, 46],
+        [-20, -10, 60],
+        [36, -6, 54],
+        [80, 14, 40],
+      ]) {
+        ctx.beginPath();
+        ctx.arc(c.x + dx * c.s, c.y + dy * c.s, r * c.s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  });
+}
+
+/** Overhead cinema fascia signboard: BIOSKOP 24 JAM • ANTRE SUBUH. */
+export function getBioskop24JamSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep64_bioskop_24jam_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#991b1b";
+    ctx.fillRect(0, 0, w, 74);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(0, 74, w, 8);
+    ctx.strokeStyle = "#eab308";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("BIOSKOP 24 JAM • ANTRE SUBUH", w / 2, 49, w - 34);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 25px sans-serif";
+    ctx.fillText("FILMNYA 3 JAM, ANTRENYA SEMALAMAN!", w / 2, 138, w - 38);
+
+    drawRoundedPanel(ctx, 32, 174, w - 64, 52, 10);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("JADWAL 02.00 • KLUB ANTI-SPOILER", w / 2, 207, w - 76);
+  });
+}
+
+/** Original 100% copyright-safe parody movie poster drawn procedurally on Canvas! */
+export function getDoomsdayParodyPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep64_doomsday_parody_poster", 512, 320, (ctx, w, h) => {
+    // Deep emerald-cosmic parody backdrop
+    const bg = ctx.createRadialGradient(w * 0.25, h * 0.48, 12, w * 0.28, h * 0.5, 320);
+    bg.addColorStop(0, "#15803d");
+    bg.addColorStop(0.55, "#052e16");
+    bg.addColorStop(1, "#020617");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    // Stylized original vector emerald hood & metallic parody Doom mask on left side
+    const cx = 108;
+    const cy = 148;
+    ctx.fillStyle = "#166534";
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 86);
+    ctx.quadraticCurveTo(cx + 82, cy - 30, cx + 68, cy + 84);
+    ctx.lineTo(cx - 68, cy + 84);
+    ctx.quadraticCurveTo(cx - 82, cy - 30, cx, cy - 86);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#4ade80";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Brushed metallic faceplate silhouette
+    const maskGrad = ctx.createLinearGradient(cx - 42, cy - 55, cx + 42, cy + 55);
+    maskGrad.addColorStop(0, "#e2e8f0");
+    maskGrad.addColorStop(0.5, "#94a3b8");
+    maskGrad.addColorStop(1, "#cbd5e1");
+    ctx.fillStyle = maskGrad;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 54);
+    ctx.lineTo(cx + 44, cy - 36);
+    ctx.lineTo(cx + 40, cy + 28);
+    ctx.lineTo(cx, cy + 58);
+    ctx.lineTo(cx - 40, cy + 28);
+    ctx.lineTo(cx - 44, cy - 36);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Glowing stern eye slits + mouth grille lines
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(cx - 30, cy - 16, 22, 11);
+    ctx.fillRect(cx + 8, cy - 16, 22, 11);
+    ctx.fillStyle = "#fde047";
+    ctx.fillRect(cx - 24, cy - 13, 10, 5);
+    ctx.fillRect(cx + 14, cy - 13, 10, 5);
+    ctx.fillStyle = "#1e293b";
+    for (let gx = -18; gx <= 18; gx += 9) {
+      ctx.fillRect(cx + gx - 2, cy + 16, 4, 24);
+    }
+
+    // Parody title copy on right side
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#86efac";
+    ctx.font = "900 18px sans-serif";
+    ctx.fillText("PARODI SPESIAL AKHIR TAHUN", 192, 56, w - 212);
+
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 32px sans-serif";
+    ctx.fillText("DOOMSDAY?!", 192, 104, w - 212);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 24px sans-serif";
+    ctx.fillText("VERSI DOMPET:", 192, 146, w - 212);
+    ctx.fillStyle = "#f87171";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("KIAMAT SALDO!", 192, 184, w - 212);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 17px sans-serif";
+    ctx.fillText("Tiket 02.00 + Ember Kolektor", 192, 218, w - 212);
+
+    drawRoundedPanel(ctx, 24, 246, w - 48, 48, 10);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("TAYANG 24 JAM • SALDO LANGSUNG TAMAT!", w / 2, 277, w - 64);
+  });
+}
+
+/** Right-side cinema promo tariff board: PAKET "ANTI-SPOILER" 02.00. */
+export function getPaketAntiSpoilerPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep64_paket_anti_spoiler_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#991b1b";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText('PAKET "ANTI-SPOILER" 02.00', w / 2, 45, w - 40);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• Tiket Layar Jumbo: Rp 165 Rb", 34, 118, w - 68);
+    ctx.fillText("• Ember Popcorn Kolektor: Rp 195 Rb", 34, 162, w - 68);
+    ctx.fillText("• Kopi Begadang + Parkir: Rp 90 Rb", 34, 206, w - 68);
+
+    drawRoundedPanel(ctx, 28, 234, w - 56, 58, 12);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("TOTAL SEKALI NONTON: Rp 450 RB!", w / 2, 271, w - 72);
+  });
+}
+
+/** Macro phone UI ("doomsday"): exact-math breakdown synced 1:1 with Ep 64 dialogue (spoiler-free). */
+export function getPhoneDoomsdayTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep64_phone_doomsday_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.3)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("16:30", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#052e16";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 27px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('NOTA "DOOMSDAY 24 JAM"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Tiket Layar Jumbo 02.00: Rp 165 Rb", sub: "Antre subuh demi bebas spoiler medsos!", warn: false, free: false },
+      { title: "2. Ember Popcorn Kolektor: Rp 195 Rb", sub: "Wajib foto story bareng tiket bioskop!", warn: true, free: false },
+      { title: "3. Kopi Begadang + Parkir: Rp 90 Rb", sub: "Biar mata kuat melek sampai pagi!", warn: false, free: false },
+      { title: "4. Total Sekali Nonton: Rp 450 Ribu!", sub: "Layar tancap kampung: Rp 0 (masuk angin)!", warn: true, free: false },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("TIKET 02.00 + POPCORN = Rp 450 RB!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("DOMPET LANGSUNG MASUK MULTIVERSE!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
 
 
 

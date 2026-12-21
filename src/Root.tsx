@@ -63,6 +63,7 @@ import { PaijoEp60 } from "./PaijoEp60";
 import { PaijoEp61 } from "./PaijoEp61";
 import { PaijoEp62 } from "./PaijoEp62";
 import { PaijoEp63 } from "./PaijoEp63";
+import { PaijoEp64 } from "./PaijoEp64";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -127,6 +128,7 @@ import ep60Timeline from "./data/ep60_timeline.json";
 import ep61Timeline from "./data/ep61_timeline.json";
 import ep62Timeline from "./data/ep62_timeline.json";
 import ep63Timeline from "./data/ep63_timeline.json";
+import ep64Timeline from "./data/ep64_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -885,6 +887,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP63",
           title: "Kredit Motor Panen Kampung vs Mobil Cicilan Mudik Kota!",
+        }}
+      />
+      <Composition
+        id="PaijoEp64"
+        component={PaijoEp64}
+        durationInFrames={ep64Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP64",
+          title: "Avengers: Doomsday — Begadang Bioskop 24 Jam Rp 450 Ribu vs Layar Tancap Kampung!",
         }}
       />
       <Composition

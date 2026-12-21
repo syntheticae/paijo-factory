@@ -63,15 +63,18 @@ export type EpisodeSatireDirectorProps = {
     | "komuter"
     | "rapat"
     | "kpr"
-    | "gengsiroda";
+    | "gengsiroda"
+    | "doomsday";
   lightingRig: React.ReactNode;
   environment: React.ReactNode;
-  /** Optional Act 2 environment for story-motivated 2-Act continuity (max 1 transition, zero ping-pong). */
+  /** Optional Act 2 environment (legacy Ep 63 only; banned for Ep 64+ per v5.1 single-location rule). */
   act2Environment?: React.ReactNode;
   /** Scene ID where Act 2 begins (default: "tole_panic" right after the macro phone insert). */
   act2StartSceneId?: string;
   /** Optional Paijo held prop ("esTeh" or "fishingRod" in left hand during Act 2 / hangout). */
   paijoPropKind?: PaijoPropKind3D;
+  /** Optional special-episode costume prop: Paijo wears sculpted 3D metallic parody Doctor Doom mask under peci. */
+  paijoWearingDoomMask?: boolean;
   propKind:
     | "techCheck"
     | "campaignSwag"
@@ -91,7 +94,8 @@ export type EpisodeSatireDirectorProps = {
     | "commuterBag"
     | "presentationBinder"
     | "propertyBrochure"
-    | "vehicleBrochure";
+    | "vehicleBrochure"
+    | "popcornBucket";
   blockingMode?: BlockingMode3D;
 };
 
@@ -123,6 +127,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   act2Environment,
   act2StartSceneId = "tole_panic",
   paijoPropKind = "none",
+  paijoWearingDoomMask = false,
   propKind,
   blockingMode = "terrace_classic",
 }) => {
@@ -622,6 +627,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingEsTeh={paijoHoldsEsTeh}
           esTehShake={0}
           holdingFishingRod={paijoHoldsRod}
+          wearingDoomMask={paijoWearingDoomMask}
         />
         <ToleRig3D
           frame={frame}
@@ -667,6 +673,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingPresentationBinder={toleHoldProp && propKind === "presentationBinder"}
           holdingPropertyBrochureBag={toleHoldProp && propKind === "propertyBrochure"}
           holdingVehicleBrochureBag={toleHoldProp && propKind === "vehicleBrochure"}
+          holdingPopcornCollectorBucket={toleHoldProp && propKind === "popcornBucket"}
           sweatProgress={toleSweat}
         />
       </group>
