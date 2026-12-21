@@ -65,6 +65,7 @@ import { PaijoEp62 } from "./PaijoEp62";
 import { PaijoEp63 } from "./PaijoEp63";
 import { PaijoEp64 } from "./PaijoEp64";
 import { PaijoEp65 } from "./PaijoEp65";
+import { PaijoEp66 } from "./PaijoEp66";
 import { CharacterShowcase3D } from "./three/CharacterShowcase3D";
 import ep01Timeline from "./data/ep01_timeline.json";
 import ep02Timeline from "./data/ep02_timeline.json";
@@ -131,6 +132,7 @@ import ep62Timeline from "./data/ep62_timeline.json";
 import ep63Timeline from "./data/ep63_timeline.json";
 import ep64Timeline from "./data/ep64_timeline.json";
 import ep65Timeline from "./data/ep65_timeline.json";
+import ep66Timeline from "./data/ep66_timeline.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -913,6 +915,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           episodeCode: "EP65",
           title: "Nonton Avengers: Doomsday Berasa Sidang Skripsi — PR 121,5 Jam Demi 2,5 Jam Film!",
+        }}
+      />
+      <Composition
+        id="PaijoEp66"
+        component={PaijoEp66}
+        durationInFrames={ep66Timeline.totalFrames}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episodeCode: "EP66",
+          title: 'Dihujat "Avengers Terjelek", 40 Pahlawan Numpuk & Senior Balik Lembur — Tapi Tetap Antre!',
         }}
       />
       <Composition

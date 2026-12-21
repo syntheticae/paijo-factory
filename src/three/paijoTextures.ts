@@ -10799,6 +10799,205 @@ export function getPhoneSkripsiDoomsdayTexture(screenOn: boolean): THREE.CanvasT
   });
 }
 
+/** Smooth 2048x1024 GoldenEvening (17:15) Indonesian kampung sunset sky for Ep 66 Balai Warga. */
+export function getGoldenEveningBalaiSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep66_golden_evening_balai_sky", 2048, 1024, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1e3a5f");
+    grad.addColorStop(0.26, "#435378");
+    grad.addColorStop(0.50, "#b45309");
+    grad.addColorStop(0.70, "#ea580c");
+    grad.addColorStop(0.86, "#fbbf24");
+    grad.addColorStop(1.0, "#fef3c7");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Warm golden sun glow nestled softly near the kampung horizon
+    const glow = ctx.createRadialGradient(w * 0.46, h * 0.74, 24, w * 0.46, h * 0.74, w * 0.44);
+    glow.addColorStop(0, "rgba(254, 249, 195, 0.68)");
+    glow.addColorStop(0.45, "rgba(251, 146, 60, 0.32)");
+    glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft layered sunset cloud wisps (radial alpha — zero blocky oval artifacts)
+    for (const [cx, cy, rx, ry] of [
+      [340, 410, 290, 44],
+      [960, 360, 340, 48],
+      [1620, 430, 300, 44],
+      [620, 540, 260, 38],
+      [1360, 520, 280, 40],
+    ]) {
+      const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, rx);
+      cg.addColorStop(0, "rgba(254, 215, 170, 0.42)");
+      cg.addColorStop(1, "rgba(254, 215, 170, 0)");
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, ry / rx);
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+}
+
+/** Overhead wooden pendopo signboard for Ep 66 Balai Warga Rapat RT. */
+export function getBalaiRapatSignTexture(): THREE.CanvasTexture {
+  return makeTex("ep66_balai_rapat_sign", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7c2d12";
+    ctx.fillRect(0, 0, w, 72);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 72, w, 8);
+    ctx.strokeStyle = "#451a03";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("BALAI WARGA • RAPAT TANPA MODERATOR", w / 2, 47, w - 30);
+
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("40 TOKOH NUMPUK, SENIOR BALIK PEGANG MIK!", w / 2, 138, w - 34);
+
+    drawRoundedPanel(ctx, 30, 174, w - 60, 52, 10);
+    ctx.fillStyle = "#14532d";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("SKOR ANJLOK • TETAP ANTRE DEPAN!", w / 2, 207, w - 74);
+  });
+}
+
+/** Left notice board poster: REKAP "AVENGERS TERJELEK?". */
+export function getRekapTerjelekPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep66_rekap_terjelek_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#991b1b";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 27px sans-serif";
+    ctx.fillText('REKAP "AVENGERS TERJELEK?"', w / 2, 45, w - 32);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• Skor Kritikus: Anjlok Merah!", 32, 118, w - 64);
+    ctx.fillText("• Jumlah Tokoh: 40+ Numpuk!", 32, 162, w - 64);
+    ctx.fillText("• Senior Pensiun: Dipanggil Lembur!", 32, 206, w - 64);
+
+    drawRoundedPanel(ctx, 26, 236, w - 52, 56, 10);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("DIHUJAT KERAS, BIOSKOP TETAP PENUH!", w / 2, 271, w - 64);
+  });
+}
+
+/** Right wooden notice board poster: ATURAN RAPAT & MULTIVERSE. */
+export function getAturanRapatMultiversePosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep66_aturan_rapat_multiverse_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 26px sans-serif";
+    ctx.fillText("ATURAN RAPAT & MULTIVERSE", w / 2, 45, w - 32);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• Junior: Numpang Lewat Aja!", 32, 118, w - 64);
+    ctx.fillText("• Senior: Susah Pensiun!", 32, 162, w - 64);
+    ctx.fillText("• Penonton: Ngomel Tapi Antre!", 32, 206, w - 64);
+
+    drawRoundedPanel(ctx, 26, 236, w - 52, 56, 12);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("BEDA KOSTUM, SAMA-SAMA DRAMA!", w / 2, 272, w - 66);
+  });
+}
+
+/** Macro phone UI ("reviewdoomsday"): synced 1:1 with Ep 66 dialogue (0% spoiler, Satir Bersih). */
+export function getPhoneReviewDoomsdayTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep66_phone_review_doomsday_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#451a03");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.34)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("17:15", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#7c2d12";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 26px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('ULASAN "DOOMSDAY" HARI INI', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Skor Kritikus: Anjlok Merah!", sub: "Banyak yang sebut Avengers paling jelek!", warn: true, free: false },
+      { title: "2. Pahlawan Numpuk: 40+ Tokoh!", sub: "Rebutan layar dalam dua setengah jam!", warn: false, free: false },
+      { title: "3. Pahlawan Senior: Balik Lembur!", sub: "Sudah pensiun, dipanggil lagi demi nostalgia!", warn: true, free: false },
+      { title: "4. Bioskop Indonesia: TETAP PENUH!", sub: "Yang paling keras ngomel pesan tiket kedua!", warn: false, free: true },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 19px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("DIHUJAT KERAS, ANTRE PALING DEPAN!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("NGOMEL TAPI TETAP NONTON!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
 
 
 

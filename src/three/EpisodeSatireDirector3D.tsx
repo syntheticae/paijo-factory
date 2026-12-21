@@ -65,7 +65,8 @@ export type EpisodeSatireDirectorProps = {
     | "kpr"
     | "gengsiroda"
     | "doomsday"
-    | "skripsidoomsday";
+    | "skripsidoomsday"
+    | "reviewdoomsday";
   lightingRig: React.ReactNode;
   environment: React.ReactNode;
   /** Optional Act 2 environment (legacy Ep 63 only; banned for Ep 64+ per v5.1 single-location rule). */
@@ -97,7 +98,8 @@ export type EpisodeSatireDirectorProps = {
     | "propertyBrochure"
     | "vehicleBrochure"
     | "popcornBucket"
-    | "skripsiDoomsday";
+    | "skripsiDoomsday"
+    | "reviewTicketBundle";
   blockingMode?: BlockingMode3D;
 };
 
@@ -677,6 +679,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingVehicleBrochureBag={toleHoldProp && propKind === "vehicleBrochure"}
           holdingPopcornCollectorBucket={toleHoldProp && propKind === "popcornBucket"}
           holdingSkripsiDoomsdayBinder={toleHoldProp && propKind === "skripsiDoomsday"}
+          holdingReviewTicketBundle={toleHoldProp && propKind === "reviewTicketBundle"}
           sweatProgress={toleSweat}
         />
       </group>
