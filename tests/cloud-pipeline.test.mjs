@@ -217,26 +217,30 @@ test("brain lock-manager and validate-metadata enforce hard Paijo safety invaria
   assert.equal(metaMod.validateEpisodeMetadata({ ...goodMeta, sheetTab: ["Harusnya", "Horror"].join(" ") }).ok, false);
 });
 
-test("preflight-public-repo enforces v5.0 anti-bloat, tempo cap, active FLAC cap, and allows PixarExtras3D", () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pj-test-v50-"));
+test("preflight-public-repo enforces v5.1 anti-bloat, Ep 64+ single-location, tempo cap, active FLAC cap, and allows PixarExtras3D", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pj-test-v51-"));
   try {
     execFileSync("git", ["init"], { cwd: tmp, stdio: "ignore" });
     fs.mkdirSync(path.join(tmp, "src", "three"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "scripts"), { recursive: true });
     fs.mkdirSync(path.join(tmp, "public", "audio", "active"), { recursive: true });
 
-    // Clean v5.0 sculpted modules + <=100-line director must PASS
+    // Clean v5.1 sculpted modules + grandfathered Ep 63 (2-Act) + <=100-line director must PASS
     fs.writeFileSync(path.join(tmp, "src", "three", "PixarExtras3D.tsx"), "export const PixarExtra3D = () => null;\n");
     fs.writeFileSync(path.join(tmp, "src", "three", "PixarWorldProps3D.tsx"), "export const PixarVillageCar3D = () => null;\n");
     fs.writeFileSync(
       path.join(tmp, "src", "three", "SceneDirectorEp63.tsx"),
-      "import { EpisodeSatireDirector3D } from './EpisodeSatireDirector3D';\nexport const SceneDirectorEp63 = () => <EpisodeSatireDirector3D />;\n"
+      "import { EpisodeSatireDirector3D } from './EpisodeSatireDirector3D';\nexport const SceneDirectorEp63 = () => <EpisodeSatireDirector3D blockingMode=\"two_act_journey\" act2Environment={<div />} />;\n"
     );
     execFileSync("git", ["add", "."], { cwd: tmp, stdio: "ignore" });
     assert.equal(checkPublicRepoSafety(tmp).ok, true);
 
     const longDir = Array.from({ length: 110 }, (_, i) => `// line ${i}`).join("\n");
     fs.writeFileSync(path.join(tmp, "src", "three", "SceneDirectorEp58.tsx"), longDir);
+    fs.writeFileSync(
+      path.join(tmp, "src", "three", "SceneDirectorEp64.tsx"),
+      "import { EpisodeSatireDirector3D } from './EpisodeSatireDirector3D';\nexport const SceneDirectorEp64 = () => <EpisodeSatireDirector3D blockingMode=\"two_act_journey\" act2Environment={<div />} />;\n"
+    );
     fs.writeFileSync(
       path.join(tmp, "src", "three", "BadEnv.tsx"),
       "export const Foo = () => <WargaFiguran3D />;\n"
@@ -255,6 +259,7 @@ test("preflight-public-repo enforces v5.0 anti-bloat, tempo cap, active FLAC cap
     assert.equal(res.ok, false);
     assert.ok(res.violations.some((v) => v.includes("100-line limit")));
     assert.ok(res.violations.some((v) => v.includes("EpisodeSatireDirector3D")));
+    assert.ok(res.violations.some((v) => v.includes("Mid-episode location swap") && v.includes("SceneDirectorEp64.tsx")));
     assert.ok(res.violations.some((v) => v.includes("WargaFiguran3D")));
     assert.ok(res.violations.some((v) => v.includes("VillageWorldExtras3D.tsx")));
     assert.ok(res.violations.some((v) => v.includes("tempo=1.34")));

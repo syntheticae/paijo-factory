@@ -186,6 +186,14 @@ function checkPublicRepoSafety(repoDir = process.cwd()) {
             `SceneDirectorEp${dirMatch[1]}.tsx must delegate to EpisodeSatireDirector3D`
           );
         }
+        if (
+          Number(dirMatch[1]) >= 64 &&
+          (/\bact2Environment\b/.test(content) || /["']two_act_journey["']/.test(content))
+        ) {
+          violations.push(
+            `Mid-episode location swap (act2Environment / two_act_journey) is banned in SceneDirectorEp${dirMatch[1]}.tsx — keep 1 coherent location per episode (rotate settings across episodes)`
+          );
+        }
       }
       if (/^src\/three\/.*\.tsx$/.test(norm) && /\bWargaFiguran3D\b/.test(content)) {
         violations.push(`Banned low-poly mannequin symbol (WargaFiguran3D) detected in: ${norm}`);
