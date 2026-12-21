@@ -7,19 +7,19 @@ import numpy as np
 
 from tts_pipeline import FPS, SR, run_episode_audio_pipeline, write_wav_stereo
 
-# Episode 61 — 6 Rapat Sehari Belum Kerja (Bahas Rapat Berikutnya!) vs Rembug Kampung 10 Menit Langsung Beres!
+# Episode 61 (v4.4 Remake) — 6 Rapat Sehari vs Rembug Kampung 10 Menit!
 SEGMENTS: List[Dict[str, Any]] = [
     {
         "id": "hook_rapat",
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Jo, kerjaku di kantor kota sekarang super strategis! Dari jam sembilan pagi sampai jam lima sore jadwalku penuh enam rapat penting tanpa jeda!",
-                "display": "Jo, kerjaku di kantor kota sekarang super strategis! Dari jam sembilan pagi sampai jam lima sore jadwalku penuh enam rapat penting tanpa jeda!",
-                "style": "proud upbeat city-boy bragging about having six back-to-back strategic meetings all day",
+                "tts": "Jo, hari ini kerjaku super padat! Dari jam sembilan pagi sampai jam lima sore penuh enam rapat beruntun tanpa jeda!",
+                "display": "Jo, hari ini kerjaku super padat! Dari jam sembilan pagi sampai jam lima sore penuh enam rapat beruntun tanpa jeda!",
+                "style": "proud upbeat city-boy bragging about six back-to-back meetings",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["strategis", "penuh", "rapat"],
+                "gapAfterMs": 60,
+                "punch": ["padat", "enam", "rapat"],
             },
         ],
     },
@@ -28,12 +28,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Wah, sibuk bener, Le! Emang rapat dari pagi sampai sore itu hasilnya apa? Di kampung rembug warga sepuluh menit langsung gotong royong, sore udah beres!",
-                "display": "Wah, sibuk bener, Le! Emang rapat dari pagi sampai sore itu hasilnya apa? Di kampung rembug warga sepuluh menit langsung gotong royong, sore udah beres!",
-                "style": "calm puzzled Javanese-Indonesian village friend contrasting all-day meetings with a 10-minute village huddle",
+                "tts": "Enam rapat sehari? Hebat juga tahan duduk segitu lama! Warga kampung rembug sepuluh menit aja langsung kerja bareng, sore selesai!",
+                "display": "Enam rapat sehari? Hebat juga tahan duduk segitu lama! Warga kampung rembug sepuluh menit aja langsung kerja bareng, sore selesai!",
+                "style": "amused Javanese-Indonesian village friend amazed at sitting through six meetings",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["hasilnya", "sepuluh", "beres"],
+                "gapAfterMs": 60,
+                "punch": ["duduk", "sepuluh", "selesai"],
             },
         ],
     },
@@ -42,12 +42,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Beda kelas dong, Jo! Pagi rapat persiapan rapat, siang rapat selaraskan visi, terus sore empat rapat lanjutan biar semua tim makin sinergi!",
-                "display": "Beda kelas dong, Jo! Pagi rapat persiapan rapat, siang rapat selaraskan visi, terus sore empat rapat lanjutan biar semua tim makin sinergi!",
-                "style": "defensive city-boy reciting absurd corporate meeting jargon proudly",
+                "tts": "Standar kantor modern, Jo! Pagi rapat siapkan rapat, siang bahas warna slide, sore empat rapat lagi buat selaraskan visi tim!",
+                "display": "Standar kantor modern, Jo! Pagi rapat siapkan rapat, siang bahas warna slide, sore empat rapat lagi buat selaraskan visi tim!",
+                "style": "defensive city-boy reciting absurd corporate meeting jargon",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["persiapan", "visi", "sinergi"],
+                "gapAfterMs": 60,
+                "punch": ["modern", "slide", "visi"],
             },
         ],
     },
@@ -56,14 +56,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Lho, berarti enam jam penuh kamu cuma duduk bahas warna slide, terus keputusan akhirnya bikin rapat lagi besok? Kerjaan aslinya kapan dikerjain, Le?",
-                "display": "Lho, berarti enam jam penuh kamu cuma duduk bahas warna slide, terus keputusan akhirnya bikin rapat lagi besok? Kerjaan aslinya kapan dikerjain, Le?",
-                "style": "deadpan sharp Javanese-Indonesian satire exposing six hours spent picking slide colors and scheduling tomorrow's meeting",
-                "edgeRate": "-6%",
+                "tts": "Enam jam duduk cuma sepakat bikin jadwal rapat besok? Terus kerjaan utamamu dikerjain siapa kalau waktunya habis buat ngobrol?",
+                "display": "Enam jam duduk cuma sepakat bikin jadwal rapat besok? Terus kerjaan utamamu dikerjain siapa kalau waktunya habis buat ngobrol?",
+                "style": "deadpan sharp Javanese-Indonesian roast questioning when actual work gets done",
+                "edgeRate": "-5%",
                 "edgePitch": "-8Hz",
                 "leadPadMs": 35,
-                "gapAfterMs": 55,
-                "punch": ["slide", "besok", "kerjaan"],
+                "gapAfterMs": 60,
+                "punch": ["besok", "siapa", "ngobrol"],
             },
         ],
     },
@@ -78,14 +78,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "<gasp> Astaga iya juga, Jo! Enam jam cuma rapat buat bahas jadwal rapat, akhirnya kerjaan asliku baru mulai lembur sendirian jam tujuh malam!",
-                "display": "Astaga iya juga, Jo! Enam jam cuma rapat buat bahas jadwal rapat, akhirnya kerjaan asliku baru mulai lembur sendirian jam tujuh malam!",
-                "style": "comically panicked city-boy realizing his actual work only starts at 7pm overtime",
-                "edgeRate": "+13%",
-                "edgePitch": "+15Hz",
+                "tts": "<gasp> Iya juga ya, Jo! Akhirnya kerjaan asliku baru mulai aku garap sendirian jam tujuh malam pas gedung udah sepi!",
+                "display": "Iya juga ya, Jo! Akhirnya kerjaan asliku baru mulai aku garap sendirian jam tujuh malam pas gedung udah sepi!",
+                "style": "comically panicked city-boy realizing he only starts real work alone at 7pm",
+                "edgeRate": "+12%",
+                "edgePitch": "+14Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["astaga", "lembur", "malam"],
+                "gapAfterMs": 60,
+                "punch": ["garap", "tujuh", "sepi"],
             },
         ],
     },
@@ -94,14 +94,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "<laugh> Makanya jangan kira kalender penuh rapat itu artinya produktif, Le! <short pause> Kalau seharian cuma rapat buat bikin jadwal rapat berikutnya, yang kerja keras bukan kamu, tapi kursi sama proyektor!",
-                "display": "Makanya jangan kira kalender penuh rapat itu artinya produktif, Le! Kalau seharian cuma rapat buat bikin jadwal rapat berikutnya, yang kerja keras bukan kamu, tapi kursi sama proyektor!",
-                "style": "warm knowing chuckle delivering a memorable punchline about chairs and projectors working hardest",
+                "tts": "<laugh> Pantesan kantornya nggak pernah sepi, Le! <short pause> Gaji dibayar buat rapat, eh kerjanya malah disuruh lembur gratis di luar jam!",
+                "display": "Pantesan kantornya nggak pernah sepi, Le! Gaji dibayar buat rapat, eh kerjanya malah disuruh lembur gratis di luar jam!",
+                "style": "warm witty chuckle delivering a crisp unpaid-overtime joke",
                 "edgeRate": "-2%",
                 "edgePitch": "-5Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 100,
-                "punch": ["kalender", "kursi", "proyektor"],
+                "gapAfterMs": 120,
+                "punch": ["rapat", "lembur", "gratis"],
             },
         ],
     },
@@ -113,10 +113,10 @@ def synth_ep61_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
     n_bgm = int(round((total_sec + 1.0) * SR))
     beat_sec = 0.38
     chords = [
-        (196.00, 246.94, 293.66),  # G
-        (146.83, 185.00, 220.00),  # D
-        (164.81, 196.00, 246.94),  # Em
-        (130.81, 164.81, 196.00),  # C
+        (196.00, 246.94, 293.66),
+        (146.83, 185.00, 220.00),
+        (164.81, 196.00, 246.94),
+        (130.81, 164.81, 196.00),
     ]
     bgm_mono = np.zeros(n_bgm, dtype=np.float32)
     for bar_i in range(int(total_sec / beat_sec) + 4):
@@ -153,4 +153,4 @@ def synth_ep61_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
 
 
 if __name__ == "__main__":
-    run_episode_audio_pipeline("ep61", "Konten-61", SEGMENTS, synth_ep61_bgm, backend="auto", tempo=1.20)
+    run_episode_audio_pipeline("ep61", "Konten-61", SEGMENTS, synth_ep61_bgm, backend="auto", tempo=1.15)

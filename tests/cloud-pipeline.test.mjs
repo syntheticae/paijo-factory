@@ -216,3 +216,83 @@ test("brain lock-manager and validate-metadata enforce hard Paijo safety invaria
   assert.equal(metaMod.validateEpisodeMetadata({ ...goodMeta, posting: "Posting" }).ok, false);
   assert.equal(metaMod.validateEpisodeMetadata({ ...goodMeta, sheetTab: ["Harusnya", "Horror"].join(" ") }).ok, false);
 });
+
+test("preflight-public-repo enforces v4.4 anti-bloat, tempo cap, and active FLAC cap", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pj-test-v44-"));
+  try {
+    execFileSync("git", ["init"], { cwd: tmp, stdio: "ignore" });
+    fs.mkdirSync(path.join(tmp, "src", "three"), { recursive: true });
+    fs.mkdirSync(path.join(tmp, "scripts"), { recursive: true });
+    fs.mkdirSync(path.join(tmp, "public", "audio", "active"), { recursive: true });
+
+    const longDir = Array.from({ length: 90 }, (_, i) => `// line ${i}`).join("\n");
+    fs.writeFileSync(path.join(tmp, "src", "three", "SceneDirectorEp58.tsx"), longDir);
+    fs.writeFileSync(
+      path.join(tmp, "src", "three", "BadEnv.tsx"),
+      "export const Foo = () => <WargaFiguran3D />;\n"
+    );
+    fs.writeFileSync(path.join(tmp, "src", "three", "VillageWorldExtras3D.tsx"), "export const x = 1;\n");
+    fs.writeFileSync(
+      path.join(tmp, "scripts", "generate_ep62_audio.py"),
+      "run_episode_audio_pipeline('ep62', 'Konten-62', [], lambda *a: None, tempo=1.34)\n"
+    );
+    for (const n of [58, 59, 60]) {
+      fs.writeFileSync(path.join(tmp, "public", "audio", "active", `ep${n}_dialogue.flac`), "flac");
+    }
+
+    execFileSync("git", ["add", "."], { cwd: tmp, stdio: "ignore" });
+    const res = checkPublicRepoSafety(tmp);
+    assert.equal(res.ok, false);
+    assert.ok(res.violations.some((v) => v.includes("80-line limit")));
+    assert.ok(res.violations.some((v) => v.includes("EpisodeSatireDirector3D")));
+    assert.ok(res.violations.some((v) => v.includes("WargaFiguran3D")));
+    assert.ok(res.violations.some((v) => v.includes("VillageWorldExtras3D.tsx")));
+    assert.ok(res.violations.some((v) => v.includes("tempo=1.34")));
+    assert.ok(res.violations.some((v) => v.includes("Too many active FLAC")));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test("tts_pipeline enforces MAX_ALLOWED_TEMPO=1.22 and aligns leading <laugh> after burst", () => {
+  const pyBin =
+    process.platform === "win32" && fs.existsSync("C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe")
+      ? "C:\\Users\\afa\\AppData\\Local\\Python\\bin\\python.exe"
+      : process.platform === "win32"
+      ? "python"
+      : "python3";
+  const script = `
+import math, pathlib, sys, tempfile, wave, struct
+sys.path.insert(0, r"${path.join(REPO_ROOT, "scripts").replace(/\\/g, "\\\\")}")
+import tts_pipeline
+
+# 1) Tempo cap check
+try:
+    tts_pipeline.run_episode_audio_pipeline("ep99", "Konten-99", [], lambda *a: None, tempo=1.25)
+    raise AssertionError("Expected ValueError for tempo > 1.22")
+except ValueError as exc:
+    assert "1.22" in str(exc), str(exc)
+
+# 2) Leading <laugh> alignment check (1.2s laugh burst + 0.1s silence + 0.8s speech)
+sr = 48000
+samples = []
+for i in range(int(sr * 1.2)):
+    samples.append(int(0.45 * math.sin(2 * math.pi * 280 * i / sr) * 32767))
+for i in range(int(sr * 0.1)):
+    samples.append(0)
+for i in range(int(sr * 0.8)):
+    samples.append(int(0.45 * math.sin(2 * math.pi * 220 * i / sr) * 32767))
+with tempfile.TemporaryDirectory() as td:
+    wav_p = pathlib.Path(td) / "test.wav"
+    with wave.open(str(wav_p), "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.writeframes(struct.pack("<" + "h" * len(samples), *samples))
+    aligned = tts_pipeline.align_words_energy_guided("Halo dunia", wav_p, tts_text="<laugh> Halo dunia")
+    assert len(aligned) == 2
+    assert aligned[0]["display"] == "Halo"
+    assert aligned[0]["startMs"] >= 1100.0, f"expected >= 1100ms, got {aligned[0]['startMs']}"
+print("TTS_GUARD_OK")
+`;
+  const out = execFileSync(pyBin, ["-c", script], { encoding: "utf8" }).trim();
+  assert.equal(out, "TTS_GUARD_OK");
+});

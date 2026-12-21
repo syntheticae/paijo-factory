@@ -7,19 +7,19 @@ import numpy as np
 
 from tts_pipeline import FPS, SR, run_episode_audio_pipeline, write_wav_stereo
 
-# Episode 62 — Cicilan KPR 25 Tahun Tipe 30 (Total Bayar 2,5x Lipat + IPL!) vs Rumah Kampung Berhalaman Kebun Sendiri!
+# Episode 62 (v4.4 Remake) — Cicilan KPR 25 Tahun Tipe 30 (Rp 1,2 M, Bunga Rp 720 Jt!)
 SEGMENTS: List[Dict[str, Any]] = [
     {
         "id": "hook_kpr",
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Jo, akhirnya aku resmi punya rumah klaster estetik di pinggir kota! Modelnya minimalis modern, cicilan cuma empat juta sebulan selama dua puluh lima tahun!",
-                "display": "Jo, akhirnya aku resmi punya rumah klaster estetik di pinggir kota! Modelnya minimalis modern, cicilan cuma empat juta sebulan selama dua puluh lima tahun!",
-                "style": "proud upbeat city-boy bragging about buying a minimalist cluster house on a 25-year mortgage",
+                "tts": "Jo, aku baru ambil brosur rumah klaster tipe tiga puluh! Cicilannya ringan banget, cuma empat juta sebulan selama dua puluh lima tahun!",
+                "display": "Jo, aku baru ambil brosur rumah klaster tipe tiga puluh! Cicilannya ringan banget, cuma empat juta sebulan selama dua puluh lima tahun!",
+                "style": "proud upbeat city-boy bragging about a seemingly cheap 25-year cluster house installment",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["klaster", "estetik", "tahun"],
+                "gapAfterMs": 60,
+                "punch": ["klaster", "ringan", "tahun"],
             },
         ],
     },
@@ -28,12 +28,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Wah selamat, Le! Tapi tunggu dulu, empat juta kali dua puluh lima tahun itu totalnya satu koma dua miliar! Emang rumahnya seluas lapangan bola, apa ada kebun mangganya?",
-                "display": "Wah selamat, Le! Tapi tunggu dulu, empat juta kali dua puluh lima tahun itu totalnya satu koma dua miliar! Emang rumahnya seluas lapangan bola, apa ada kebun mangganya?",
-                "style": "warm puzzled village friend doing quick mental math on 4 million times 25 years equaling 1.2 billion rupiah",
+                "tts": "Cepat juga ya berhitungnya? Coba kaliin dulu, empat juta kali tiga ratus bulan itu tembus satu koma dua miliar, lho!",
+                "display": "Cepat juga ya berhitungnya? Coba kaliin dulu, empat juta kali tiga ratus bulan itu tembus satu koma dua miliar, lho!",
+                "style": "calm amused Javanese-Indonesian village friend doing crisp mental multiplication",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["miliar", "lapangan", "mangga"],
+                "gapAfterMs": 60,
+                "punch": ["kaliin", "ratus", "miliar"],
             },
         ],
     },
@@ -42,12 +42,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Ya enggak dong, Jo! Ini tipe tiga puluh konsep rumah kompak! Memang mepet tetangga, tapi kan ada gerbang kartu sama iuran lingkungan tiga ratus lima puluh ribu tiap bulan!",
-                "display": "Ya enggak dong, Jo! Ini tipe tiga puluh konsep rumah kompak! Memang mepet tetangga, tapi kan ada gerbang kartu sama iuran lingkungan tiga ratus lima puluh ribu tiap bulan!",
-                "style": "defensive city-boy praising compact living, keycard gate, and monthly maintenance fee",
+                "tts": "Kan konsepnya rumah kompak, Jo! Harga aslinya empat ratus delapan puluh juta, ditambah iuran lingkungan tiga ratus lima puluh ribu tiap bulan!",
+                "display": "Kan konsepnya rumah kompak, Jo! Harga aslinya empat ratus delapan puluh juta, ditambah iuran lingkungan tiga ratus lima puluh ribu tiap bulan!",
+                "style": "defensive city-boy explaining principal price and monthly maintenance fee",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["kompak", "gerbang", "iuran"],
+                "gapAfterMs": 60,
+                "punch": ["kompak", "delapan", "iuran"],
             },
         ],
     },
@@ -56,14 +56,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Lho, harga asli rumah empat ratus delapan puluh juta, total bayar satu koma dua miliar, halaman cuma muat satu motor, masih bayar iuran tiap bulan? Di kampung halaman luas bisa tanam mangga sama cabai!",
-                "display": "Lho, harga asli rumah empat ratus delapan puluh juta, total bayar satu koma dua miliar, halaman cuma muat satu motor, masih bayar iuran tiap bulan? Di kampung halaman luas bisa tanam mangga sama cabai!",
-                "style": "deadpan sharp Javanese-Indonesian satire comparing 1.2 billion total mortgage and tiny porch against a spacious village yard",
+                "tts": "Harga empat ratus delapan puluh juta dibayar satu koma dua miliar? Bunganya aja tujuh ratus dua puluh juta buat teras seukuran motor!",
+                "display": "Harga empat ratus delapan puluh juta dibayar satu koma dua miliar? Bunganya aja tujuh ratus dua puluh juta buat teras seukuran motor!",
+                "style": "deadpan sharp Javanese-Indonesian satire highlighting Rp 720M interest on a tiny terrace",
                 "edgeRate": "-5%",
                 "edgePitch": "-8Hz",
                 "leadPadMs": 35,
-                "gapAfterMs": 55,
-                "punch": ["empat", "miliar", "cabai"],
+                "gapAfterMs": 60,
+                "punch": ["bunganya", "tujuh", "motor"],
             },
         ],
     },
@@ -78,14 +78,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "<gasp> Astaga bener juga, Jo! Aku baru hitung total bunganya tujuh ratus dua puluh juta, belum lagi kalau besok bunga naik, lunas-lunas umurku udah lima puluh lima tahun!",
-                "display": "Astaga bener juga, Jo! Aku baru hitung total bunganya tujuh ratus dua puluh juta, belum lagi kalau besok bunga naik, lunas-lunas umurku udah lima puluh lima tahun!",
-                "style": "comically panicked city-boy realizing the interest alone is 720 million and he will be 55 when paid off",
-                "edgeRate": "+13%",
-                "edgePitch": "+15Hz",
+                "tts": "<gasp> Baru sadar aku, Jo! Lunas-lunas umurku udah lima puluh lima tahun, belum nanti pas halaman cuma cukup parkir satu motor!",
+                "display": "Baru sadar aku, Jo! Lunas-lunas umurku udah lima puluh lima tahun, belum nanti pas halaman cuma cukup parkir satu motor!",
+                "style": "comically panicked city-boy shocked that payoff happens at age 55",
+                "edgeRate": "+12%",
+                "edgePitch": "+14Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["bunganya", "tujuh", "lima"],
+                "gapAfterMs": 60,
+                "punch": ["umurku", "lima", "motor"],
             },
         ],
     },
@@ -94,14 +94,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "<laugh> Makanya jangan tergiur nama klaster keren sebelum hitung total bunganya, Le! <short pause> Kalau nyicil dua puluh lima tahun cuma dapat teras selebar sajadah, yang paling betah di situ bukan kamu, tapi bunganya!",
-                "display": "Makanya jangan tergiur nama klaster keren sebelum hitung total bunganya, Le! Kalau nyicil dua puluh lima tahun cuma dapat teras selebar sajadah, yang paling betah di situ bukan kamu, tapi bunganya!",
-                "style": "warm knowing chuckle delivering a sharp punchline about the mortgage interest feeling more at home than the owner",
+                "tts": "<laugh> Keren, Le! <short pause> Umur lima puluh lima akhirnya resmi punya rumah sendiri, pas rambut udah cocok satu warna sama cat temboknya!",
+                "display": "Keren, Le! Umur lima puluh lima akhirnya resmi punya rumah sendiri, pas rambut udah cocok satu warna sama cat temboknya!",
+                "style": "playful warm chuckle delivering a sharp white-hair-matches-the-wall punchline",
                 "edgeRate": "-2%",
                 "edgePitch": "-5Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 100,
-                "punch": ["klaster", "sajadah", "bunganya"],
+                "gapAfterMs": 120,
+                "punch": ["resmi", "rambut", "temboknya"],
             },
         ],
     },
@@ -113,10 +113,10 @@ def synth_ep62_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
     n_bgm = int(round((total_sec + 1.0) * SR))
     beat_sec = 0.36
     chords = [
-        (261.63, 329.63, 392.00),  # C
-        (196.00, 246.94, 293.66),  # G
-        (220.00, 261.63, 329.63),  # Am
-        (174.61, 220.00, 261.63),  # F
+        (261.63, 329.63, 392.00),
+        (196.00, 246.94, 293.66),
+        (220.00, 261.63, 329.63),
+        (174.61, 220.00, 261.63),
     ]
     bgm_mono = np.zeros(n_bgm, dtype=np.float32)
     for bar_i in range(int(total_sec / beat_sec) + 4):
@@ -153,4 +153,4 @@ def synth_ep62_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
 
 
 if __name__ == "__main__":
-    run_episode_audio_pipeline("ep62", "Konten-62", SEGMENTS, synth_ep62_bgm, backend="auto", tempo=1.34)
+    run_episode_audio_pipeline("ep62", "Konten-62", SEGMENTS, synth_ep62_bgm, backend="auto", tempo=1.16)

@@ -52,6 +52,13 @@ def probe_video_info(path: Path) -> dict:
     }
 
 
+def parse_db_value(val: str | None) -> float | None:
+    if not val:
+        return None
+    m = re.search(r"(-?\d+(?:\.\d+)?)", val)
+    return float(m.group(1)) if m else None
+
+
 def extract_row_value(report: dict, key_name: str) -> str | None:
     for row in report.get("checks") or []:
         if str(row.get("check", "")).lower() == key_name.lower():
@@ -267,6 +274,61 @@ def main() -> None:
     reels_report = json.loads(reels_raw)
     shorts_report = json.loads(shorts_raw)
 
+    tp_db = parse_db_value(extract_row_value(reels_report, "true peak"))
+    if tp_db is not None and tp_db > -1.0:
+        print(
+            f"[MASTER] truePeak={tp_db:.2f} dBTP > -1.0 dBTP — running strict loudness.py -I -14 --tp -1.2 re-pass..."
+        )
+        repass_mp4 = work_dir / f"{out_mp4.stem}_tp_fix.mp4"
+        run_cmd(
+            [
+                sys.executable,
+                str(ff_scripts / "loudness.py"),
+                str(out_mp4),
+                "-I",
+                "-14",
+                "--tp",
+                "-1.2",
+                "-o",
+                str(repass_mp4),
+                "--overwrite",
+                "--json",
+            ]
+        )
+        repass_mp4.replace(out_mp4)
+        st = out_mp4.stat()
+        identity = f"{st.st_size}:{st.st_mtime_ns}"
+        final_info = probe_video_info(out_mp4)
+        reels_raw = run_cmd(
+            [
+                sys.executable,
+                str(ff_scripts / "check.py"),
+                str(out_mp4),
+                "--platform",
+                "reels",
+                "--content",
+                "--expect-identity",
+                identity,
+                "--json",
+            ]
+        ).stdout
+        shorts_raw = run_cmd(
+            [
+                sys.executable,
+                str(ff_scripts / "check.py"),
+                str(out_mp4),
+                "--platform",
+                "shorts",
+                "--expect-identity",
+                identity,
+                "--json",
+            ]
+        ).stdout
+        reels_report = json.loads(reels_raw)
+        shorts_report = json.loads(shorts_raw)
+        tp_db = parse_db_value(extract_row_value(reels_report, "true peak"))
+
+    tp_ok = tp_db is None or tp_db <= -1.0
     reels_failed = int(reels_report.get("failed") or 0)
     shorts_failed = int(shorts_report.get("failed") or 0)
 
@@ -323,7 +385,7 @@ def main() -> None:
         closing_files.append(frame_png.name)
 
     report = {
-        "ok": reels_failed == 0 and shorts_failed == 0 and not has_flashes and not has_dropouts,
+        "ok": reels_failed == 0 and shorts_failed == 0 and not has_flashes and not has_dropouts and tp_ok,
         "outputFile": out_mp4.name,
         "sizeBytes": st.st_size,
         "identity": identity,

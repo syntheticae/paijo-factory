@@ -43,13 +43,11 @@ import { ReviewParcelBagProp3D } from "./TerasAgenUlasanAssets3D";
 import { MagerDeliveryBagProp3D } from "./TerasWarungMagerAssets3D";
 import { ConcertMerchBagProp3D } from "./TerasLoketKonserAssets3D";
 import { GoldJewelryBagProp3D } from "./TerasTokoEmasAssets3D";
-import {
-  CommuterBagProp3D,
-  MatchaCarrierProp3D,
-  PresentationBinderProp3D,
-  PropertyBrochureBagProp3D,
-  ResortToteProp3D,
-} from "./VillageWorldExtras3D";
+import { ResortToteProp3D } from "./TerasSaungWisataAssets3D";
+import { MatchaCarrierProp3D } from "./TerasKedaiMatchaAssets3D";
+import { CommuterBagProp3D } from "./TerasPosKomuterAssets3D";
+import { PresentationBinderProp3D } from "./TerasBalaiRembugAssets3D";
+import { PropertyBrochureBagProp3D } from "./TerasKlasterCicilAssets3D";
 import { AlarmClockProp3D } from "./TerasLaundryAssets3D";
 import { GorenganBagProp3D } from "./TokoGorenganAssets3D";
 import { BookStackProp3D } from "./TerasPerpusAssets3D";

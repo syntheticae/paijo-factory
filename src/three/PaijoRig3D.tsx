@@ -23,13 +23,6 @@ import {
   getPixarSkinTexture,
   getSkinMicroBumpTexture,
 } from "./characterTextures";
-import {
-  FishingRodProp3D,
-  FreshMangoBasketProp3D,
-  GelasTehManisProp3D,
-  KopiKampungMugProp3D,
-  TehPociCupProp3D,
-} from "./VillageWorldExtras3D";
 
 export type ArmPose3D = {
   shoulderX?: number;
@@ -73,11 +66,6 @@ export type PaijoRig3DProps = {
   rightHandPose?: PaijoHandPose3D;
   holdingEsTeh?: boolean;
   esTehShake?: number;
-  holdingFishingRod?: boolean;
-  holdingTehPoci?: boolean;
-  holdingKopiMug?: boolean;
-  holdingTehManis?: boolean;
-  holdingMangoBasket?: boolean;
 };
 
 const PAIJO_SKIN_HEX = "#efb892";
@@ -1110,11 +1098,6 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
   rightHandPose,
   holdingEsTeh = false,
   esTehShake = 0,
-  holdingFishingRod = false,
-  holdingTehPoci = false,
-  holdingKopiMug = false,
-  holdingTehManis = false,
-  holdingMangoBasket = false,
 }) => {
   const geos = useMemo(() => getPaijoGeos(), []);
 
@@ -1608,50 +1591,6 @@ export const PaijoRig3D: React.FC<PaijoRig3DProps> = ({
                     rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
                   >
                     <EsTehProp3D shake={esTehShake} frame={frame} />
-                  </group>
-                )}
-                {holdingFishingRod && (
-                  <group
-                    position={[-0.036, -0.024, 0.022]}
-                    rotation={[
-                      -(rArm.shoulderX + rArm.elbowX),
-                      0.14,
-                      -(rArm.shoulderZ + rArm.elbowZ),
-                    ]}
-                  >
-                    <FishingRodProp3D frame={frame} lineLength={0.78} scale={0.94} />
-                  </group>
-                )}
-                {holdingTehPoci && (
-                  <group
-                    position={[-0.044, -0.032, 0.02]}
-                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
-                  >
-                    <TehPociCupProp3D frame={frame} />
-                  </group>
-                )}
-                {holdingKopiMug && (
-                  <group
-                    position={[-0.044, -0.032, 0.02]}
-                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
-                  >
-                    <KopiKampungMugProp3D frame={frame} />
-                  </group>
-                )}
-                {holdingTehManis && (
-                  <group
-                    position={[-0.044, -0.032, 0.02]}
-                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
-                  >
-                    <GelasTehManisProp3D frame={frame} />
-                  </group>
-                )}
-                {holdingMangoBasket && (
-                  <group
-                    position={[-0.042, -0.03, 0.022]}
-                    rotation={[-(rArm.shoulderX + rArm.elbowX), 0, -rArm.shoulderZ * 0.65]}
-                  >
-                    <FreshMangoBasketProp3D />
                   </group>
                 )}
               </group>

@@ -5,6 +5,9 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 
 const MAX_PUBLIC_FILE_BYTES = 5 * 1024 * 1024; // 5 MB hard cap per tracked file
+const MAX_ACTIVE_FLACS = 2;
+const MAX_ALLOWED_TEMPO = 1.22;
+const MAX_SCENE_DIRECTOR_LINES = 80;
 
 const FORBIDDEN_PATTERNS = [
   /(^|\/)\.env(\.|$)/i,
@@ -115,9 +118,16 @@ function checkPublicRepoSafety(repoDir = process.cwd()) {
   }
 
   let totalBytes = 0;
+  let activeFlacCount = 0;
 
   for (const rel of files) {
     const norm = rel.replace(/\\/g, "/");
+    if (/^public\/audio\/active\/ep\d+_dialogue\.flac$/i.test(norm)) {
+      activeFlacCount += 1;
+    }
+    if (/^src\/three\/VillageWorldExtras3D\.tsx$/i.test(norm)) {
+      violations.push(`Banned bloat library in public repo: ${norm} (use single coherent v4.4 Teras set)`);
+    }
     for (const pat of FORBIDDEN_PATTERNS) {
       if (pat.test(norm)) {
         violations.push(`Forbidden path/extension in public repo: ${norm}`);
@@ -163,7 +173,39 @@ function checkPublicRepoSafety(repoDir = process.cwd()) {
           violations.push(`Potential secret/private infra (${name}) detected in: ${norm}`);
         }
       }
+      const dirMatch = norm.match(/^src\/three\/SceneDirectorEp(\d+)\.tsx$/);
+      if (dirMatch && Number(dirMatch[1]) >= 58) {
+        const lineCount = content.split(/\r?\n/).length;
+        if (lineCount > MAX_SCENE_DIRECTOR_LINES) {
+          violations.push(
+            `SceneDirectorEp${dirMatch[1]}.tsx exceeds ${MAX_SCENE_DIRECTOR_LINES}-line limit (${lineCount} lines) — must delegate to EpisodeSatireDirector3D`
+          );
+        }
+        if (!content.includes("EpisodeSatireDirector3D")) {
+          violations.push(
+            `SceneDirectorEp${dirMatch[1]}.tsx must delegate to EpisodeSatireDirector3D`
+          );
+        }
+      }
+      if (/^src\/three\/.*\.tsx$/.test(norm) && /\bWargaFiguran3D\b/.test(content)) {
+        violations.push(`Banned low-poly mannequin symbol (WargaFiguran3D) detected in: ${norm}`);
+      }
+      const audioMatch = norm.match(/^scripts\/generate_ep(\d+)_audio\.py$/);
+      if (audioMatch && Number(audioMatch[1]) >= 58) {
+        const tempoMatch = content.match(/\btempo\s*=\s*([0-9]+(?:\.[0-9]+)?)/);
+        if (tempoMatch && Number(tempoMatch[1]) > MAX_ALLOWED_TEMPO) {
+          violations.push(
+            `Audio tempo=${tempoMatch[1]} exceeds hard limit ${MAX_ALLOWED_TEMPO} in: ${norm}`
+          );
+        }
+      }
     }
+  }
+
+  if (activeFlacCount > MAX_ACTIVE_FLACS) {
+    violations.push(
+      `Too many active FLAC files in public/audio/active/ (${activeFlacCount} > ${MAX_ACTIVE_FLACS}); prune delivered episodes`
+    );
   }
 
   return {

@@ -7,19 +7,19 @@ import numpy as np
 
 from tts_pipeline import FPS, SR, run_episode_audio_pipeline, write_wav_stereo
 
-# Episode 58 — Wisata "Slow Living" Rp 2,5 Juta vs Hidup Kampung Gratis Tiap Hari!
+# Episode 58 (v4.4 Remake) — Wisata "Slow Living" Rp 2,5 Juta vs Hidup Kampung Gratis!
 SEGMENTS: List[Dict[str, Any]] = [
     {
         "id": "hook_wisata",
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Jo, keren banget! Teman kantorku rela macet empat jam naik mobil dari kota demi paket wisata sawah dan mancing dua setengah juta!",
-                "display": "Jo, keren banget! Teman kantorku rela macet empat jam naik mobil dari kota demi paket wisata sawah dan mancing dua setengah juta!",
-                "style": "hyped city-boy amazed that office friends drove 4 hours in traffic for a Rp 2.5M rice-field and fishing package",
+                "tts": "Jo, lihat nih! Aku sengaja ambil paket wisata slow living dua setengah juta di kampung sebelah biar pikiran adem!",
+                "display": "Jo, lihat nih! Aku sengaja ambil paket wisata slow living dua setengah juta di kampung sebelah biar pikiran adem!",
+                "style": "excited city-boy showing off a Rp 2.5M slow-living village getaway package",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["mobil", "mancing", "juta"],
+                "gapAfterMs": 60,
+                "punch": ["paket", "juta", "adem"],
             },
         ],
     },
@@ -28,12 +28,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Lho, kerja lembur ngejar gaji kota, eh pas punya duit malah bayar jutaan cuma buat lihat sawah sama mancing kayak kita tiap hari, Le?",
-                "display": "Lho, kerja lembur ngejar gaji kota, eh pas punya duit malah bayar jutaan cuma buat lihat sawah sama mancing kayak kita tiap hari, Le?",
-                "style": "calm amused Javanese-Indonesian village friend casually fishing while questioning city priorities",
+                "tts": "Waduh, naik mobil empat jam cuma buat duduk di saung sawah sambil pegang pancing? Emang apa aja isinya, Le?",
+                "display": "Waduh, naik mobil empat jam cuma buat duduk di saung sawah sambil pegang pancing? Emang apa aja isinya, Le?",
+                "style": "warm amused Javanese-Indonesian village friend genuinely curious about what costs 2.5 million",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["lembur", "jutaan", "mancing"],
+                "gapAfterMs": 60,
+                "punch": ["empat", "saung", "isinya"],
             },
         ],
     },
@@ -42,12 +42,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Beda dong, Jo! Ini namanya wisata slow living estetik! Vila sawah satu koma delapan juta, joran dua ratus lima puluh ribu, liwet saung empat ratus lima puluh ribu!",
-                "display": "Beda dong, Jo! Ini namanya wisata slow living estetik! Vila sawah satu koma delapan juta, joran dua ratus lima puluh ribu, liwet saung empat ratus lima puluh ribu!",
-                "style": "defensive enthusiastic city-boy defending aesthetic slow-living tourism fees item by item",
+                "tts": "Lengkap banget, Jo! Vila sawah satu koma delapan juta, sewa joran dua ratus lima puluh ribu, nasi liwet empat ratus lima puluh ribu!",
+                "display": "Lengkap banget, Jo! Vila sawah satu koma delapan juta, sewa joran dua ratus lima puluh ribu, nasi liwet empat ratus lima puluh ribu!",
+                "style": "proud upbeat city-boy reciting itemized slow-living tourism prices",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["estetik", "delapan", "saung"],
+                "gapAfterMs": 60,
+                "punch": ["vila", "joran", "liwet"],
             },
         ],
     },
@@ -56,14 +56,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Aneh ya dunia sekarang, Le! Orang kota rela bayar jutaan buat tiru hidup orang desa, eh banyak anak desa malah jual sawah demi nyicil gengsi kota!",
-                "display": "Aneh ya dunia sekarang, Le! Orang kota rela bayar jutaan buat tiru hidup orang desa, eh banyak anak desa malah jual sawah demi nyicil gengsi kota!",
-                "style": "deadpan sharp Javanese-Indonesian social satire contrasting city people paying for village peace while villagers sell land for city prestige",
-                "edgeRate": "-6%",
+                "tts": "Astaga, dua setengah juta habis dalam sehari buat bayar sepi! Padahal tetanggamu ke kali tinggal bawa ember, pulang udah dapat lauk!",
+                "display": "Astaga, dua setengah juta habis dalam sehari buat bayar sepi! Padahal tetanggamu ke kali tinggal bawa ember, pulang udah dapat lauk!",
+                "style": "dry witty Javanese-Indonesian satire teasing paying 2.5M for quietness",
+                "edgeRate": "-5%",
                 "edgePitch": "-8Hz",
                 "leadPadMs": 35,
-                "gapAfterMs": 55,
-                "punch": ["jutaan", "sawah", "gengsi"],
+                "gapAfterMs": 60,
+                "punch": ["sepi", "ember", "lauk"],
             },
         ],
     },
@@ -78,14 +78,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "<gasp> Waduh beneran, Jo! Aku ikut patungan dua setengah juta cuma buat duduk di saung makan ikan, padahal ikan di embermu gratis dan lebih gede!",
-                "display": "Waduh beneran, Jo! Aku ikut patungan dua setengah juta cuma buat duduk di saung makan ikan, padahal ikan di embermu gratis dan lebih gede!",
-                "style": "comically shocked city-boy realizing he chipped in Rp 2.5M for a saung fish meal while Paijo caught bigger fish for free",
-                "edgeRate": "+13%",
-                "edgePitch": "+15Hz",
+                "tts": "<gasp> Lah iya juga, Jo! Totalnya pas dua setengah juta cuma buat nyicip hidup santai yang tiap sore ada di halaman rumahku sendiri!",
+                "display": "Lah iya juga, Jo! Totalnya pas dua setengah juta cuma buat nyicip hidup santai yang tiap sore ada di halaman rumahku sendiri!",
+                "style": "comically shocked city-boy realizing he paid Rp 2.5M for his own backyard vibe",
+                "edgeRate": "+12%",
+                "edgePitch": "+14Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["patungan", "gratis", "gede"],
+                "gapAfterMs": 60,
+                "punch": ["totalnya", "santai", "halaman"],
             },
         ],
     },
@@ -94,14 +94,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "<laugh> Makanya jangan minder hidup di desa, Le! <short pause> Tenang yang dibeli orang kota pakai uang jutaan, sebenarnya udah gratis di rumah kita, asal nggak dijual buat beli gengsi!",
-                "display": "Makanya jangan minder hidup di desa, Le! Tenang yang dibeli orang kota pakai uang jutaan, sebenarnya udah gratis di rumah kita, asal nggak dijual buat beli gengsi!",
-                "style": "warm knowing chuckle delivering a heartfelt memorable village-vs-city punchline",
+                "tts": "<laugh> Lucu ya, Le! <short pause> Orang rela bayar mahal buat kabur ke desa, eh warga desa malah pusing mikir cara kelihatan hidup kota!",
+                "display": "Lucu ya, Le! Orang rela bayar mahal buat kabur ke desa, eh warga desa malah pusing mikir cara kelihatan hidup kota!",
+                "style": "playful warm chuckle delivering an ironic punchline about village vs city grass-is-greener",
                 "edgeRate": "-2%",
                 "edgePitch": "-5Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 100,
-                "punch": ["minder", "gratis", "gengsi"],
+                "gapAfterMs": 120,
+                "punch": ["kabur", "pusing", "kota"],
             },
         ],
     },
@@ -113,10 +113,10 @@ def synth_ep58_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
     n_bgm = int(round((total_sec + 1.0) * SR))
     beat_sec = 0.36
     chords = [
-        (261.63, 329.63, 392.00),  # C
-        (196.00, 246.94, 293.66),  # G
-        (220.00, 261.63, 329.63),  # Am
-        (174.61, 220.00, 261.63),  # F
+        (261.63, 329.63, 392.00),
+        (196.00, 246.94, 293.66),
+        (220.00, 261.63, 329.63),
+        (174.61, 220.00, 261.63),
     ]
     bgm_mono = np.zeros(n_bgm, dtype=np.float32)
     for bar_i in range(int(total_sec / beat_sec) + 4):
@@ -153,4 +153,4 @@ def synth_ep58_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
 
 
 if __name__ == "__main__":
-    run_episode_audio_pipeline("ep58", "Konten-58", SEGMENTS, synth_ep58_bgm, backend="auto", tempo=1.24)
+    run_episode_audio_pipeline("ep58", "Konten-58", SEGMENTS, synth_ep58_bgm, backend="auto", tempo=1.15)

@@ -203,6 +203,9 @@ jobs:
           mkdir -p out/stills
           npx remotion still out/shared_bundle "$COMP_ID" "out/stills/${STILL_ID}.png" \
             --frame="$STILL_FRAME" --gl="$GL_MODE" --timeout=120000
+          ffmpeg -hide_banner -loglevel error -y -i "out/stills/${STILL_ID}.png" \
+            -vf "drawbox=x=0:y=0:w=iw:h=ih*0.13:color=red@0.35:t=fill,drawbox=x=0:y=ih*(1-0.22):w=iw:h=ih*0.22:color=red@0.35:t=fill,drawbox=x=0:y=0:w=iw*0.06:h=ih:color=red@0.20:t=fill,drawbox=x=iw*(1-0.17):y=0:w=iw*0.17:h=ih:color=red@0.20:t=fill" \
+            -frames:v 1 "out/stills/${STILL_ID}_safe.png"
       - uses: actions/upload-artifact@v4
         with:
           name: episode-${{ needs.plan-and-bundle.outputs.episode }}-stills-${{ matrix.still.id }}

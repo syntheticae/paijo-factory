@@ -30,6 +30,7 @@ AUDIO_DIR = ROOT / "public" / "audio"
 FPS = 30
 SR = 48000
 MIN_SHOT_FRAMES = 45
+MAX_ALLOWED_TEMPO = 1.22
 TTS_MODEL = os.environ.get("PAIJO_TTS_MODEL", "gemini-3.8-flash-lite-tts")
 DEFAULT_GEMINI_MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 
@@ -336,7 +337,9 @@ def detect_speech_bounds_ms(wav_path: Path) -> Tuple[float, float, float]:
     return s_ms, max(s_ms + 90.0, e_ms), total_ms
 
 
-def align_words_energy_guided(display: str, speech_wav: Path) -> List[Dict[str, Any]]:
+def align_words_energy_guided(
+    display: str, speech_wav: Path, tts_text: Optional[str] = None
+) -> List[Dict[str, Any]]:
     words = [tok for tok in display.split() if tok.strip()]
     mono, sr = read_wav_mono(speech_wav)
     dur_ms = (len(mono) / float(sr)) * 1000.0
@@ -351,16 +354,6 @@ def align_words_energy_guided(display: str, speech_wav: Path) -> List[Dict[str, 
         dtype=np.float32,
     )
     peak = float(np.max(rms)) if len(rms) else 1.0
-    cum = np.concatenate(
-        (
-            [0.0],
-            np.cumsum(np.maximum(0.08, np.minimum(1.0, rms / max(1e-4, peak * 0.22)))),
-        )
-    )
-    cum = cum / max(1e-6, cum[-1])
-
-    def frac_ms(f: float) -> float:
-        return float(np.interp(clamp01(f), cum, np.arange(len(cum)))) * 10.0
 
     def tok_w(t: str) -> float:
         cl = re.sub(r"[^a-zA-Z0-9]", "", t.lower())
@@ -375,21 +368,87 @@ def align_words_energy_guided(display: str, speech_wav: Path) -> List[Dict[str, 
         )
         return w + (0.45 if t.endswith((",", "...", "!", "?")) else 0.0)
 
-    weights = [tok_w(w) for w in words]
-    total_w = sum(weights) or 1.0
-    cur_w, out = 0.0, []
-    for tok, w in zip(words, weights):
+    def tag_w(tag: str) -> float:
+        tl = tag.lower()
+        if "laugh" in tl:
+            return 5.2
+        if "pause" in tl:
+            return 2.4
+        if "gasp" in tl or "sigh" in tl:
+            return 1.8
+        return 1.0
+
+    raw_tokens = re.findall(r"<[^>]+>|\S+", tts_text) if tts_text else list(words)
+    parsed: List[Tuple[str, str, float]] = []
+    for tok in raw_tokens:
+        if tok.startswith("<") and tok.endswith(">"):
+            parsed.append(("tag", tok, tag_w(tok)))
+        else:
+            parsed.append(("word", tok, tok_w(tok)))
+
+    onset_idx = 0
+    if parsed and parsed[0][0] == "tag" and "laugh" in parsed[0][1].lower():
+        thresh = max(peak * 0.14, 0.004)
+        hi = min(len(rms) - 20, 190)
+        lo = min(hi, 35)
+        dip_start: Optional[int] = None
+        seen_energy = False
+        for i in range(0, hi):
+            if rms[i] >= thresh:
+                seen_energy = True
+                if i >= lo and dip_start is not None and (i - dip_start) >= 4:
+                    onset_idx = i
+                    break
+                dip_start = None
+            elif seen_energy and i >= lo and dip_start is None:
+                dip_start = i
+        if onset_idx > 0:
+            parsed = parsed[1:]
+
+    sub_rms = rms[onset_idx:] if onset_idx < len(rms) - 10 else rms
+    if onset_idx >= len(rms) - 10:
+        onset_idx = 0
+    offset_ms = float(onset_idx) * 10.0
+
+    cum = np.concatenate(
+        (
+            [0.0],
+            np.cumsum(np.maximum(0.08, np.minimum(1.0, sub_rms / max(1e-4, peak * 0.22)))),
+        )
+    )
+    cum = cum / max(1e-6, cum[-1])
+
+    def frac_ms(f: float) -> float:
+        return offset_ms + float(np.interp(clamp01(f), cum, np.arange(len(cum)))) * 10.0
+
+    word_count_in_parsed = sum(1 for k, _, _ in parsed if k == "word")
+    if word_count_in_parsed != len(words):
+        # Fallback cleanly: align display words over post-onset audio while keeping leading tag gap if onset_idx == 0.
+        lead_tags = []
+        for k, _, w in parsed:
+            if k == "tag":
+                lead_tags.append(("tag", "", w))
+            else:
+                break
+        parsed = lead_tags + [("word", dw, tok_w(dw)) for dw in words]
+
+    total_w = sum(w for _, _, w in parsed) or 1.0
+    cur_w, out, disp_idx = 0.0, [], 0
+    for kind, _, w in parsed:
         s_ms = frac_ms(cur_w / total_w)
         cur_w += w
         e_ms = max(s_ms + 70.0, frac_ms(cur_w / total_w))
-        out.append(
-            {
-                "display": tok,
-                "clean": re.sub(r"[^a-z0-9]", "", tok.lower()),
-                "startMs": round(s_ms, 1),
-                "endMs": round(min(dur_ms, e_ms), 1),
-            }
-        )
+        if kind == "word" and disp_idx < len(words):
+            tok = words[disp_idx]
+            disp_idx += 1
+            out.append(
+                {
+                    "display": tok,
+                    "clean": re.sub(r"[^a-z0-9]", "", tok.lower()),
+                    "startMs": round(s_ms, 1),
+                    "endMs": round(min(dur_ms, e_ms), 1),
+                }
+            )
     return out
 
 
@@ -445,6 +504,22 @@ def run_episode_audio_pipeline(
 ) -> None:
     if backend not in ("auto", "gemini", "edge"):
         raise ValueError(f"Unsupported TTS backend: {backend}")
+    if tempo > MAX_ALLOWED_TEMPO:
+        raise ValueError(
+            f"tempo={tempo} exceeds hard limit {MAX_ALLOWED_TEMPO} (shorten script instead of speeding up voice)"
+        )
+
+    total_words = sum(
+        len(re.sub(r"<[^>]+>", "", c.get("tts", "")).split())
+        for seg in segments
+        if seg.get("speaker") != "none"
+        for c in seg.get("clauses", [])
+    )
+    if total_words > 150:
+        print(
+            f"[TTS-WARN] {episode_code} has {total_words} spoken words (> 150 target); tighten copy to keep pacing natural.",
+            flush=True,
+        )
 
     load_dotenv(ROOT / ".env", override=False)
     timeline_out = ROOT / "src" / "data" / f"{episode_tag}_timeline.json"
@@ -648,7 +723,7 @@ def run_episode_audio_pipeline(
                 segment_wavs.append(pad_wav)
                 punch_set = {p.lower() for p in clause.get("punch", [])}
                 c_start = cumulative_ms + lead_pad
-                for w in align_words_energy_guided(clause["display"], speech_wav):
+                for w in align_words_energy_guided(clause["display"], speech_wav, tts_text=clause["tts"]):
                     ws, we = c_start + w["startMs"], c_start + w["endMs"]
                     captions.append(
                         {

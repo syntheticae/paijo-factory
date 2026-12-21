@@ -7,19 +7,19 @@ import numpy as np
 
 from tts_pipeline import FPS, SR, run_episode_audio_pipeline, write_wav_stereo
 
-# Episode 60 — Pejuang Komuter "Tua di Jalan" (4 Jam/Hari & Rp 2 Juta/Bulan) vs 7 Menit Sepeda Kampung!
+# Episode 60 (v4.4 Remake) — Pejuang Komuter "Tua di Jalan" (05.30–20.30, 4 Jam/Hari) vs Sepeda Kampung!
 SEGMENTS: List[Dict[str, Any]] = [
     {
         "id": "hook_komuter",
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Jo, kerja di menara kota itu keren banget! Meskipun berangkat setengah enam pagi dan pulang jam delapan malam, yang penting karier dan gajinya kelihatan mentereng!",
-                "display": "Jo, kerja di menara kota itu keren banget! Meskipun berangkat setengah enam pagi dan pulang jam delapan malam, yang penting karier dan gajinya kelihatan mentereng!",
-                "style": "proud upbeat city-boy bragging about working in a shiny high-rise tower despite extreme commuting hours",
+                "tts": "Jo, kerja di gedung tinggi kota itu bangga banget! Berangkat setengah enam pagi, pulang setengah sembilan malam, biar karier kelihatan naik!",
+                "display": "Jo, kerja di gedung tinggi kota itu bangga banget! Berangkat setengah enam pagi, pulang setengah sembilan malam, biar karier kelihatan naik!",
+                "style": "proud upbeat city-boy bragging about extreme 05.30 to 20.30 commuting hours",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["menara", "delapan", "mentereng"],
+                "gapAfterMs": 60,
+                "punch": ["bangga", "sembilan", "karier"],
             },
         ],
     },
@@ -28,12 +28,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Lho, berarti empat jam sehari kamu cuma habis di jalan, Le? Di kampung aku naik sepeda tujuh menit udah sampai rumah, jam lima sore aja udah ngopi santai!",
-                "display": "Lho, berarti empat jam sehari kamu cuma habis di jalan, Le? Di kampung aku naik sepeda tujuh menit udah sampai rumah, jam lima sore aja udah ngopi santai!",
-                "style": "calm puzzled Javanese-Indonesian village friend contrasting 4-hour commute with a 7-minute bike ride home",
+                "tts": "Lah, berarti empat jam tiap hari kamu habisin di jalan? Di kampung naik sepeda tujuh menit udah sampai rumah sebelum magrib!",
+                "display": "Lah, berarti empat jam tiap hari kamu habisin di jalan? Di kampung naik sepeda tujuh menit udah sampai rumah sebelum magrib!",
+                "style": "calm puzzled Javanese-Indonesian village friend contrasting 4 hours commute with 7-minute bike ride",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["empat", "sepeda", "santai"],
+                "gapAfterMs": 60,
+                "punch": ["empat", "tujuh", "magrib"],
             },
         ],
     },
@@ -42,12 +42,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Namanya juga pejuang komuter, Jo! Ongkos kereta, ojek, sama parkir sejuta tiga ratus lima puluh ribu, tambah kopi tahan ngantuk enam ratus lima puluh ribu, ya wajar lah!",
-                "display": "Namanya juga pejuang komuter, Jo! Ongkos kereta, ojek, sama parkir sejuta tiga ratus lima puluh ribu, tambah kopi tahan ngantuk enam ratus lima puluh ribu, ya wajar lah!",
-                "style": "defensive city-boy rationalizing 2 million rupiah monthly commuting and anti-sleep coffee expenses",
+                "tts": "Risiko pejuang komuter, Jo! Kereta, ojek, sama parkir sejuta tiga ratus lima puluh ribu, tambah kopi tahan ngantuk enam ratus lima puluh ribu!",
+                "display": "Risiko pejuang komuter, Jo! Kereta, ojek, sama parkir sejuta tiga ratus lima puluh ribu, tambah kopi tahan ngantuk enam ratus lima puluh ribu!",
+                "style": "defensive city-boy defending monthly 2 million rupiah transit and coffee spend",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["komuter", "ongkos", "ngantuk"],
+                "gapAfterMs": 60,
+                "punch": ["komuter", "parkir", "kopi"],
             },
         ],
     },
@@ -56,14 +56,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Wajar gimana, Le? Dua juta sebulan ludes cuma buat berangkat dan pulang, belum lagi empat jam sehari dikali setahun itu empat puluh empat hari penuh kamu tua di macet!",
-                "display": "Wajar gimana, Le? Dua juta sebulan ludes cuma buat berangkat dan pulang, belum lagi empat jam sehari dikali setahun itu empat puluh empat hari penuh kamu tua di macet!",
-                "style": "deadpan sharp Javanese-Indonesian satire revealing 44 full days per year lost in traffic",
-                "edgeRate": "-6%",
+                "tts": "Coba hitung lagi deh, Le! Sebulan dua juta ludes di ongkos, setahun empat puluh empat hari penuh kamu tua di kemacetan!",
+                "display": "Coba hitung lagi deh, Le! Sebulan dua juta ludes di ongkos, setahun empat puluh empat hari penuh kamu tua di kemacetan!",
+                "style": "deadpan sharp Javanese-Indonesian satire revealing 44 full days per year lost in traffic, crisp enunciation of Le",
+                "edgeRate": "-5%",
                 "edgePitch": "-8Hz",
                 "leadPadMs": 35,
-                "gapAfterMs": 55,
-                "punch": ["ludes", "empat", "macet"],
+                "gapAfterMs": 60,
+                "punch": ["ludes", "empat", "kemacetan"],
             },
         ],
     },
@@ -78,14 +78,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "<gasp> Astaga beneran, Jo! Empat puluh empat hari setahun cuma buat desak-desakan sama lampu merah, belum lagi dua juta tiap bulan ikut menguap di aspal!",
-                "display": "Astaga beneran, Jo! Empat puluh empat hari setahun cuma buat desak-desakan sama lampu merah, belum lagi dua juta tiap bulan ikut menguap di aspal!",
-                "style": "comically panicked city-boy shocked at losing 44 days a year and 2 million rupiah per month to traffic",
-                "edgeRate": "+13%",
-                "edgePitch": "+15Hz",
+                "tts": "<gasp> Gila juga ya hitungannya! Empat puluh empat hari setahun habis bengong lihat lampu merah, mana dua juta tiap bulan ikut menguap!",
+                "display": "Gila juga ya hitungannya! Empat puluh empat hari setahun habis bengong lihat lampu merah, mana dua juta tiap bulan ikut menguap!",
+                "style": "comically panicked city-boy shocked at losing 44 days a year and Rp 2M monthly",
+                "edgeRate": "+12%",
+                "edgePitch": "+14Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["astaga", "merah", "aspal"],
+                "gapAfterMs": 60,
+                "punch": ["bengong", "merah", "menguap"],
             },
         ],
     },
@@ -94,14 +94,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "<laugh> Makanya jangan ukur sukses cuma dari tinggi gedung, Le! <short pause> Kalau gaji habis di ongkos dan umur habis di macet, yang sebenarnya kerja keras bukan kamu, tapi klakson sama aspal!",
-                "display": "Makanya jangan ukur sukses cuma dari tinggi gedung, Le! Kalau gaji habis di ongkos dan umur habis di macet, yang sebenarnya kerja keras bukan kamu, tapi klakson sama aspal!",
-                "style": "warm knowing chuckle delivering a sharp memorable village-vs-city punchline",
+                "tts": "<laugh> Keren banget gajimu, Le! <short pause> Kalau tiap bulan dibayarin buat ngasih makan klakson sama beli kopi biar kuat macet lagi!",
+                "display": "Keren banget gajimu, Le! Kalau tiap bulan dibayarin buat ngasih makan klakson sama beli kopi biar kuat macet lagi!",
+                "style": "playful sarcastic chuckle delivering a sharp commuter punchline",
                 "edgeRate": "-2%",
                 "edgePitch": "-5Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 100,
-                "punch": ["gedung", "macet", "aspal"],
+                "gapAfterMs": 120,
+                "punch": ["klakson", "kopi", "macet"],
             },
         ],
     },
@@ -113,10 +113,10 @@ def synth_ep60_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
     n_bgm = int(round((total_sec + 1.0) * SR))
     beat_sec = 0.39
     chords = [
-        (174.61, 220.00, 261.63),  # F
-        (130.81, 164.81, 196.00),  # C
-        (146.83, 174.61, 220.00),  # Dm
-        (116.54, 146.83, 174.61),  # Bb
+        (174.61, 220.00, 261.63),
+        (130.81, 164.81, 196.00),
+        (146.83, 174.61, 220.00),
+        (116.54, 146.83, 174.61),
     ]
     bgm_mono = np.zeros(n_bgm, dtype=np.float32)
     for bar_i in range(int(total_sec / beat_sec) + 4):
@@ -153,4 +153,4 @@ def synth_ep60_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
 
 
 if __name__ == "__main__":
-    run_episode_audio_pipeline("ep60", "Konten-60", SEGMENTS, synth_ep60_bgm, backend="auto", tempo=1.24)
+    run_episode_audio_pipeline("ep60", "Konten-60", SEGMENTS, synth_ep60_bgm, backend="auto", tempo=1.16)

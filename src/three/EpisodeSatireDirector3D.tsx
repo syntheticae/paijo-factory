@@ -29,14 +29,58 @@ export type SatireTimelineData = {
   mouthWide?: number[];
 };
 
+export type BlockingMode3D =
+  | "terrace_classic"
+  | "both_standing_stroll"
+  | "standing_swap_bench"
+  | "walk_and_talk_pair"
+  | "saung_lincak_shared";
+
 export type EpisodeSatireDirectorProps = {
   timeline: SatireTimelineData;
   hookSceneId: string;
   phoneSceneId: string;
-  screenVariant: "videoai" | "wakil" | "resolusi" | "parkirliar" | "cashless" | "usahafomo" | "kelascuan" | "lokersyarat" | "splitbill" | "ulasanlima" | "pesanmager" | "konserhp" | "fomoemas";
+  screenVariant:
+    | "videoai"
+    | "wakil"
+    | "resolusi"
+    | "parkirliar"
+    | "cashless"
+    | "usahafomo"
+    | "kelascuan"
+    | "lokersyarat"
+    | "splitbill"
+    | "ulasanlima"
+    | "pesanmager"
+    | "konserhp"
+    | "fomoemas"
+    | "slowliving"
+    | "matcha"
+    | "komuter"
+    | "rapat"
+    | "kpr";
   lightingRig: React.ReactNode;
   environment: React.ReactNode;
-  propKind: "techCheck" | "campaignSwag" | "plannerBundle" | "parkingReceipt" | "cashlessPouch" | "franchiseKit" | "seminarKit" | "jobFolder" | "splitBillBag" | "reviewParcel" | "magerDelivery" | "concertMerch" | "goldJewelry";
+  propKind:
+    | "techCheck"
+    | "campaignSwag"
+    | "plannerBundle"
+    | "parkingReceipt"
+    | "cashlessPouch"
+    | "franchiseKit"
+    | "seminarKit"
+    | "jobFolder"
+    | "splitBillBag"
+    | "reviewParcel"
+    | "magerDelivery"
+    | "concertMerch"
+    | "goldJewelry"
+    | "resortTote"
+    | "matchaCarrier"
+    | "commuterBag"
+    | "presentationBinder"
+    | "propertyBrochure";
+  blockingMode?: BlockingMode3D;
 };
 
 const CameraRig: React.FC<{
@@ -55,7 +99,7 @@ const CameraRig: React.FC<{
 };
 
 /**
- * Shared v4.3 Pure Three.js Pixar scene director for terrace satire episodes.
+ * Shared v4.4 Pure Three.js Pixar scene director with coherent single-location dynamic blocking.
  */
 export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   timeline,
@@ -65,6 +109,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   lightingRig,
   environment,
   propKind,
+  blockingMode = "terrace_classic",
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -79,12 +124,49 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   const rawMouthO = timeline.mouthO?.[frame] ?? Math.max(0, Math.sin(frame * 0.43)) * rawMouth * 0.42;
   const rawMouthWide = timeline.mouthWide?.[frame] ?? Math.max(0, Math.cos(frame * 0.31)) * rawMouth * 0.38;
 
+  const isClassic = blockingMode === "terrace_classic";
   const paijoTalking = activeScene.speaker === "paijo";
   const toleTalking = activeScene.speaker === "tole";
-  const paijoMouth = sceneId === "punchline" ? Math.max(paijoTalking ? rawMouth : 0, 0.48) : paijoTalking ? rawMouth : 0;
-  const paijoMouthWide = sceneId === "punchline" ? Math.max(paijoTalking ? rawMouthWide : 0, 0.56) : paijoTalking ? rawMouthWide : 0;
-  const toleMouth = sceneId === "tole_panic" ? Math.max(toleTalking ? rawMouth : 0, 0.72) : toleTalking ? rawMouth : 0;
-  const toleMouthO = sceneId === "tole_panic" ? Math.max(toleTalking ? rawMouthO : 0, 0.78) : toleTalking ? rawMouthO : 0;
+  const paijoMouth =
+    sceneId === "punchline"
+      ? isClassic
+        ? Math.max(paijoTalking ? rawMouth : 0, 0.48)
+        : paijoTalking
+        ? Math.max(rawMouth, 0.18)
+        : 0.12
+      : paijoTalking
+      ? rawMouth
+      : 0;
+  const paijoMouthWide =
+    sceneId === "punchline"
+      ? isClassic
+        ? Math.max(paijoTalking ? rawMouthWide : 0, 0.56)
+        : paijoTalking
+        ? Math.max(rawMouthWide, 0.24)
+        : 0.22
+      : paijoTalking
+      ? rawMouthWide
+      : 0;
+  const toleMouth =
+    sceneId === "tole_panic"
+      ? isClassic
+        ? Math.max(toleTalking ? rawMouth : 0, 0.72)
+        : toleTalking
+        ? Math.max(rawMouth, 0.16)
+        : 0.14
+      : toleTalking
+      ? rawMouth
+      : 0;
+  const toleMouthO =
+    sceneId === "tole_panic"
+      ? isClassic
+        ? Math.max(toleTalking ? rawMouthO : 0, 0.78)
+        : toleTalking
+        ? Math.max(rawMouthO, 0.22)
+        : 0.18
+      : toleTalking
+      ? rawMouthO
+      : 0;
 
   const isPhoneMacro = sceneId === phoneSceneId;
   const tingOffset = activeScene.tingOffsetFrames ?? 10;
@@ -110,6 +192,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   let paijoLeftHand: PaijoHandPose3D = "relaxed";
   let paijoRightHand: PaijoHandPose3D | undefined;
 
+  let paijoWalk = 0;
   let tolePos: [number, number, number] = [0.34, 0, -0.04];
   let toleRotY = -0.26;
   let toleSit = 0;
@@ -130,6 +213,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
   let toleHoldProp = false;
   let toleSweat = 0;
 
+  if (isClassic) {
   if (sceneId === hookSceneId) {
     const walkT = interpolate(localFrame, [0, 42], [0, 1], {
       extrapolateRight: "clamp",
@@ -278,6 +362,194 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
     lookAt = [-0.06, 1.06, -0.3];
     fov = 50;
   }
+  } else {
+    // v4.4 Dynamic Single-Location Choreography: Paijo & Tole ALWAYS share the exact same terrace/porch space.
+    const paijoStandsInHook = true;
+    const isBenchSwap = blockingMode === "standing_swap_bench";
+    const isSaungShared = blockingMode === "saung_lincak_shared";
+    const isWalkPair = blockingMode === "walk_and_talk_pair";
+    const basePaijoX = isWalkPair ? -0.42 : -0.44;
+    const basePaijoZ = isWalkPair ? -0.14 : isBenchSwap ? -0.18 : isSaungShared ? -0.16 : -0.22;
+    const baseToleX = 0.36;
+    const baseToleZ = isBenchSwap || isSaungShared ? -0.04 : -0.08;
+
+    if (sceneId === hookSceneId) {
+      const walkT = interpolate(localFrame, [0, 42], [0, 1], {
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      });
+      paijoPos = isWalkPair
+        ? [interpolate(walkT, [0, 1], [-0.56, basePaijoX]), 0, interpolate(walkT, [0, 1], [-0.52, basePaijoZ])]
+        : [basePaijoX, 0, basePaijoZ];
+      paijoWalk = isWalkPair && walkT < 0.99 ? localFrame * 0.26 * (1 - walkT * 0.35) : 0;
+      paijoRotY = 0.28;
+      paijoSit = paijoStandsInHook ? 0 : 1;
+      paijoExpr = localFrame < 90 ? "calm" : "suspicious";
+      paijoHeadYaw = 0.18;
+      paijoLookX = 0.26;
+      paijoLeftArm = { shoulderX: -0.32, shoulderY: 0.06, shoulderZ: -0.24, elbowX: -0.58, elbowZ: 0.14 };
+      paijoRightArm = { shoulderX: -0.36, shoulderY: -0.06, shoulderZ: 0.24, elbowX: -0.62, elbowZ: -0.12 };
+
+      tolePos = [interpolate(walkT, [0, 1], [0.72, baseToleX]), 0, interpolate(walkT, [0, 1], [-0.58, baseToleZ])];
+      toleRotY = -0.26;
+      toleWalk = walkT < 0.99 ? localFrame * 0.3 * (1 - walkT * 0.35) : 0;
+      toleExpr = "happy";
+      toleHeadYaw = -0.12 + Math.sin(localFrame * 0.11) * 0.05;
+      toleHeadPitch = -0.02;
+      toleHoldProp = true;
+      toleLeftArm = { shoulderX: -0.5 - Math.sin(localFrame * 0.16) * 0.08, shoulderY: 0.06, shoulderZ: -0.32, elbowX: -0.84, elbowZ: 0.18 };
+      toleLeftHand = "open";
+      toleRightArm = { shoulderX: -0.64 + Math.sin(localFrame * 0.12) * 0.04, shoulderY: -0.04, shoulderZ: 0.32, elbowX: -0.98, elbowZ: -0.06 };
+      toleRightHand = "fist";
+
+      const zoomIn = interpolate(localFrame, [0, activeScene.durationFrames], [0, 1], { extrapolateRight: "clamp" });
+      camPos = [0.04, 1.32, interpolate(zoomIn, [0, 1], [3.08, 2.74])];
+      lookAt = [0.0, 1.18, -0.44];
+      fov = 52;
+    } else if (sceneId === "paijo_heran") {
+      const talkBeat = Math.sin(localFrame * 0.16) * 0.05;
+      paijoPos = [basePaijoX, 0, basePaijoZ];
+      paijoRotY = 0.26;
+      paijoSit = 0;
+      paijoExpr = "suspicious";
+      paijoHeadYaw = 0.12;
+      paijoHeadPitch = 0.02;
+      paijoHeadRoll = Math.sin(localFrame * 0.06) * 0.04;
+      paijoLookX = 0.24;
+      paijoLeftArm = { shoulderX: -0.48 - talkBeat, shoulderY: 0.06, shoulderZ: -0.32 - paijoMouth * 0.05, elbowX: -0.78 - talkBeat * 0.5, elbowZ: 0.16 };
+      paijoLeftHand = paijoMouth > 0.2 ? "open" : "relaxed";
+      paijoRightArm = { shoulderX: -0.64 + Math.sin(localFrame * 0.14) * 0.05, shoulderY: -0.1, shoulderZ: 0.3, elbowX: -0.72, elbowZ: -0.1 };
+      paijoRightHand = "point";
+      tolePos = [baseToleX, 0, baseToleZ];
+      toleHoldProp = true;
+      camPos = [0.16, 1.32, interpolate(localFrame, [0, activeScene.durationFrames], [1.34, 1.12], { extrapolateRight: "clamp" })];
+      lookAt = [basePaijoX + 0.04, 1.24, basePaijoZ - 0.12];
+      fov = 44;
+    } else if (sceneId === "tole_ngeles") {
+      const handWave = Math.sin(localFrame * 0.18) * 0.08;
+      paijoPos = [basePaijoX, 0, basePaijoZ];
+      paijoSit = 0;
+      tolePos = [baseToleX, 0, baseToleZ];
+      toleRotY = -0.18;
+      toleExpr = localFrame < 75 ? "lecture" : "awkward";
+      toleHeadYaw = -0.1 + Math.sin(localFrame * 0.09) * 0.05;
+      toleHeadPitch = -0.02;
+      toleHeadRoll = Math.sin(localFrame * 0.08) * 0.04;
+      toleHoldProp = true;
+      toleLeftArm = { shoulderX: -0.48 - handWave, shoulderY: 0.06, shoulderZ: -0.32, elbowX: -0.84, elbowZ: 0.2 };
+      toleLeftHand = "point";
+      toleRightArm = { shoulderX: -0.64 + Math.sin(localFrame * 0.13) * 0.05, shoulderY: -0.06, shoulderZ: 0.32, elbowX: -0.98, elbowZ: -0.06 };
+      toleRightHand = "fist";
+      camPos = [0.54, 1.36, interpolate(localFrame, [0, activeScene.durationFrames], [1.68, 1.48], { extrapolateRight: "clamp" })];
+      lookAt = [baseToleX - 0.02, 1.24, baseToleZ - 0.12];
+      fov = 47;
+    } else if (sceneId === "paijo_skakmat") {
+      const snap = interpolate(localFrame, [0, 12], [1.46, 1.24], {
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      });
+      const joltX = localFrame < 10 ? Math.sin(localFrame * 2.1) * (10 - localFrame) * 0.0028 : 0;
+      paijoPos = [basePaijoX, 0, basePaijoZ];
+      paijoRotY = 0.24;
+      paijoSit = 0;
+      paijoExpr = localFrame < 65 ? "sideeye" : "smug";
+      paijoLookX = interpolate(localFrame, [0, 14], [0.0, 0.78], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+      paijoLookY = interpolate(localFrame, [0, 14], [0.0, -0.18], { extrapolateRight: "clamp" });
+      paijoHeadYaw = 0.08;
+      paijoHeadPitch = 0.01;
+      paijoHeadRoll = -0.04;
+      paijoTorsoLean = 0.04;
+      paijoLeftArm = { shoulderX: -0.38, shoulderY: 0.1, shoulderZ: -0.3, elbowX: -0.74, elbowZ: 0.22 };
+      paijoLeftHand = "fist";
+      paijoRightArm = { shoulderX: -0.7 + Math.sin(localFrame * 0.15) * 0.06, shoulderY: -0.1, shoulderZ: 0.34, elbowX: -0.56, elbowZ: -0.1 };
+      paijoRightHand = "point";
+      tolePos = [baseToleX, 0, baseToleZ];
+      camPos = [-0.02 + joltX, 1.3, snap];
+      lookAt = [basePaijoX + 0.03, 1.18, basePaijoZ - 0.1];
+      fov = 44;
+    } else if (sceneId === phoneSceneId) {
+      camPos = [0, 10.02, 0.74];
+      lookAt = [0, 10.0, 0];
+      fov = 44;
+    } else if (sceneId === "tole_panic") {
+      const whip = interpolate(localFrame, [0, 9], [0.94, 0.54], {
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      });
+      const shiver = Math.sin(frame * 1.9) * 0.004;
+      paijoPos = [basePaijoX, 0, basePaijoZ];
+      paijoSit = 0;
+      tolePos = [baseToleX + shiver, 0, baseToleZ];
+      toleRotY = -0.16;
+      toleExpr = "shocked";
+      toleLookY = -0.32;
+      toleTorsoLean = -0.04;
+      toleHeadPitch = 0.12;
+      toleHeadRoll = Math.sin(frame * 1.35) * 0.025;
+      toleSweat = localFrame * 0.052;
+      toleHoldPhone = true;
+      tolePhoneHand = "chest";
+      camPos = [whip, 1.34, 1.26];
+      lookAt = [baseToleX, 1.24, baseToleZ - 0.06];
+      fov = 46;
+    } else if (sceneId === "punchline") {
+      const laughBounce = Math.sin(frame * 0.34);
+      paijoExpr = "laugh";
+      paijoHeadYaw = 0.14;
+      paijoHeadPitch = -0.05 + laughBounce * 0.04;
+      paijoHeadRoll = -0.03 + laughBounce * 0.025;
+      paijoTorsoLean = -0.03 + laughBounce * 0.028;
+      paijoLeftArm = { shoulderX: -0.46, shoulderY: 0.12, shoulderZ: -0.28, elbowX: -0.84, elbowZ: 0.32 };
+      paijoLeftHand = "open";
+      paijoRightArm = { shoulderX: -0.72 + laughBounce * 0.06, shoulderY: -0.16, shoulderZ: 0.42, elbowX: -0.36, elbowZ: -0.1 };
+      paijoRightHand = "point";
+
+      toleExpr = localFrame < 95 ? "awkward" : "defeated";
+      toleLookX = -0.32;
+      toleLookY = -0.24;
+      toleHeadPitch = 0.14;
+      toleTorsoLean = 0.11;
+      toleSweat = 1.4;
+      toleHoldPhone = false;
+      toleHoldProp = true;
+      toleLeftHand = "relaxed";
+      toleRightHand = "fist";
+
+      if (isSaungShared) {
+        paijoPos = [-0.46, 0, -0.44];
+        paijoRotY = 0.28;
+        paijoSit = 1;
+        tolePos = [0.24, 0, -0.44];
+        toleRotY = -0.22;
+        toleSit = 1;
+        toleLeftArm = { shoulderX: -0.46, shoulderY: 0.08, shoulderZ: -0.26, elbowX: -0.82, elbowZ: 0.16 };
+        toleRightArm = { shoulderX: -1.02, shoulderY: -0.06, shoulderZ: 0.36, elbowX: -1.24, elbowZ: -0.06 };
+      } else if (isBenchSwap) {
+        paijoPos = [-0.42, 0, -0.44];
+        paijoRotY = 0.26;
+        paijoSit = 1;
+        tolePos = [0.34, 0, -0.06];
+        toleRotY = -0.2;
+        toleSit = 0;
+        toleLeftArm = { shoulderX: -0.34, shoulderY: 0.04, shoulderZ: -0.22, elbowX: -0.44, elbowZ: 0.12 };
+        toleRightArm = { shoulderX: -0.58, shoulderY: -0.04, shoulderZ: 0.3, elbowX: -0.88, elbowZ: -0.06 };
+      } else {
+        paijoPos = [basePaijoX + 0.04, 0, -0.1];
+        paijoRotY = 0.3;
+        paijoSit = 0;
+        tolePos = [baseToleX - 0.02, 0, -0.16];
+        toleRotY = -0.2;
+        toleSit = 0;
+        toleLeftArm = { shoulderX: -0.32, shoulderY: 0.04, shoulderZ: -0.22, elbowX: -0.42, elbowZ: 0.12 };
+        toleRightArm = { shoulderX: -0.58, shoulderY: -0.04, shoulderZ: 0.3, elbowX: -0.88, elbowZ: -0.06 };
+      }
+
+      const pull = interpolate(localFrame, [0, activeScene.durationFrames], [0, 1], { extrapolateRight: "clamp" });
+      camPos = [0.0, 1.3, interpolate(pull, [0, 1], [2.56, 2.94])];
+      lookAt = [0.0, 1.15, -0.36];
+      fov = 51;
+    }
+  }
 
   return (
     <ThreeCanvas
@@ -308,7 +580,7 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           headPitch={paijoHeadPitch}
           headRoll={paijoHeadRoll}
           torsoLean={paijoTorsoLean}
-          walkPhase={0}
+          walkPhase={paijoWalk}
           sitProgress={paijoSit}
           leftArm={paijoLeftArm}
           rightArm={paijoRightArm}
@@ -355,6 +627,11 @@ export const EpisodeSatireDirector3D: React.FC<EpisodeSatireDirectorProps> = ({
           holdingMagerDeliveryBag={toleHoldProp && propKind === "magerDelivery"}
           holdingConcertMerchBag={toleHoldProp && propKind === "concertMerch"}
           holdingGoldJewelryBag={toleHoldProp && propKind === "goldJewelry"}
+          holdingResortTote={toleHoldProp && propKind === "resortTote"}
+          holdingMatchaCarrier={toleHoldProp && propKind === "matchaCarrier"}
+          holdingCommuterBag={toleHoldProp && propKind === "commuterBag"}
+          holdingPresentationBinder={toleHoldProp && propKind === "presentationBinder"}
+          holdingPropertyBrochureBag={toleHoldProp && propKind === "propertyBrochure"}
           sweatProgress={toleSweat}
         />
       </group>

@@ -7,19 +7,19 @@ import numpy as np
 
 from tts_pipeline import FPS, SR, run_episode_audio_pipeline, write_wav_stereo
 
-# Episode 59 — Matcha "Kalcer" Kota Rp 98 Ribu (Es Batu 70%) vs Teh Poci Kampung Rp 3 Ribu!
+# Episode 59 (v4.4 Remake) — Matcha "Kalcer" Rp 98 Ribu vs Teh Poci Rp 3 Ribu!
 SEGMENTS: List[Dict[str, Any]] = [
     {
         "id": "hook_matcha",
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Jo, lagi ramai banget di kota! Orang rela antre demi segelas matcha hijau sembilan puluh delapan ribu, katanya biar kelihatan sehat dan kalcer!",
-                "display": "Jo, lagi ramai banget di kota! Orang rela antre demi segelas matcha hijau sembilan puluh delapan ribu, katanya biar kelihatan sehat dan kalcer!",
-                "style": "hyped city-boy amazed at urban queues for Rp 98k matcha lattes",
+                "tts": "Jo, aku baru beli matcha kalcer viral nih! Sembilan puluh delapan ribu segelas, katanya bikin mood naik seharian!",
+                "display": "Jo, aku baru beli matcha kalcer viral nih! Sembilan puluh delapan ribu segelas, katanya bikin mood naik seharian!",
+                "style": "hyped city-boy bragging about buying a trendy Rp 98k matcha latte",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["antre", "matcha", "delapan"],
+                "gapAfterMs": 60,
+                "punch": ["matcha", "delapan", "mood"],
             },
         ],
     },
@@ -28,12 +28,12 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Lho, itu kan sama-sama daun teh, Le? Di kampung daun teh segar diseduh poci tanah cuma tiga ribu, kok di kota bisa naik tiga puluh kali lipat?",
-                "display": "Lho, itu kan sama-sama daun teh, Le? Di kampung daun teh segar diseduh poci tanah cuma tiga ribu, kok di kota bisa naik tiga puluh kali lipat?",
-                "style": "calm puzzled Javanese-Indonesian village friend sipping warm clay-pot tea",
+                "tts": "Buset, segelas kecil harganya hampir seratus ribu? Sama-sama daun teh kok beda jauh sama teh poci di teras yang cuma tiga ribu?",
+                "display": "Buset, segelas kecil harganya hampir seratus ribu? Sama-sama daun teh kok beda jauh sama teh poci di teras yang cuma tiga ribu?",
+                "style": "amused astonished Javanese-Indonesian village friend comparing tea prices",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["daun", "tiga", "lipat"],
+                "gapAfterMs": 60,
+                "punch": ["seratus", "poci", "tiga"],
             },
         ],
     },
@@ -42,11 +42,11 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "Beda kelas dong, Jo! Bubuk matcha seremonial enam puluh delapan ribu, ganti susu oat delapan belas ribu, tambah krim atas dua belas ribu!",
-                "display": "Beda kelas dong, Jo! Bubuk matcha seremonial enam puluh delapan ribu, ganti susu oat delapan belas ribu, tambah krim atas dua belas ribu!",
-                "style": "defensive enthusiastic city-boy listing trendy cafe add-on fees",
+                "tts": "Ini beda resep, Jo! Bubuk matcha seremonial enam puluh delapan ribu, susu oat delapan belas ribu, krim atas dua belas ribu!",
+                "display": "Ini beda resep, Jo! Bubuk matcha seremonial enam puluh delapan ribu, susu oat delapan belas ribu, krim atas dua belas ribu!",
+                "style": "defensive city-boy reciting trendy cafe add-ons proudly",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
+                "gapAfterMs": 60,
                 "punch": ["seremonial", "oat", "krim"],
             },
         ],
@@ -56,14 +56,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "Susu oat sama krimnya memang tebal, Le, tapi tujuh puluh persen isinya es batu! Tiga sedot udah habis, sisanya tinggal foto gelas hijau buat pamer!",
-                "display": "Susu oat sama krimnya memang tebal, Le, tapi tujuh puluh persen isinya es batu! Tiga sedot udah habis, sisanya tinggal foto gelas hijau buat pamer!",
-                "style": "deadpan sharp Javanese-Indonesian satire exposing the 70 percent ice cube reality",
-                "edgeRate": "-6%",
+                "tts": "Rinciannya keren, Le, tapi coba intip isinya! Tujuh puluh persen es batu, tiga sedot langsung bunyi sedotan kosong!",
+                "display": "Rinciannya keren, Le, tapi coba intip isinya! Tujuh puluh persen es batu, tiga sedot langsung bunyi sedotan kosong!",
+                "style": "deadpan sharp Javanese-Indonesian roast exposing the 70 percent ice cube reality",
+                "edgeRate": "-5%",
                 "edgePitch": "-8Hz",
                 "leadPadMs": 35,
-                "gapAfterMs": 55,
-                "punch": ["batu", "habis", "pamer"],
+                "gapAfterMs": 60,
+                "punch": ["es", "batu", "kosong"],
             },
         ],
     },
@@ -78,14 +78,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "tole",
         "clauses": [
             {
-                "tts": "<gasp> Waduh beneran, Jo! Sebulan aku jajan sepuluh gelas udah hampir sejuta, padahal habis diminum rasanya masih kayak rumput dikasih gula!",
-                "display": "Waduh beneran, Jo! Sebulan aku jajan sepuluh gelas udah hampir sejuta, padahal habis diminum rasanya masih kayak rumput dikasih gula!",
-                "style": "comically shocked city-boy realizing he spent almost a million rupiah on grassy sweet milk",
-                "edgeRate": "+13%",
-                "edgePitch": "+15Hz",
+                "tts": "<gasp> Ya ampun, bener juga! Kalau seminggu tiga gelas aja udah hampir tiga ratus ribu cuma buat minum susu rasa rumput!",
+                "display": "Ya ampun, bener juga! Kalau seminggu tiga gelas aja udah hampir tiga ratus ribu cuma buat minum susu rasa rumput!",
+                "style": "comically panicked city-boy shocked at spending nearly Rp 300k a week on grassy milk",
+                "edgeRate": "+12%",
+                "edgePitch": "+14Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 55,
-                "punch": ["sejuta", "rumput", "gula"],
+                "gapAfterMs": 60,
+                "punch": ["ratus", "susu", "rumput"],
             },
         ],
     },
@@ -94,14 +94,14 @@ SEGMENTS: List[Dict[str, Any]] = [
         "speaker": "paijo",
         "clauses": [
             {
-                "tts": "<laugh> Makanya jangan ketipu kemasan asing, Le! <short pause> Yang bikin mahal bukan daun tehnya, tapi gengsi fotonya, padahal teh poci kampung tiga ribu udah hangat, wangi, dan dompet tetap aman!",
-                "display": "Makanya jangan ketipu kemasan asing, Le! Yang bikin mahal bukan daun tehnya, tapi gengsi fotonya, padahal teh poci kampung tiga ribu udah hangat, wangi, dan dompet tetap aman!",
-                "style": "warm knowing chuckle delivering a crisp memorable village-vs-city punchline",
+                "tts": "<laugh> Lain kali kalau mau estetik, Le, seduh teh poci tiga ribu di gelas kaca terus kasih nama asing, pasti langsung laku!",
+                "display": "Lain kali kalau mau estetik, Le, seduh teh poci tiga ribu di gelas kaca terus kasih nama asing, pasti langsung laku!",
+                "style": "mischievous warm chuckle delivering a fresh marketing joke punchline",
                 "edgeRate": "-2%",
                 "edgePitch": "-5Hz",
                 "leadPadMs": 30,
-                "gapAfterMs": 100,
-                "punch": ["asing", "gengsi", "aman"],
+                "gapAfterMs": 120,
+                "punch": ["poci", "asing", "laku"],
             },
         ],
     },
@@ -109,14 +109,14 @@ SEGMENTS: List[Dict[str, Any]] = [
 
 
 def synth_ep59_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_path: Path) -> None:
-    """Warm golden-afternoon village acoustic & gentle gamelan-inspired pluck groove (G-D-Em-C)."""
+    """Warm golden-afternoon village acoustic & gentle chime groove (G-D-Em-C)."""
     n_bgm = int(round((total_sec + 1.0) * SR))
     beat_sec = 0.37
     chords = [
-        (196.00, 246.94, 293.66),  # G
-        (146.83, 185.00, 220.00),  # D
-        (164.81, 196.00, 246.94),  # Em
-        (130.81, 164.81, 196.00),  # C
+        (196.00, 246.94, 293.66),
+        (146.83, 185.00, 220.00),
+        (164.81, 196.00, 246.94),
+        (130.81, 164.81, 196.00),
     ]
     bgm_mono = np.zeros(n_bgm, dtype=np.float32)
     for bar_i in range(int(total_sec / beat_sec) + 4):
@@ -153,4 +153,4 @@ def synth_ep59_bgm(total_sec: float, scene_map: Dict[str, Dict[str, Any]], out_p
 
 
 if __name__ == "__main__":
-    run_episode_audio_pipeline("ep59", "Konten-59", SEGMENTS, synth_ep59_bgm, backend="auto", tempo=1.24)
+    run_episode_audio_pipeline("ep59", "Konten-59", SEGMENTS, synth_ep59_bgm, backend="auto", tempo=1.15)

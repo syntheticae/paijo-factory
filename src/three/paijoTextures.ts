@@ -8804,18 +8804,18 @@ export function getDesaWelcomeSignTexture(): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.fillStyle = "#fef08a";
     ctx.font = "900 24px sans-serif";
-    ctx.fillText("DESA HIJAU • JALAN SAWAH", w / 2, 50, w - 44);
+    ctx.fillText("DESA HIJAU • SAUNG SAWAH", w / 2, 50, w - 44);
 
     ctx.fillStyle = "#14532d";
     ctx.font = "900 40px sans-serif";
-    ctx.fillText('WISATA "KAMPUNG ASLI"', w / 2, 144, w - 40);
+    ctx.fillText('SAUNG "SLOW LIVING"', w / 2, 144, w - 40);
 
     drawRoundedPanel(ctx, 24, 174, w - 48, 54, 12);
     ctx.fillStyle = "#fef3c7";
     ctx.fill();
     ctx.fillStyle = "#b45309";
     ctx.font = "900 22px sans-serif";
-    ctx.fillText("KOTA BAYAR JUTAAN, WARGA GRATIS!", w / 2, 209, w - 66);
+    ctx.fillText("KOTA BAYAR 2,5 JT, WARGA GRATIS!", w / 2, 209, w - 66);
     ctx.textAlign = "left";
   });
 }
@@ -8924,8 +8924,8 @@ export function getPhoneSlowLivingTexture(screenOn: boolean): THREE.CanvasTextur
     ctx.font = "900 23px sans-serif";
     ctx.fillText("TOTAL KOTA: Rp 2.500.000 / HARI", 46, 668, w - 92);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 24px sans-serif";
-    ctx.fillText("KOTA BELI TENANG, DESA JUAL SAWAH!", 46, 730, w - 92);
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("NYICIP SANTAI DI HALAMAN SENDIRI!", 46, 730, w - 92);
     ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
     ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
   });
@@ -9191,7 +9191,7 @@ export function getPhoneMatchaTexture(screenOn: boolean): THREE.CanvasTexture {
       { title: "1. Matcha Ceremonial (Es 70%)", sub: "Rp 68.000 (3 sedot tinggal es batu)", warn: false, free: false },
       { title: "2. Ganti Susu Oat Estetik", sub: "Rp 18.000 (Biar nggak kerasa pahit)", warn: true, free: false },
       { title: "3. Krim Atas + Gelas Foto", sub: "Rp 12.000 (Wajib foto sebelum aduk)", warn: true, free: false },
-      { title: "4. Teh Poci Kampung + Gorengan", sub: "Rp 5.000 (Anget, wangi, kenyang!)", warn: false, free: true },
+      { title: "4. Teh Poci Kampung Hangat", sub: "Rp 3.000 (Daun teh asli, wangi!)", warn: false, free: true },
     ];
     rows.forEach((row, i) => {
       const y = 114 + i * 116;
@@ -9305,20 +9305,20 @@ export function getHalteKomuterSignTexture(): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.fillStyle = "#fef08a";
     ctx.font = "900 32px sans-serif";
-    ctx.fillText('HALTE "TUA DI JALAN"', w / 2, 48);
+    ctx.fillText('POS "TUA DI JALAN"', w / 2, 48);
 
     ctx.fillStyle = "#0c4a6e";
     ctx.font = "900 26px sans-serif";
-    ctx.fillText("BERANGKAT GELAP,", w / 2, 126);
+    ctx.fillText("BERANGKAT 05.30,", w / 2, 126);
     ctx.fillStyle = "#b91c1c";
     ctx.font = "900 30px sans-serif";
-    ctx.fillText("PULANG GELAP!", w / 2, 166);
+    ctx.fillText("PULANG 20.30!", w / 2, 166);
 
     ctx.fillStyle = "#f59e0b";
     ctx.fillRect(22, 188, w - 44, 46);
     ctx.fillStyle = "#1e293b";
     ctx.font = "900 18px sans-serif";
-    ctx.fillText("4 JAM DI JALAN • GAJI NUMPANG LEWAT", w / 2, 218);
+    ctx.fillText("4 JAM DI JALAN • 44 HARI/TAHUN", w / 2, 218);
   });
 }
 
@@ -9747,7 +9747,7 @@ export function getRapatPosterTexture(): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 22px sans-serif";
-    ctx.fillText("KAMPUNG: REMBUG 10 MENIT, BERES!", w / 2, 271, w - 60);
+    ctx.fillText("KAMPUNG: REMBUG 10 MENIT, BERES!", w / 2, 271, w - 72);
   });
 }
 
@@ -9800,10 +9800,10 @@ export function getPhoneRapatTexture(screenOn: boolean): THREE.CanvasTexture {
     ctx.fill();
     ctx.fillStyle = "#fef08a";
     ctx.font = "900 25px sans-serif";
-    ctx.fillText("KALENDER PENUH, HASIL KOSONG!", 46, 668, w - 92);
+    ctx.fillText("6 JAM RAPAT, KERJAAN NOL!", 46, 668, w - 92);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "900 20px sans-serif";
-    ctx.fillText("YANG KERJA: KURSI & PROYEKTOR!", 46, 730, w - 92);
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("LEMBUR BARU MULAI JAM 7 MALAM!", 46, 730, w - 92);
     ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
     ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
   });
@@ -10069,7 +10069,7 @@ export function getKprPosterTexture(): THREE.CanvasTexture {
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
     ctx.font = "900 21px sans-serif";
-    ctx.fillText("KAMPUNG: KEBUN LUAS • IURAN 10 RB!", w / 2, 271, w - 72);
+    ctx.fillText("TERAS SEUKURAN PARKIR 1 MOTOR!", w / 2, 271, w - 72);
   });
 }
 
@@ -10102,7 +10102,7 @@ export function getPhoneKprTexture(screenOn: boolean): THREE.CanvasTexture {
       { title: "1. Harga Asli Tipe 30: Rp 480 Jt", sub: "Cicilan Rp 4 Jt × 300 bulan", warn: false, free: false },
       { title: "2. Total Bayar: Rp 1,2 Miliar!", sub: "Total bunga: Rp 720 Jt (1,5× pokok)", warn: true, free: false },
       { title: "3. IPL Bulanan: Rp 350 Rb/Bln", sub: "Lunas baru umur 55 tahun!", warn: true, free: false },
-      { title: "4. Kampung: Kebun Mangga Sendiri", sub: "Iuran warga Rp 10 Rb/Bln • Tenang!", warn: false, free: true },
+      { title: "4. Teras Tipe 30 Kompak", sub: "Cuma cukup parkir 1 motor di depan!", warn: false, free: true },
     ];
     rows.forEach((row, i) => {
       const y = 114 + i * 116;
