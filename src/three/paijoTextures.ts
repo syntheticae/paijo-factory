@@ -10600,6 +10600,205 @@ export function getPhoneDoomsdayTexture(screenOn: boolean): THREE.CanvasTexture 
   });
 }
 
+/** Smooth 2048x1024 Twilight (17:45) village dusk sky for Ep 65 Lapangan Layar Tancap Kampung. */
+export function getTwilightLayarTancapSkyTexture(): THREE.CanvasTexture {
+  return makeTex("ep65_twilight_layar_tancap_sky", 2048, 1024, (ctx, w, h) => {
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0.0, "#1e1b4b");
+    grad.addColorStop(0.28, "#4c1d95");
+    grad.addColorStop(0.50, "#9a3412");
+    grad.addColorStop(0.68, "#ea580c");
+    grad.addColorStop(0.84, "#fdba74");
+    grad.addColorStop(1.0, "#fef3c7");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle soft warm sunset glow along horizon band
+    const glow = ctx.createRadialGradient(w * 0.52, h * 0.72, 20, w * 0.52, h * 0.72, w * 0.42);
+    glow.addColorStop(0, "rgba(254, 240, 138, 0.58)");
+    glow.addColorStop(0.5, "rgba(251, 146, 60, 0.24)");
+    glow.addColorStop(1, "rgba(251, 146, 60, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Soft dusk cloud wisps (radial alpha — zero blocky oval artifacts)
+    for (const [cx, cy, rx, ry] of [
+      [380, 440, 260, 44],
+      [980, 390, 320, 48],
+      [1580, 460, 290, 46],
+      [640, 560, 240, 36],
+      [1320, 550, 260, 38],
+    ]) {
+      const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, rx);
+      cg.addColorStop(0, "rgba(254, 215, 170, 0.36)");
+      cg.addColorStop(1, "rgba(254, 215, 170, 0)");
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, ry / rx);
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  });
+}
+
+/** Glowing village Layar Tancap projected cloth screen banner for Ep 65. */
+export function getLayarTancapScreenTexture(): THREE.CanvasTexture {
+  return makeTex("ep65_layar_tancap_screen", 512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#1e1b4b";
+    ctx.fillRect(0, 0, w, 72);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(0, 72, w, 8);
+    ctx.strokeStyle = "#78350f";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("LAYAR TANCAP KAMPUNG • GRATIS!", w / 2, 48, w - 32);
+
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "900 30px sans-serif";
+    ctx.fillText("NOL PR • NOL MULTIVERSE!", w / 2, 140, w - 36);
+
+    drawRoundedPanel(ctx, 30, 174, w - 60, 52, 10);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 20px sans-serif";
+    ctx.fillText("TINGGAL DUDUK + ES TEH • LANGSUNG PAHAM!", w / 2, 207, w - 74);
+  });
+}
+
+/** Left notice board poster: BIMBEL NONTON DOOMSDAY — TOTAL PR 121,5 JAM!. */
+export function getBimbelDoomsdayPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep65_bimbel_doomsday_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, w, 70);
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 29px sans-serif";
+    ctx.fillText("BIMBEL NONTON DOOMSDAY", w / 2, 46, w - 36);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "800 22px sans-serif";
+    ctx.fillText("• 38 Film Sebelumnya : 78 Jam", 34, 118, w - 68);
+    ctx.fillText("• 12 Serial Wajib    : 42 Jam", 34, 162, w - 68);
+    ctx.fillText("• Video Rangkuman   : 1,5 Jam", 34, 206, w - 68);
+
+    drawRoundedPanel(ctx, 26, 236, w - 52, 56, 10);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("TOTAL PR: 121,5 JAM • DEMI 2,5 JAM FILM!", w / 2, 271, w - 64);
+  });
+}
+
+/** Right-side rustic board: ATURAN LAYAR TANCAP KAMPUNG. */
+export function getAturanLayarTancapPosterTexture(): THREE.CanvasTexture {
+  return makeTex("ep65_aturan_layar_tancap_poster", 512, 320, (ctx, w, h) => {
+    ctx.fillStyle = "#fffbeb";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(0, 0, w, 68);
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 28px sans-serif";
+    ctx.fillText("ATURAN LAYAR TANCAP", w / 2, 45, w - 36);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 21px sans-serif";
+    ctx.fillText("• Tiket Masuk: GRATIS (Rp 0!)", 34, 118, w - 68);
+    ctx.fillText("• Bawa Es Teh & Kacang Rebus", 34, 162, w - 68);
+    ctx.fillText("• Mati Lampu? Sabar Dikit!", 34, 206, w - 68);
+
+    drawRoundedPanel(ctx, 28, 236, w - 56, 56, 12);
+    ctx.fillStyle = "#15803d";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 22px sans-serif";
+    ctx.fillText("0 JAM PR • LANGSUNG PAHAM!", w / 2, 272, w - 72);
+  });
+}
+
+/** Macro phone UI ("skripsidoomsday"): exact-math syllabus synced 1:1 with Ep 65 dialogue (0% spoiler). */
+export function getPhoneSkripsiDoomsdayTexture(screenOn: boolean): THREE.CanvasTexture {
+  return makeTex(`ep65_phone_skripsi_doomsday_${screenOn ? "on" : "off"}`, 512, 896, (ctx, w, h) => {
+    if (!screenOn) {
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#1e1b4b");
+      grad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.34)";
+      ctx.font = "700 44px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("17:45", w / 2, 160);
+      return;
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#1e1b4b";
+    ctx.fillRect(0, 0, w, 92);
+    ctx.fillStyle = "#fde047";
+    ctx.font = "900 27px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText('SILABUS WAJIB "DOOMSDAY"', 28, 56, w - 56);
+
+    const rows = [
+      { title: "1. Maraton 38 Film Lama: 78 Jam", sub: "Wajib hafal cerita dari fase pertama!", warn: false, free: false },
+      { title: "2. Kejar 12 Serial Wajib: 42 Jam", sub: "Biar nggak bingung tokoh tambahan!", warn: true, free: false },
+      { title: "3. Video Rangkuman Kilat: 1,5 Jam", sub: "Sistem kebut semalam sebelum tayang!", warn: false, free: false },
+      { title: "4. Total PR Nonton: 121,5 Jam!", sub: "Layar tancap kampung: 0 jam PR!", warn: true, free: false },
+    ];
+    rows.forEach((row, i) => {
+      const y = 114 + i * 116;
+      drawRoundedPanel(ctx, 28, y, w - 56, 100, 16);
+      ctx.fillStyle = row.free ? "#dcfce7" : row.warn ? "#fee2e2" : "#e0f2fe";
+      ctx.fill();
+      ctx.fillStyle = row.free ? "#15803d" : row.warn ? "#991b1b" : "#075985";
+      ctx.font = "900 22px sans-serif";
+      ctx.fillText(row.title, 46, y + 40, w - 92);
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 20px sans-serif";
+      ctx.fillText(row.sub, 46, y + 76, w - 92);
+    });
+
+    drawRoundedPanel(ctx, 28, 608, w - 56, 198, 20);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "900 23px sans-serif";
+    ctx.fillText("121,5 JAM PR DEMI 2,5 JAM FILM!", 46, 668, w - 92);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 21px sans-serif";
+    ctx.fillText("MAU NONTON ATAU SIDANG SKRIPSI?!", 46, 730, w - 92);
+    ctx.fillStyle = "rgba(15, 23, 42, 0.3)";
+    ctx.fillRect(w * 0.34, h * 0.95, w * 0.32, 10);
+  });
+}
+
 
 
 
